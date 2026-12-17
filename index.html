@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ux3gvRl8csVx2XFwUpv+OFjDCPCOW+GsYYD+iXx7nXE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Oy0Tgu218kqBGypbRms9OuGHEVBH/UQUGu4pE0lwNYA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* polish */
 .lhint:empty{display:none}
 .ijp-main .n{color:var(--ink)}
@@ -467,7 +467,7 @@ var EMPLOYEE_MASTER = [];
 // ===================== CONFIG =====================
 // API_URL empty  -> demo mode: PINs are kept in this browser, sample Employee Master in this file.
 // API_URL filled -> Apps Script backend (Code.gs) holds PINs (hashed) and the real Employee Master.
-var CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbyMJexBy4fPefTcVxrCYmJ_tj20Iq2P1l1T6RmszFNNftKOSLDQowV8NtlAZzsZjGg8/exec' };
+var CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbyhDO2V5NWAq926SeGPvGCyWsGGbBa_iZzg-t2P99AnHPGM5v4B4ANL0uJ8mGYxEUWY/exec' };
 var LIVE = !!CONFIG.API_URL;
 /* wake the Apps Script backend while the person is still typing their ID, so the first real call is not a cold start */
 if(LIVE){ try{ fetch(CONFIG.API_URL,{mode:'no-cors'}).catch(function(){}); }catch(e){} }
