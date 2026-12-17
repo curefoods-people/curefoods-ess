@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Oy0Tgu218kqBGypbRms9OuGHEVBH/UQUGu4pE0lwNYA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KCESt/7N6j9/uWq71j+TLxxNDwtIbCEYtCJDAY6jbXA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* polish */
 .lhint:empty{display:none}
 .ijp-main .n{color:var(--ink)}
@@ -48,6 +48,7 @@
 #careersPage h1,#careersPage h2,#careersPage h3{font-family:'Outfit',system-ui,sans-serif!important}#careersPage,#careersPage .cp-main,#careersPage .cj-main{background:#fff}
 #careersPage fieldset label{text-transform:none!important;justify-content:flex-start!important;letter-spacing:0!important}#careersPage fieldset input[type=radio]{width:auto!important;margin:0!important;flex:none}#careersPage legend{text-transform:none;letter-spacing:0}
 @media (max-width:720px){.cj-grid{grid-template-columns:1fr}.cj-form{padding:4px 18px 24px}}
+.cp-gen{margin:22px 0 0;padding:18px 20px;text-align:center;background:#f5f6fa;border-radius:12px;color:#4a4a4a}.cp-gen[hidden]{display:none}.cp-linkbtn{border:0;background:none;color:#052264;font:600 16px 'Outfit',sans-serif;text-decoration:underline;cursor:pointer;padding:0}
 </style></head><body>
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -474,7 +475,7 @@ if(LIVE){ try{ fetch(CONFIG.API_URL,{mode:'no-cors'}).catch(function(){}); }catc
 var MAX_FAILS = 5, LOCK_MIN = 30;
 
 function $(id){ return document.getElementById(id); }
-function toast(m){ var t=$('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('show');},4000); }
+function toast(m){ var t=$('toast'); t.classList.remove('undo','done','working'); t.textContent=m; t.classList.add('show'); clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('show');},4000); }
 function err(id,msg){ var e=$(id); e.textContent=msg||''; e.classList.toggle('show',!!msg); }
 var STEPS=['stepId','stepPin','stepDob','stepSet','stepForgot'];
 function show(step){ STEPS.forEach(function(x){ $(x).hidden = x!==step; }); document.querySelector('.login-alt').hidden = step!=='stepId';
@@ -526,10 +527,10 @@ function weakPin(pin, dob){
 var INFLIGHT = {};     // the same request already on its way is not sent twice (double clicks)
 function api(payload){
   var body=JSON.stringify(payload); if(INFLIGHT[body]) return INFLIGHT[body];
-  var p = fetch(CONFIG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body})
+  fxBusy(1); var p = fetch(CONFIG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body})
     .then(function(r){ return r.json(); })
     .then(function(r){ if(r && r.auth && typeof me!=='undefined' && me){ toast('Your session has expired. Please sign in again.'); signOut(); } return r; });
-  var done=function(){ delete INFLIGHT[body]; }; p.then(done,done);
+  var done=function(){ delete INFLIGHT[body]; fxBusy(-1); }; p.then(done,done);
   return INFLIGHT[body]=p;
 }
 window.addEventListener('unhandledrejection', function(){ if(typeof me!=='undefined' && me) toast('Could not reach the server. Please try again.'); });
@@ -735,17 +736,19 @@ function openJobDetail(id){
   });
 }
 var PIN='<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
-function cpBody(h,mount){ $('cpBody').innerHTML=h; $('careersPage').scrollTop=0; if(mount) mount(); }
+var CPD;
+function cpBody(h,mount){ var dp=/class="cp-hero"/.test(h)?0:/cj-form|cj-done/.test(h)?2:1, chg=CPD===undefined||dp!==CPD, dir=CPD===undefined?0:(dp>CPD?1:-1); CPD=dp; $('cpBody').innerHTML=h; $('careersPage').scrollTop=0; if(mount) mount(); if(chg) fxSlide($('cpBody'),dir); }
+var GEN_DEPT='General';
 function cpList(){
   cpBody('<section class="cp-hero"><h1>Careers at Curefoods</h1><p>Come build the food brands people love. Pick a role to read the details and apply.</p></section>'+
-    '<main class="cp-main"><div class="cp-bar"><input id="cpQ" type="search" placeholder="Search by role, team or city" aria-label="Search roles"><span id="cpCnt" role="status"></span></div><div id="cpList"></div></main><footer class="cp-foot">We use your details only to process your application.</footer>', function(){
+    '<main class="cp-main"><div class="cp-bar"><input id="cpQ" type="search" placeholder="Search by role, team or city" aria-label="Search roles"><span id="cpCnt" role="status"></span></div><div id="cpList"></div><p class="cp-gen" id="cpGenBox" hidden>Could not find a relevant opening? <button class="cp-linkbtn" id="cpGen" type="button">Submit your application</button> and our team will reach out to you.</p></main><footer class="cp-foot">We use your details only to process your application.</footer>', function(){
     function paint(){
-      var q=($('cpQ').value||'').toLowerCase(), list=ATS_JOBS.filter(function(j){ return !q || (j.title+' '+j.dept+' '+j.loc).toLowerCase().indexOf(q)>=0; });
-      $('cpCnt').textContent=list.length+' live job'+(list.length===1?'':'s');
-      $('cpList').innerHTML=list.length?list.map(function(j){ return '<article class="cp-card"><div><h3>'+esc(j.title)+'</h3><p>'+esc(j.dept)+' · '+esc(j.loc)+(j.type?' · '+esc(j.type):'')+(j.exp?' · '+esc(j.exp):'')+'</p></div><button class="rd-btn" data-det="'+esc(j.id)+'" type="button">View &amp; apply</button></article>'; }).join(''):'<div class="cp-none">No live jobs match your search.</div>';
+      var q=($('cpQ').value||'').toLowerCase(), list=ATS_JOBS.filter(function(j){ return j.dept!==GEN_DEPT && (!q || (j.title+' '+j.dept+' '+j.loc).toLowerCase().indexOf(q)>=0); });
+      fxSnap(); $('cpCnt').textContent=list.length+' live job'+(list.length===1?'':'s');
+      $('cpList').innerHTML=list.length?list.map(function(j){ return '<article class="cp-card fx-x" data-fxk="'+esc(j.id)+'"><div class="cp-top2"><button class="fx-ic" type="button" aria-label="Show description">'+PLUS+'</button><div><h3>'+esc(j.title)+'</h3><p>'+esc(j.dept)+' · '+esc(j.loc)+(j.type?' · '+esc(j.type):'')+(j.exp?' · '+esc(j.exp):'')+'</p></div><button class="rd-btn" data-det="'+esc(j.id)+'" type="button">View &amp; apply</button></div><div class="cp-more"><div class="cp-moreIn"><div class="cp-jdw">'+(j.desc?jdHtml(j.desc):'<p>The full description will be shared as the process moves forward.</p>')+'</div></div></div></article>'; }).join(''):'<div class="cp-none">No live jobs match your search.</div>';
       [].forEach.call($('cpList').querySelectorAll('[data-det]'),function(b){ b.onclick=function(){ cpJob(b.dataset.det); }; });
     }
-    paint(); $('cpQ').oninput=paint;
+    paint(); $('cpQ').oninput=paint; var g=ATS_JOBS.filter(function(j){ return j.dept===GEN_DEPT; })[0]; if(g){ $('cpGenBox').hidden=false; $('cpGen').onclick=function(){ openApply(g.id); }; }
   });
 }
 function cpJob(id){
@@ -849,12 +852,13 @@ function openApply(id){
   function showPage(){
     var steps='<div class="steps"><div class="track"><i style="width:'+((S.step-1)*50)+'%"></i></div><ol>'+TT.map(function(t,i){ return '<li class="'+(i+1===S.step?'on':i+1<S.step?'past':'')+'"><b>'+(i+1)+'</b>'+esc(t)+'</li>'; }).join('')+'</ol></div><p class="count">Step '+S.step+' of 3</p>';
     cpBody('<section class="cj-hero center"><div class="cj-w"><div><h1>'+esc(j.title)+'</h1><div class="cj-meta">'+PIN+esc(loc)+'</div></div></div></section>'+
-      '<main class="cj-w cj-main"><div id="formpage"><a class="cj-link" href="#" id="aJd">&larr; Back to job description</a><h2>Apply now</h2><p class="cj-note"><span class="req">*</span> Required</p>'+steps+
+      '<main class="cj-w cj-main"><div id="formpage"><a class="cj-link" href="#" id="aJd">&larr; '+(j.dept===GEN_DEPT?'Back to open roles':'Back to job description')+'</a><h2>Apply now</h2><p class="cj-note"><span class="req">*</span> Required</p>'+steps+
       '<div class="cj-form"><div class="st">'+TT[S.step-1]+'</div><div class="cj-grid'+(S.step===3?' one':'')+'">'+body()+'</div><p class="lerror" id="aErr" role="alert"></p>'+
       '<div class="cj-nav">'+(S.step>1?'<button class="cj-pill ghost" id="aBack" type="button">Previous</button>':'')+(S.step<3?'<button class="cj-pill nx" id="aNext" type="button">Next</button>':'<button class="cj-pill nx" id="aSubmit" type="button">Submit application</button>')+'</div></div></div></main>', function(){
-      $('aJd').onclick=function(e){ e.preventDefault(); read(); openJobDetail(id); };
-      if($('aBack')) $('aBack').onclick=function(){ read(); S.step--; showPage(); };
-      if($('aNext')) $('aNext').onclick=function(){ read(); var m=check(); if(m) return err('aErr',m); S.step++; showPage(); };
+      fxSlide(document.querySelector('.cj-form'),S.dir||0); S.dir=0; var tk=document.querySelector('.track i'); if(tk && S.pw!=null && !FX_RM && tk.animate) tk.animate([{width:S.pw+'%'},{width:tk.style.width}],{duration:480,easing:FX_EASE}); S.pw=(S.step-1)*50;
+      $('aJd').onclick=function(e){ e.preventDefault(); read(); if(j.dept===GEN_DEPT) cpList(); else openJobDetail(id); };
+      if($('aBack')) $('aBack').onclick=function(){ read(); S.dir=-1; S.step--; showPage(); };
+      if($('aNext')) $('aNext').onclick=function(){ read(); var m=check(); if(m) return err('aErr',m); S.dir=1; S.step++; showPage(); };
       if($('aSubmit')) $('aSubmit').onclick=function(){ read(); var m=check(); if(m) return err('aErr',m); submit(); };
     });
   }
@@ -1391,7 +1395,7 @@ function atsListInner(){
   return h;
 }
 function atsListPaint(){
-  var w=$('atListWrap'); if(!w) return; var f=document.activeElement, keep=f&&f.id==='atLq', pos=keep?f.selectionStart:0;
+  var w=$('atListWrap'); if(!w) return; fxSnap(); var f=document.activeElement, keep=f&&f.id==='atLq', pos=keep?f.selectionStart:0;
   w.innerHTML=atsListInner(); atsListBind(); if(keep){ var n=$('atLq'); n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} }
 }
 function csvCell(v){ v=String(v==null?'':v); if(/^[=+\-@\t\r]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; }
@@ -1417,7 +1421,7 @@ function atsHTML(){
   h+='<div class="tabs" role="tablist">'+tabs.map(function(t){ return '<button class="tab'+(t[0]===a.tab?' active':'')+'" role="tab" aria-selected="'+(t[0]===a.tab)+'" data-at-tab="'+t[0]+'">'+t[1]+'</button>'; }).join('')+'</div>';
   return h + (a.tab==='dash'?atsDash():a.tab==='jobs'?atsJobs():a.tab==='pipe'?atsPipe():a.tab==='list'?atsList():atsIvs());
 }
-function atsStat(label,val,sub){ return '<div class="panel" style="padding:14px"><div style="font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--ink-faint)">'+esc(label)+'</div><div style="font-size:26px;font-weight:700;margin-top:2px">'+esc(val)+'</div>'+(sub?'<div class="hint" style="margin:2px 0 0">'+esc(sub)+'</div>':'')+'</div>'; }
+function atsStat(label,val,sub){ return '<div class="panel" style="padding:14px"><div style="font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--ink-faint)">'+esc(label)+'</div><div class="fx-n" style="font-size:26px;font-weight:700;margin-top:2px">'+esc(val)+'</div>'+(sub?'<div class="hint" style="margin:2px 0 0">'+esc(sub)+'</div>':'')+'</div>'; }
 function atsDash(){
   var d=atS().data, c=d.candidates, byStage={}; d.stages.forEach(function(x){ byStage[x]=0; }); c.forEach(function(x){ byStage[x.stage]=(byStage[x.stage]||0)+1; });
   var open=d.jobs.filter(function(j){ return j.status==='Open'; }).length, wait=d.jobs.filter(function(j){ return j.status==='Awaiting approval'; }).length;
@@ -1513,7 +1517,7 @@ function atsCandModal(id, nav){
       if(NV) atsWideMount(c,NV);
       $('cdClose').onclick=closeModal;
       [].forEach.call(document.querySelectorAll('[data-at-iv2]'),function(b){ b.onclick=function(){ closeModal(); atsIvModal(b.dataset.atIv2); }; });
-      if($('cdMove')) $('cdMove').onclick=function(){ var s2=$('cdStage').value; if(s2==='Rejected') return atsRejectModal(c); api({action:'atsMove', session:session(), id:c.id, stage:s2}).then(function(x){ if(!x.ok) return toast(x.error||'Could not move.'); if(!NV) closeModal(); toast('Moved to '+s2); atsLoad(NV?function(){ atsCandModal(c.id); }:undefined); }); };
+      if($('cdMove')) $('cdMove').onclick=function(){ var s2=$('cdStage').value; if(s2==='Rejected') return atsRejectModal(c); api({action:'atsMove', session:session(), id:c.id, stage:s2}).then(function(x){ if(!x.ok) return toast(x.error||'Could not move.'); if(!NV) closeModal(); fxSnap(); toastUndo('Moved to '+s2, function(){ return api({action:'atsMove', session:session(), id:c.id, stage:c.stage}).then(function(y){ if(!y.ok) throw 0; fxSnap(); atsLoad(NV?function(){ atsCandModal(c.id); }:undefined); }); }); atsLoad(NV?function(){ atsCandModal(c.id); }:undefined); }); };
       if($('cdReject')) $('cdReject').onclick=function(){ atsRejectModal(c); };
       if($('cdAdd')) $('cdAdd').onclick=function(){ api({action:'atsNote', session:session(), id:c.id, text:$('cdNote').value}).then(function(x){ if(!x.ok) return toast(x.error||'Could not add the note.'); toast('Note added'); atsCandModal(c.id); }); };
       if($('cdSched')) $('cdSched').onclick=function(){ atsSchedModal(c); };
@@ -1604,7 +1608,7 @@ function bindAts(){
   [].forEach.call(v.querySelectorAll('[data-at-jl]'),function(b){ b.onclick=function(){ a.lj=b.dataset.atJl; a.ls=''; a.tab='list'; render(); }; });
   [].forEach.call(v.querySelectorAll('[data-at-jc]'),function(b){ b.onclick=function(){ var u=location.href.split('#')[0].split('?')[0]+'?careers=1&job='+b.dataset.atJc; (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){ toast('Job link copied'); }).catch(function(){ toast(u); }); }; });
   [].forEach.call(v.querySelectorAll('[data-at-jp]'),function(b){ b.onclick=function(){ a.job=b.dataset.atJp; a.tab='pipe'; render(); }; });
-  [].forEach.call(v.querySelectorAll('[data-at-js]'),function(b){ b.onclick=function(){ var p=b.dataset.atJs.split('|'); api({action:'atsJobStatus', session:session(), id:p[0], status:p[1]}).then(function(r){ if(!r.ok) return toast(r.error||'Not allowed.'); toast(p[1]==='Open'?'Job is open':'Job updated'); atsLoad(); }); }; });
+  [].forEach.call(v.querySelectorAll('[data-at-js]'),function(b){ b.onclick=function(){ var p=b.dataset.atJs.split('|'); api({action:'atsJobStatus', session:session(), id:p[0], status:p[1]}).then(function(r){ if(!r.ok) return toast(r.error||'Not allowed.'); var pj=atS().data.jobs.filter(function(z){ return z.id===p[0]; })[0], pst=pj&&pj.status; toastUndo(p[1]==='Open'?'Job is open':'Job updated', pst && pst!=='Awaiting approval' && pst!=='Draft' ? function(){ return api({action:'atsJobStatus', session:session(), id:p[0], status:pst}).then(function(y){ if(!y.ok) throw 0; atsLoad(); }); } : null); atsLoad(); }); }; });
   [].forEach.call(v.querySelectorAll('[data-at-cand]'),function(b){ b.onclick=function(){ var ids=[],seen={}; [].forEach.call(document.querySelectorAll('[data-at-cand]'),function(x){ var k=x.dataset.atCand; if(!seen[k]){ seen[k]=1; ids.push(k); } }); atsCandModal(b.dataset.atCand, ids); }; });
   [].forEach.call(v.querySelectorAll('[data-at-iv]'),function(b){ b.onclick=function(){ atsIvModal(b.dataset.atIv); }; });
 }
@@ -1830,6 +1834,7 @@ function refreshView(){
 }
 
 function render(){
+  fxSnap();
   var v=$('view');
   if(ui.view==='home') v.innerHTML = homeHTML();
   else if(ui.view==='helpdesk') v.innerHTML = helpdeskHTML();
@@ -2742,6 +2747,180 @@ $('navTickets').onclick = function(){ go('actions'); };
 
 var _renderOnce = render; render = function(){ _renderOnce.apply(this, arguments); fixLabels($('view')); };
 fixLabels(document);
+
+// ===================== MOTION LAYER =====================
+var FX_RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), FX_HOVER = !!(window.matchMedia && matchMedia('(hover: hover)').matches), FX_EASE = 'cubic-bezier(.2,.7,.2,1)';
+var PLUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg>';
+// 09 slide in a direction (-1 from left, 1 from right, 0 = rise). 12: a new call cancels the one still running.
+function fxSlide(el, dir){ if(!el || FX_RM || !el.animate) return; if(el._fxA) el._fxA.cancel(); el._fxA = el.animate(dir ? [{opacity:0, transform:'translateX('+(dir*36)+'px)'},{opacity:1, transform:'none'}] : [{opacity:0, transform:'translateY(10px)'},{opacity:1, transform:'none'}], {duration:380, easing:FX_EASE}); }
+// 10 animated sorting: remember where rows are, then glide them from there to their new place
+var fxSnapM = null, fxSnapT = 0, FX_KEYS = '[data-fxk],[data-at-list],.trow[data-at-cand]';
+function fxKey(el){ var d = el.dataset; return d.fxk || d.atList || d.atCand || ''; }
+function fxSnap(){ if(FX_RM) return; fxSnapM = {}; [].forEach.call(document.querySelectorAll(FX_KEYS), function(el){ var k = fxKey(el); if(k) fxSnapM[k] = el.getBoundingClientRect().top; }); fxSnapT = Date.now(); }
+function fxPlay(){
+  var m = fxSnapM; fxSnapM = null; if(!m || Date.now() - fxSnapT > 600) return;
+  [].forEach.call(document.querySelectorAll(FX_KEYS), function(el){
+    var k = fxKey(el); if(!k || !el.animate) return; if(el._fxF) el._fxF.cancel();
+    if(m[k] === undefined) el._fxF = el.animate([{opacity:0, transform:'translateY(8px)'},{opacity:1, transform:'none'}], {duration:300, easing:FX_EASE});
+    else { var dy = m[k] - el.getBoundingClientRect().top; if(Math.abs(dy) > 1) el._fxF = el.animate([{transform:'translateY('+dy+'px)'},{transform:'none'}], {duration:420, easing:FX_EASE}); }
+  });
+}
+// 03 number counter (counts from the value on screen last time, so interrupted counts carry on smoothly)
+var fxCur = {}, fxTok = {};
+function fxCount(el){
+  el.setAttribute('data-fx', '1'); var txt = el.textContent.trim(); if(!/^\d+(\.\d+)?$/.test(txt) || !el.firstChild) return;
+  var to = parseFloat(txt), dec = (txt.split('.')[1] || '').length, key = ((el.parentNode && el.parentNode.textContent || '').replace(txt, '').trim().slice(0, 40)) + '|' + el.tagName, from = fxCur[key] === undefined ? 0 : fxCur[key], tok = fxTok[key] = (fxTok[key] || 0) + 1;
+  fxCur[key] = to; if(FX_RM || from === to) return;
+  var t0 = null; el.firstChild.nodeValue = from.toFixed(dec);
+  (function step(ts){ if(fxTok[key] !== tok || !el.isConnected) return; if(t0 === null) t0 = ts; var p = Math.min(1, (ts - t0) / 700), e = 1 - Math.pow(1 - p, 3), v = from + (to - from) * e; fxCur[key] = v; el.firstChild.nodeValue = p < 1 ? v.toFixed(dec) : txt; if(p < 1) requestAnimationFrame(step); else fxCur[key] = to; })(performance.now());
+}
+// 02 tab indicator: one pill that slides between tabs; content slides the way the pill moved (09)
+var fxInd = null;
+function fxTabs(tabs){
+  tabs.setAttribute('data-fx', '1'); var act = tabs.querySelector('.tab.active'); if(!act) return; tabs.classList.add('fx-t');
+  var key = [].map.call(tabs.querySelectorAll('.tab'), function(b){ return b.firstChild ? String(b.firstChild.nodeValue || '').trim() : ''; }).join('|');
+  var i = document.createElement('i'); i.className = 'fx-ind'; tabs.insertBefore(i, tabs.firstChild);
+  var L = act.offsetLeft, W = act.offsetWidth; i.style.width = W + 'px';
+  if(fxInd && fxInd.key === key && fxInd.left !== L && !FX_RM){
+    i.style.transition = 'none'; i.style.transform = 'translateX('+fxInd.left+'px)'; i.style.width = fxInd.width + 'px'; void i.offsetWidth;
+    i.style.transition = ''; i.style.transform = 'translateX('+L+'px)'; i.style.width = W + 'px';
+    var dir = L > fxInd.left ? 1 : -1, n = tabs.nextElementSibling; while(n){ fxSlide(n, dir); n = n.nextElementSibling; }
+  } else i.style.transform = 'translateX('+L+'px)';
+  fxInd = {key:key, left:L, width:W};
+}
+// 07 sort arrow: flips when the direction flips, pops in when a new column is chosen
+var fxSort = {};
+function fxArrow(a){
+  a.setAttribute('data-fx', '1'); var b = a.closest('th'), btn = b && b.querySelector('[data-lk]'); if(!btn || FX_RM || !a.animate) return;
+  var k = btn.dataset.lk, asc = b.getAttribute('aria-sort') === 'ascending', prev = fxSort;
+  a.animate(prev.k === k && prev.asc !== asc ? [{transform:'rotate(180deg)'},{transform:'none'}] : [{transform:'scale(.3)', opacity:0},{transform:'none', opacity:1}], {duration:360, easing:FX_EASE}); fxSort = {k:k, asc:asc};
+}
+// loading: top progress bar while any backend call is in flight
+var fxN = 0, fxB = null, fxT = 0;
+function fxBusy(d){
+  if(!fxB){ fxB = document.createElement('div'); fxB.id = 'fxBar'; fxB.setAttribute('aria-hidden', 'true'); document.body.appendChild(fxB); }
+  fxN = Math.max(0, fxN + d); clearTimeout(fxT);
+  if(fxN){ fxT = setTimeout(function(){ fxB.className = ''; void fxB.offsetWidth; fxB.className = 'on'; }, 150); }
+  else { fxT = setTimeout(function(){ if(fxB.className === 'on') { fxB.className = 'end'; setTimeout(function(){ if(!fxN) fxB.className = ''; }, 600); } else fxB.className = ''; }, 0); }
+}
+// scan whatever the page just rendered (rAF-debounced observer, so it works on every page)
+var FX_SPOT = '.cj-hero,.cp-hero,.cp-card,.rd-stat,.mcard,.panel,.trow', fxQ = 0;
+function fxScan(){
+  [].forEach.call(document.querySelectorAll(FX_SPOT.split(',').map(function(x){ return x + ':not(.fx-spot)'; }).join(',')), function(n){ n.classList.add('fx-spot'); });
+  [].forEach.call(document.querySelectorAll('.trow[data-at-cand]:not([draggable]),[data-at-list]:not([draggable])'), function(n){ n.setAttribute('draggable', 'true'); });
+  [].forEach.call(document.querySelectorAll('.fx-n:not([data-fx]),.mcard .badge:not([data-fx]),.ijp-chip small:not([data-fx]),.tab .n:not([data-fx]),.rd-stat b:not([data-fx])'), fxCount);
+  [].forEach.call(document.querySelectorAll('.tabs:not([data-fx])'), fxTabs);
+  [].forEach.call(document.querySelectorAll('.rd th.sorted .arr:not([data-fx])'), fxArrow);
+  [].forEach.call(document.querySelectorAll('.empty,.hint,.cp-load,p,button'), function(n){ var on = !n.children.length && /^(Loading|Saving|Sending|Submitting|Verifying|Uploading|Moving|Working|Undoing)\b/.test(n.textContent); if(on !== n.classList.contains('fx-ld')) n.classList.toggle('fx-ld', on); });
+  if(fxSnapM) fxPlay();
+}
+new MutationObserver(function(){ if(!fxQ) fxQ = requestAnimationFrame(function(){ fxQ = 0; fxScan(); }); }).observe(document.body, {childList:true, subtree:true});
+// 05 magnetic buttons + 06 spotlight follow the pointer
+var fxMag = null;
+function fxMagOff(){ if(fxMag){ fxMag.style.setProperty('--tx', '0px'); fxMag.style.setProperty('--ty', '0px'); fxMag = null; } }
+document.addEventListener('pointermove', function(e){
+  if(FX_RM || !FX_HOVER || e.pointerType === 'touch' || !e.target.closest) return;
+  var t = e.target.closest('.btn,.rd-btn,.cj-pill'); if(t !== fxMag) fxMagOff();
+  if(t && !t.disabled){ fxMag = t; var r = t.getBoundingClientRect(); t.style.setProperty('--tx', Math.max(-8, Math.min(8, (e.clientX - r.left - r.width / 2) * .22)) + 'px'); t.style.setProperty('--ty', Math.max(-6, Math.min(6, (e.clientY - r.top - r.height / 2) * .3)) + 'px'); }
+  var sp = e.target.closest('.fx-spot'); if(sp){ var q = sp.getBoundingClientRect(); sp.style.setProperty('--sx', (e.clientX - q.left) + 'px'); sp.style.setProperty('--sy', (e.clientY - q.top) + 'px'); }
+}, {passive:true});
+document.documentElement.addEventListener('mouseleave', fxMagOff);
+// 04 expanding cards
+document.addEventListener('click', function(e){
+  var h = e.target.closest && e.target.closest('.cp-top2'); if(!h || e.target.closest('button:not(.fx-ic),a')) return;
+  var c = h.parentNode; c.classList.toggle('open'); var on = c.classList.contains('open'); c.setAttribute('aria-expanded', on); var ic = h.querySelector('.fx-ic'); if(ic) ic.setAttribute('aria-label', on ? 'Hide description' : 'Show description');
+});
+// 11 drag and drop: drag a candidate onto a stage (Pipeline chips, List stage cards)
+var fxDrag = null;
+function fxDropEl(e){ var t = e.target.closest && e.target.closest('[data-at-stage],[data-ls]'); return t && (t.dataset.atStage || t.dataset.ls) ? t : null; }
+function fxMoveTo(id, st){
+  var d = atS().data, c = d && d.candidates.filter(function(x){ return x.id === id; })[0]; if(!c || c.stage === st) return;
+  if(st === 'Rejected') return atsRejectModal(c);
+  var prev = c.stage;
+  api({action:'atsMove', session:session(), id:id, stage:st}).then(function(x){
+    if(!x.ok) return toast(x.error || 'Could not move.');
+    fxSnap(); toastUndo(c.name + ' moved to ' + st, function(){ return api({action:'atsMove', session:session(), id:id, stage:prev}).then(function(y){ if(!y.ok) throw 0; fxSnap(); atsLoad(); }); }); atsLoad();
+  });
+}
+document.addEventListener('dragstart', function(e){ var el = e.target.closest && e.target.closest('[data-at-cand][draggable],[data-at-list][draggable]'); if(!el) return; fxDrag = el.dataset.atCand || el.dataset.atList; el.classList.add('fx-dragging'); e.dataTransfer.effectAllowed = 'move'; try{ e.dataTransfer.setData('text/plain', fxDrag); }catch(x){} document.body.classList.add('fx-dnd'); });
+document.addEventListener('dragend', function(){ fxDrag = null; document.body.classList.remove('fx-dnd'); [].forEach.call(document.querySelectorAll('.fx-dragging,.fx-over'), function(n){ n.classList.remove('fx-dragging', 'fx-over'); }); });
+document.addEventListener('dragover', function(e){ if(!fxDrag) return; var t = fxDropEl(e); if(t){ e.preventDefault(); e.dataTransfer.dropEffect = 'move'; t.classList.add('fx-over'); } });
+document.addEventListener('dragleave', function(e){ var t = fxDropEl(e); if(t && !t.contains(e.relatedTarget)) t.classList.remove('fx-over'); });
+document.addEventListener('drop', function(e){ if(!fxDrag) return; var t = fxDropEl(e); if(!t) return; e.preventDefault(); var id = fxDrag; fxDrag = null; document.body.classList.remove('fx-dnd'); t.classList.remove('fx-over'); fxMoveTo(id, t.dataset.atStage || t.dataset.ls); });
+// 13 animated undo: toast with a countdown bar (pauses on hover); the arrow spins while undoing, then morphs into a tick
+function toastUndo(msg, undo){
+  if(!undo) return toast(msg);
+  var t = $('toast'); clearTimeout(t._h); t.classList.remove('show', 'done', 'working');
+  t.innerHTML = '<span class="tx"></span><button type="button" class="u"><svg class="ui" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="a" d="M9 14L4 9l5-5"/><path class="a" d="M4 9h10a6 6 0 0 1 0 12h-3"/><path class="c" d="M5 13l4 4 10-10"/></svg><span class="ul">Undo</span></button><i class="bar"></i>';
+  t.querySelector('.tx').textContent = msg; t.classList.add('undo'); void t.offsetWidth; t.classList.add('show');
+  var b = t.querySelector('.u'), bar = t.querySelector('.bar'), busy = false, ul = b.querySelector('.ul');
+  bar.addEventListener('animationend', function(){ if(!busy) t.classList.remove('show'); });
+  b.onclick = function(){
+    if(busy) return; busy = true; t.classList.add('working'); ul.textContent = 'Undoing…';
+    Promise.resolve().then(undo).then(function(){ t.classList.remove('working'); t.classList.add('done'); ul.textContent = 'Undone'; setTimeout(function(){ t.classList.remove('show'); }, 1300); })
+      .catch(function(){ t.classList.remove('working'); ul.textContent = 'Could not undo'; setTimeout(function(){ t.classList.remove('show'); }, 2000); });
+  };
+}
+fxScan();
 if(CAREERS_MODE) showCareersPage();
 </script></body></html>
+<style>
+/* ===== motion layer ===== */
+:root{--fx-ease:cubic-bezier(.2,.7,.2,1)}
+/* ===== loading ===== */
+#fxBar{position:fixed;left:0;top:0;height:3px;width:100%;z-index:99999;background:linear-gradient(90deg,#052264,#4a7bff);transform-origin:left;transform:scaleX(0);opacity:0;pointer-events:none;transition:transform .4s var(--fx-ease),opacity .25s}
+#fxBar.on{opacity:1;transform:scaleX(.7);transition:transform 8s cubic-bezier(.1,.6,.2,1),opacity .1s}
+#fxBar.end{opacity:0;transform:scaleX(1);transition:transform .2s,opacity .35s .15s}
+.fx-ld{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(90deg,currentColor 0%,currentColor 35%,rgba(128,128,128,.45) 50%,currentColor 65%,currentColor 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fxsh 1.4s linear infinite}
+div.fx-ld,p.fx-ld{display:flex}
+.fx-ld::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(128,128,128,.3);border-top-color:#052264;-webkit-text-fill-color:initial;animation:fxsp .7s linear infinite}
+button.fx-ld::before{border-top-color:currentColor;width:14px;height:14px}
+@keyframes fxsp{to{transform:rotate(360deg)}}
+@keyframes fxsh{to{background-position:-250% 0}}
+@media (prefers-reduced-motion:reduce){#fxBar,.fx-ld,.fx-ld::before{animation:none!important;transition:none!important}}
+/* 01 press + 05 magnetic (translate via --tx/--ty set by script) + 08 expanding buttons */
+button,.mcard,.trow,a.rd-btn{transition:transform .16s var(--fx-ease)}
+button:active:not(:disabled){transform:scale(.97)}
+.btn,.rd-btn,.cj-pill{transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--sc,1));transition:transform .22s var(--fx-ease),box-shadow .2s,filter .2s,background-color .2s,opacity .2s}
+.btn:hover,.rd-btn:hover,.cj-pill:hover{transform:translate(var(--tx,0px),calc(var(--ty,0px) - 1px)) scale(var(--sc,1))}
+.btn:active:not(:disabled),.rd-btn:active:not(:disabled),.cj-pill:active:not(:disabled){--sc:.95;transform:translate(var(--tx,0px),var(--ty,0px)) scale(.95)}
+.mcard:hover:not(.soon){transform:translateY(-3px)}.mcard:active:not(.soon){transform:scale(.97)}
+.cp-card .rd-btn::after,#cjA1::after,#cjA2::after,#aNext::after,#aSubmit::after,#atNext::after,#cjMore::after{content:"\2192";display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;vertical-align:bottom;margin-left:0;transition:max-width .3s var(--fx-ease),opacity .25s,margin-left .3s var(--fx-ease)}
+.cp-card .rd-btn:hover::after,#cjA1:hover::after,#cjA2:hover::after,#aNext:hover::after,#aSubmit:hover::after,#atNext:hover::after,#cjMore:hover::after,
+.cp-card .rd-btn:focus-visible::after,#cjA1:focus-visible::after,#cjA2:focus-visible::after,#aNext:focus-visible::after,#aSubmit:focus-visible::after{max-width:1.6em;opacity:1;margin-left:8px}
+/* 02 tab indicator */
+.tabs.fx-t{position:relative}.tabs.fx-t .tab{position:relative;z-index:1;background:none}.tabs.fx-t .tab.active{background:transparent;color:#fff}
+.fx-ind{position:absolute;top:4px;bottom:4px;left:0;border-radius:7px;background:var(--sapphire);z-index:0;transition:transform .38s var(--fx-ease),width .38s var(--fx-ease)}
+/* 06 spotlight */
+.fx-spot{position:relative}
+.fx-spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(240px circle at var(--sx,50%) var(--sy,50%),rgba(5,34,100,.09),transparent 65%)}
+.fx-spot:hover::after{opacity:1}
+.cj-hero.fx-spot::after,.cp-hero.fx-spot::after{background:radial-gradient(320px circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,.16),transparent 65%)}
+/* 04 expanding cards + 07 icon morph (plus -> minus) */
+.cp-card.fx-x{display:block;padding:0}.cp-top2{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer}.cp-top2>div{flex:1;min-width:0}
+.fx-ic{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid #cdd2de;background:#fff;color:#052264;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.fx-ic svg{transition:transform .38s var(--fx-ease)}.fx-ic .v{transform-box:fill-box;transform-origin:center;transition:transform .3s var(--fx-ease),opacity .25s}
+.fx-x.open .fx-ic svg{transform:rotate(180deg)}.fx-x.open .fx-ic .v{transform:scaleY(0);opacity:0}.fx-x.open .fx-ic{background:#eef1f9}
+.cp-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s var(--fx-ease)}.fx-x.open .cp-more{grid-template-rows:1fr}
+.cp-moreIn{overflow:hidden;min-height:0}.cp-jdw{padding:0 20px 16px 64px;max-height:280px;overflow:auto;opacity:0;transform:translateY(-6px);transition:opacity .3s .05s,transform .35s var(--fx-ease)}
+.fx-x.open .cp-jdw{opacity:1;transform:none}.cp-jdw p,.cp-jdw li{font-size:14px;margin:6px 0}.cp-jdw h3{font-size:16px;margin:12px 0 4px}.cp-jdw h4{font-size:14.5px;margin:10px 0 2px}
+@media (max-width:560px){.cp-jdw{padding-left:20px}}
+/* 07 sort arrow already animated by script; 11 drag and drop */
+[draggable=true]{cursor:grab}.fx-dragging{opacity:.4;transform:scale(.97)}
+body.fx-dnd [data-at-stage],body.fx-dnd [data-ls]:not([data-ls=""]){animation:fxhint 1.1s ease-in-out infinite}
+@keyframes fxhint{50%{box-shadow:0 0 0 3px rgba(12,64,170,.18)}}
+.fx-over{transform:scale(1.07)!important;box-shadow:0 0 0 2px var(--sapphire,#0c40aa)!important;animation:none!important}
+/* 13 animated undo toast (+ 07 arrow -> check morph) */
+#toast{transition:opacity .2s,transform .3s var(--fx-ease);transform:translateX(-50%) translateY(14px)}#toast.show{transform:translateX(-50%) translateY(0)}
+#toast.undo{display:flex;align-items:center;gap:14px;overflow:hidden;padding:10px 14px 13px;font-size:13px}#toast.undo.show{pointer-events:auto}
+#toast .u{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-weight:700;cursor:pointer}
+#toast .u:hover{background:rgba(255,255,255,.14)}
+#toast .ui .c{opacity:0;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .4s .05s,opacity .1s}#toast .ui .a{transition:opacity .15s}
+#toast.done .ui .a{opacity:0}#toast.done .ui .c{opacity:1;stroke-dashoffset:0}#toast.working .ui{animation:fxspin .7s linear infinite}
+#toast .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:rgba(255,255,255,.55);transform-origin:left;animation:fxbar 6s linear forwards}
+#toast:hover .bar,#toast.working .bar{animation-play-state:paused}#toast.done .bar{opacity:0}
+@keyframes fxbar{to{transform:scaleX(0)}}@keyframes fxspin{to{transform:rotate(-360deg)}}
+#careersPage{overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
 </body></html>
