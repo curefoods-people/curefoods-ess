@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3xKdZ3kekdpv8wpD8bdvhFjAcWzFvASyuaKsMFSLWws='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ux3gvRl8csVx2XFwUpv+OFjDCPCOW+GsYYD+iXx7nXE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* polish */
 .lhint:empty{display:none}
 .ijp-main .n{color:var(--ink)}
@@ -11,12 +11,49 @@
 .modal:focus{outline:none}
 #navTickets{position:relative}
 .bn .nbadge{position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#c62828;color:#fff;font:700 11px/17px var(--mono);font-style:normal;text-align:center}
+
+/* ===== careers tab: same look as the standalone candidate app (navy hero, JD page, stepper form) ===== */
+#careersPage{background:#fff;font:400 16px/1.6 'Outfit',system-ui,sans-serif;color:#4a4a4a}
+#careersPage .cp-top{display:block;padding:0;box-shadow:0 2px 12px rgba(0,0,0,.06);border:0}#careersPage .cp-top .cj-w{padding-top:14px;padding-bottom:14px}
+.cj-w{max-width:1120px;margin:0 auto;padding:0 24px}
+.cj-hero{background:#052264;color:#fff}.cj-hero .cj-w{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:40px;padding-bottom:40px}
+.cj-hero.center .cj-w{justify-content:center;text-align:center}.cj-hero h1{margin:0;font:500 clamp(24px,3.4vw,34px)/1.2 'Outfit',sans-serif;color:#fff}
+.cj-meta{display:flex;align-items:center;gap:7px;margin-top:8px;opacity:.92}.cj-hero.center .cj-meta{justify-content:center}
+.cj-pill{display:inline-block;padding:12px 44px;border:0;border-radius:999px;background:#052264;color:#fff;font:500 16px 'Outfit',sans-serif;cursor:pointer;transition:transform .15s,box-shadow .2s,filter .2s}
+.cj-pill:hover{filter:brightness(1.25);transform:translateY(-2px);box-shadow:0 8px 18px rgba(5,34,100,.25)}.cj-pill:disabled{opacity:.75;cursor:wait;transform:none;box-shadow:none}
+.cj-pill.light{background:#fff;color:#052264}.cj-pill.light:hover{filter:none;background:#e9edf7}.cj-pill.ghost{background:#fff;color:#052264;box-shadow:inset 0 0 0 1.5px #052264}.cj-pill.ghost:hover{filter:none;background:#eef1f9}
+.cj-main{padding-top:40px;padding-bottom:64px}.cj-main h2{margin:0 0 12px;font:500 28px/1.2 'Outfit',sans-serif;color:#444}
+.cj-link{display:inline-block;margin:0 0 16px;color:#052264;font:500 15px 'Outfit',sans-serif;text-decoration:none}.cj-link:hover{text-decoration:underline}
+.cj-jd h3{margin:28px 0 8px;font:600 18px/1.3 'Outfit',sans-serif;color:#444}.cj-jd h4{margin:20px 0 6px;font:600 16px/1.3 'Outfit',sans-serif;color:#444}.cj-jd p{margin:0 0 12px}.cj-jd ul{margin:0 0 8px;padding-left:1.2rem}.cj-jd li{margin-bottom:6px}
+.cj-act{margin-top:36px;text-align:center}
+#formpage{max-width:860px;margin:0 auto}#formpage h2,#formpage .cj-note{text-align:center}.cj-note{margin:0;font-size:14px}.req{color:#C7391A;margin-left:3px}
+.steps{position:relative;margin:26px 0 6px}.track{position:absolute;top:13px;left:14px;right:14px;height:4px;border-radius:4px;background:#e3e6ee;overflow:hidden}.track i{display:block;height:100%;background:#052264;border-radius:4px;transition:width .5s}
+.steps ol{position:relative;display:flex;justify-content:space-between;margin:0;padding:0;list-style:none}.steps li{display:flex;flex-direction:column;align-items:center;gap:6px;width:110px;font-size:13px;color:#8a90a2;text-align:center}
+.steps li:first-child{align-items:flex-start;text-align:left}.steps li:last-child{align-items:flex-end;text-align:right}
+.steps b{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#e3e6ee;color:#666;font-size:14px;font-weight:500}
+.steps li.on b,.steps li.past b{background:#052264;color:#fff}.steps li.on b{transform:scale(1.12);box-shadow:0 0 0 4px rgba(5,34,100,.15)}.steps li.on,.steps li.past{color:#052264}.steps li.on{font-weight:500}.count{margin:14px 0 0;font-size:14px;color:#8a90a2}
+.cj-form{margin-top:8px;background:#fff;border:1px solid #e3e6ee;border-radius:14px;padding:6px 32px 32px;box-shadow:0 10px 30px rgba(5,34,100,.07)}
+.cj-form .st{margin:14px 0 0;padding-bottom:10px;border-bottom:1px solid #e3e6ee;font:600 18px 'Outfit',sans-serif;color:#052264}
+.cj-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-content:start}.cj-grid.one{grid-template-columns:1fr}
+#careersPage .f{margin:18px 0 0}#careersPage .f label,#careersPage legend{font:500 14px 'Outfit',sans-serif;color:#333}
+#careersPage input:not([type=radio]):not([type=checkbox]),#careersPage select,#careersPage textarea{display:block;width:100%;margin-top:6px;padding:11px 14px;font:400 16px 'Outfit',sans-serif;color:#333;background:#fff;border:1px solid #c5cad6;border-radius:8px}
+#careersPage input:focus,#careersPage select:focus,#careersPage textarea:focus{outline:0;border-color:#052264;box-shadow:0 0 0 3px rgba(5,34,100,.15)}
+#careersPage input[type=file]::file-selector-button{margin-right:12px;padding:7px 16px;border:0;border-radius:999px;background:#052264;color:#fff;font:500 14px 'Outfit',sans-serif;cursor:pointer}
+#careersPage fieldset.f{grid-column:1/-1}#careersPage fieldset label{display:flex!important;align-items:center;gap:10px;margin:8px 0!important;padding:11px 14px;border:1px solid #c5cad6;border-radius:8px;font:400 15px 'Outfit',sans-serif!important;cursor:pointer}
+#careersPage fieldset label:has(input:checked){border-color:#052264;background:#eef1f9;box-shadow:0 0 0 3px rgba(5,34,100,.12)}
+.cj-grid>.f:last-child,.cj-grid.one>*{grid-column:1/-1}.cj-grid.one>label{margin:18px 0 0!important}
+.cj-form .lerror{color:#C7391A;margin:14px 0 0;font-weight:500}.cj-nav{display:flex;align-items:center;gap:12px;margin-top:28px}.cj-nav .nx{margin-left:auto}
+.cj-done{display:flex;flex-direction:column;align-items:center;text-align:center;padding:60px 0;max-width:640px;margin:0 auto}.cj-done svg circle,.cj-done svg path{stroke:#052264;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.cj-done p{margin:16px 0 0;font:500 20px 'Outfit',sans-serif;color:#052264}.cj-done small{margin:8px 0 24px;font-size:15px;color:#667}
+#careersPage h1,#careersPage h2,#careersPage h3{font-family:'Outfit',system-ui,sans-serif!important}#careersPage,#careersPage .cp-main,#careersPage .cj-main{background:#fff}
+#careersPage fieldset label{text-transform:none!important;justify-content:flex-start!important;letter-spacing:0!important}#careersPage fieldset input[type=radio]{width:auto!important;margin:0!important;flex:none}#careersPage legend{text-transform:none;letter-spacing:0}
+@media (max-width:720px){.cj-grid{grid-template-columns:1fr}.cj-form{padding:4px 18px 24px}}
 </style></head><body>
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Curefoods Employee Self Service Portal</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600&display=swap');
 :root{
   --ink:#0a0a0a; --ink-soft:#3a3a3a; --ink-faint:#6b6b6b;
   --paper:#ffffff; --panel:#ffffff; --line:#dcdfe6; --line-soft:#eef0f4;
@@ -280,6 +317,47 @@ button{font-family:inherit}
   .ijp-act{grid-column:1/-1; flex-direction:row; justify-content:flex-end; align-items:center; gap:10px}
   .ijp-plate.sm{width:96px}
 }
+
+/* ===== recruiter list + big candidate pop-up + public careers page (look of the new ATS dashboard) ===== */
+.rd,.rdw,#careersPage{font-family:'Outfit','Plus Jakarta Sans',system-ui,Arial,sans-serif;--rn:#052264;--rr:#C7391A;--rl:#e3e6ee;--rm:#667}
+.rd-stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.rd-stat{flex:1 1 92px;background:#fff;border:1px solid var(--rl);border-radius:12px;padding:10px 14px;cursor:pointer;text-align:left;font:inherit;transition:box-shadow .2s,border-color .2s}
+.rd-stat:hover{box-shadow:0 6px 18px rgba(5,34,100,.08)}.rd-stat.on{border-color:var(--rn);box-shadow:0 0 0 1px var(--rn)}
+.rd-stat b{display:block;font:600 24px 'Outfit',sans-serif;color:var(--rn)}.rd-stat span{color:var(--rm);font-size:12.5px}
+.rd-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.rd-bar input,.rd-bar select{border:1px solid #cdd2de;border-radius:10px;padding:9px 12px;background:#fff;font:inherit;min-width:140px}
+.rd-bar input{flex:1 1 200px}.rd-cnt{margin-left:auto;color:var(--rm);font-size:13.5px}
+.rd-btn{border:1px solid var(--rn);background:var(--rn);color:#fff;border-radius:999px;padding:8px 20px;font:500 14px 'Outfit',sans-serif;cursor:pointer;transition:opacity .2s;text-decoration:none;display:inline-block}
+.rd-btn.ghost{background:#fff;color:var(--rn)}.rd-btn:disabled{opacity:.5;cursor:default}.rd-btn.sm{padding:6px 16px}
+.rd-tw{background:#fff;border:1px solid var(--rl);border-radius:14px;overflow:auto}
+.rd table{width:100%;border-collapse:collapse;min-width:860px}.rd th,.rd td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--rl);vertical-align:middle;font-size:14px}
+.rd th{font-weight:500;color:var(--rm);font-size:13px;background:#fafbfd;white-space:nowrap}
+.rd tbody tr{cursor:pointer}.rd tbody tr:hover,.rd tbody tr:focus-visible{background:#f6f8ff;outline:none}.rd tr:last-child td{border-bottom:0}
+.rd td small{display:block;color:var(--rm);font-size:12.5px}.rd td b{font-weight:500;color:var(--rn)}
+.rd th .sb{all:unset;cursor:pointer;display:inline-flex;gap:6px;align-items:center;color:inherit}.rd th .sb:focus-visible{outline:2px solid var(--rn);outline-offset:3px;border-radius:4px}
+.rd th .arr{opacity:.35;font-size:12px}.rd th.sorted{color:var(--rn)}.rd th.sorted .arr{opacity:1}
+.rd-pill{display:inline-block;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:500}
+.rd-new{background:#e8eefc;color:#1d3f9a}.rd-int{background:#fff1d6;color:#8a5a00}.rd-off{background:#efe5fb;color:#6a2fb3}.rd-hire{background:#c9f0da;color:#0d5c36}.rd-rej{background:#fde4e0;color:#a52a14}
+.rd-empty{padding:44px;text-align:center;color:var(--rm)}
+.main:has(#atListWrap){max-width:1280px!important}.main:has(#atListWrap) .tabs{max-width:640px}
+.modal.rdw{max-width:1280px;width:96vw;height:92vh;max-height:92vh;padding:0;overflow:hidden;display:flex;flex-direction:column;border-radius:18px}
+.rdw .mh{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--rl);background:#fafbfd}.rdw .mh .grow{flex:1}.rdw .mh #atPos{color:var(--rm);min-width:84px;text-align:center;font-weight:500}
+.rdw .x{border:0;background:none;font-size:30px;line-height:1;cursor:pointer;color:var(--rm);padding:0 6px}
+.rdw .mb{flex:1;display:grid;grid-template-columns:minmax(360px,5fr) 7fr;min-height:0}.rdw .dl{overflow:auto;padding:20px 24px 28px;border-right:1px solid var(--rl)}
+.rdw .rv{display:flex;flex-direction:column;min-height:0;background:#eef0f6}.rdw .rh{padding:10px 18px;font-weight:500;color:var(--rn);background:#fff;border-bottom:1px solid var(--rl);display:flex;align-items:center;gap:12px}
+.rdw .rp{flex:1;position:relative;min-height:0}.rdw .rp iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.rdw .rp #atRmsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;margin:0;color:var(--rm);font-size:14px}
+.rdw .quick{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+@media (max-width:900px){.modal.rdw{width:100vw;height:100vh;max-height:100vh;border-radius:0}.rdw .mb{grid-template-columns:1fr;overflow:auto}.rdw .dl{overflow:visible;border-right:0}.rdw .rv{min-height:70vh}}
+.modal.cpw{max-width:720px}.cp-jd h3{margin:18px 0 6px;font:600 17px 'Outfit',sans-serif;color:var(--rn)}.cp-jd h4{margin:12px 0 4px;font:600 15px 'Outfit',sans-serif}.cp-jd p,.cp-jd li{font-size:14px;color:inherit;margin:6px 0}.cp-jd{max-height:52vh;overflow:auto;margin:8px 0 14px}
+#careersPage{position:fixed;inset:0;overflow:auto;background:#f5f6fa;color:#222;z-index:5}
+.cp-top{background:#fff;border-bottom:1px solid var(--rl);display:flex;align-items:center;gap:16px;padding:12px 24px}.cp-top img{height:40px}.cp-top span{font:600 18px 'Outfit',sans-serif;color:var(--rn)}
+.cp-hero{background:var(--rn);color:#fff;padding:44px 24px 40px;text-align:center}.cp-hero h1{margin:0 0 8px;font:600 34px 'Outfit',sans-serif;color:#fff}.cp-hero p{margin:0 auto;max-width:560px;opacity:.9;font-size:16px}
+.cp-main{max-width:900px;margin:0 auto;padding:24px 20px 40px}.cp-bar{display:flex;gap:12px;align-items:center;margin-bottom:14px}.cp-bar input{flex:1;border:1px solid #cdd2de;border-radius:10px;padding:10px 14px;font:inherit;background:#fff}.cp-bar #cpCnt{color:var(--rm);font-size:14px}
+.cp-card{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border:1px solid var(--rl);border-radius:14px;padding:16px 20px;margin-bottom:12px;transition:box-shadow .2s}.cp-card:hover{box-shadow:0 6px 18px rgba(5,34,100,.08)}
+.cp-card h3{margin:0 0 4px;font:600 18px 'Outfit',sans-serif;color:var(--rn)}.cp-card p{margin:0;color:var(--rm);font-size:14px}.cp-load,.cp-none{text-align:center;color:var(--rm);padding:40px}
+.cp-foot{text-align:center;color:var(--rm);font-size:13px;padding:0 20px 30px}
+@media (max-width:560px){.cp-card{flex-direction:column;align-items:flex-start}.cp-hero h1{font-size:26px}}
 </style></head><body>
 <div class="login-wrap" id="loginWrap">
   <div class="login-card">
@@ -357,7 +435,7 @@ button{font-family:inherit}
     <div class="login-alt">
       <button class="alt-btn" id="jobsBtn">
         <div class="alt-ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="7.2" width="17.6" height="12.2" rx="2"/><path d="M8.5 7.2V5.6a1.8 1.8 0 0 1 1.8-1.8h3.4a1.8 1.8 0 0 1 1.8 1.8v1.6"/><path d="M3.2 12.5h17.6"/><path d="M10.4 12.5v1.7h3.2v-1.7"/></svg></div>
-        <div><div class="alt-title">Apply for Jobs at Curefoods</div><div class="alt-sub">Browse open roles and submit your application</div></div>
+        <div><div class="alt-title">Careers at Curefoods</div><div class="alt-sub">See our live jobs and apply</div></div>
       </button>
     </div>
     <p class="login-foot">Trouble signing in? Contact your HR Business Partner.</p>
@@ -624,7 +702,7 @@ $('forgotBackBtn').onclick = function(){ show('stepId'); };
 $('modeHint').innerHTML = LIVE ? '' : 'Prototype: PINs are saved only in this browser. First sign-in uses the date of birth from the sample Employee Master.';
 
 [].forEach.call(document.querySelectorAll('.alt-btn'),function(b){ b.onclick=function(){ toast('Coming soon in the new build.'); }; });
-// ===================== CAREERS (ATS) — login page "Apply for Jobs at Curefoods" =====================
+// ===================== CAREERS (ATS) — login page "Careers at Curefoods" (opens its own tab) =====================
 // Open roles come from the ATS (Curefoods Recruit). Fields are the public ones only (no hiring manager).
 var ATS_JOBS = [
   {id:'J-104', title:'Senior Product Manager, Consumer App', dept:'Product', loc:'Bengaluru'},
@@ -634,6 +712,63 @@ var ATS_JOBS = [
   {id:'J-118', title:'Finance Controller', dept:'Finance', loc:'Bengaluru'}
 ];
 var ATS_LOADED = false;
+var CAREERS_MODE = /[?&]careers(=|&|$)/.test(location.search), AT_NAV=null, AT_BLOB=null, AT_CUR='', NOTICE_ORD=['Immediate','15 days','30 days','45 days','60 days','90 days'];
+// Job text: "# Heading", "## Sub-heading", "- bullet", anything else is a paragraph.
+function jdHtml(t){
+  var out='', ul=false;
+  String(t||'').split('\n').forEach(function(l){
+    l=l.replace(/\s+$/,'');
+    if(/^- /.test(l)){ if(!ul){ out+='<ul>'; ul=true; } out+='<li>'+esc(l.slice(2))+'</li>'; return; }
+    if(ul){ out+='</ul>'; ul=false; }
+    if(/^## /.test(l)) out+='<h4>'+esc(l.slice(3))+'</h4>'; else if(/^# /.test(l)) out+='<h3>'+esc(l.slice(2))+'</h3>'; else if(l.trim()) out+='<p>'+esc(l)+'</p>';
+  });
+  return out+(ul?'</ul>':'');
+}
+function openJobDetail(id){
+  if(CAREERS_MODE) return cpJob(id);
+  var j=ATS_JOBS.filter(function(x){ return x.id===id; })[0]; if(!j) return;
+  modal('<h4>'+esc(j.title)+'</h4><p class="hint" style="margin:0 0 6px">'+esc(j.dept)+' · '+esc(j.loc)+(j.type?' · '+esc(j.type):'')+(j.exp?' · '+esc(j.exp):'')+'</p><div class="cp-jd">'+(j.desc?jdHtml(j.desc):'<p>The full description will be shared as the process moves forward.</p>')+'</div>'+
+    '<div class="row"><button class="btn sec" id="djBack" type="button">'+(CAREERS_MODE?'Close':'Back to roles')+'</button><button class="btn" id="djApply" type="button">Apply now</button></div>', function(){
+    document.querySelector('#modalRoot .modal').classList.add('cpw');
+    $('djBack').onclick=function(){ if(CAREERS_MODE) closeModal(); else openCareers(); };
+    $('djApply').onclick=function(){ openApply(id); };
+  });
+}
+var PIN='<svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+function cpBody(h,mount){ $('cpBody').innerHTML=h; $('careersPage').scrollTop=0; if(mount) mount(); }
+function cpList(){
+  cpBody('<section class="cp-hero"><h1>Careers at Curefoods</h1><p>Come build the food brands people love. Pick a role to read the details and apply.</p></section>'+
+    '<main class="cp-main"><div class="cp-bar"><input id="cpQ" type="search" placeholder="Search by role, team or city" aria-label="Search roles"><span id="cpCnt" role="status"></span></div><div id="cpList"></div></main><footer class="cp-foot">We use your details only to process your application.</footer>', function(){
+    function paint(){
+      var q=($('cpQ').value||'').toLowerCase(), list=ATS_JOBS.filter(function(j){ return !q || (j.title+' '+j.dept+' '+j.loc).toLowerCase().indexOf(q)>=0; });
+      $('cpCnt').textContent=list.length+' live job'+(list.length===1?'':'s');
+      $('cpList').innerHTML=list.length?list.map(function(j){ return '<article class="cp-card"><div><h3>'+esc(j.title)+'</h3><p>'+esc(j.dept)+' · '+esc(j.loc)+(j.type?' · '+esc(j.type):'')+(j.exp?' · '+esc(j.exp):'')+'</p></div><button class="rd-btn" data-det="'+esc(j.id)+'" type="button">View &amp; apply</button></article>'; }).join(''):'<div class="cp-none">No live jobs match your search.</div>';
+      [].forEach.call($('cpList').querySelectorAll('[data-det]'),function(b){ b.onclick=function(){ cpJob(b.dataset.det); }; });
+    }
+    paint(); $('cpQ').oninput=paint;
+  });
+}
+function cpJob(id){
+  var j=ATS_JOBS.filter(function(x){ return x.id===id; })[0]; if(!j) return cpList();
+  cpBody('<section class="cj-hero"><div class="cj-w"><div><h1>'+esc(j.title)+'</h1><div class="cj-meta">'+PIN+esc(j.loc)+'</div></div><button class="cj-pill light" id="cjA1" type="button">Apply</button></div></section>'+
+    '<main class="cj-w cj-main"><a class="cj-link" href="#" id="cjAll">&larr; All open roles</a><h2>Job Description</h2><div class="cj-jd">'+(j.desc?jdHtml(j.desc):'<p>The full description will be shared as the process moves forward.</p>')+'</div><div class="cj-act"><button class="cj-pill" id="cjA2" type="button">Apply</button></div></main>', function(){
+    $('cjAll').onclick=function(e){ e.preventDefault(); cpList(); }; $('cjA1').onclick=$('cjA2').onclick=function(){ openApply(id); };
+  });
+}
+function cpDone(j){
+  cpBody('<section class="cj-hero center"><div class="cj-w"><div><h1>'+esc(j.title)+'</h1><div class="cj-meta">'+PIN+esc(j.loc)+'</div></div></div></section><main class="cj-w cj-main"><div class="cj-done"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M20 33l8 8 16-17"/></svg><p>Application submitted</p><small>Thank you. A confirmation email is on its way to you.</small><button class="cj-pill" id="cjMore" type="button">See all open roles</button></div></main>', function(){ $('cjMore').onclick=cpList; });
+}
+function showCareersPage(){
+  document.title='Careers at Curefoods';
+  ['loginWrap','app'].forEach(function(id){ var n=$(id); if(n){ n.hidden=true; n.style.setProperty('display','none','important'); } });
+  var lg=document.querySelector('.login-brand .mark img'), p=document.createElement('div'); p.id='careersPage';
+  p.innerHTML='<header class="cp-top"><div class="cj-w">'+(lg?'<img alt="Curefoods" src="'+lg.src+'">':'<b>Curefoods</b>')+'</div></header><div id="cpBody"><div class="cp-load">Loading live jobs…</div></div>';
+  document.body.appendChild(p);
+  function go(){ var m=/[?&]job=([A-Za-z0-9-]+)/.exec(location.search); if(m && ATS_JOBS.some(function(x){ return x.id===m[1]; })) cpJob(m[1]); else cpList(); }
+  if(LIVE){ api({action:'atsJobs'}).then(function(r){ if(!r.ok) throw 0; ATS_JOBS=r.jobs; go(); }).catch(function(){ cpBody('<div class="cp-none">Could not load the live jobs. Please refresh the page.</div>'); }); }
+  else go();
+}
+
 function openCareers(q){
   if(LIVE && !ATS_LOADED){ var fail=function(){ toast('Could not load the open roles. Please try again.'); }; api({action:'atsJobs'}).then(function(r){ if(!r.ok) return fail(); ATS_LOADED=true; ATS_JOBS=r.jobs; openCareers(q); }).catch(fail); return; }
   q = (q||'').toLowerCase();
@@ -663,31 +798,80 @@ document.addEventListener('click', function(e){
 });
 function openApply(id){
   var j = ATS_JOBS.filter(function(x){ return x.id===id; })[0]; if(!j) return;
-  modal('<h4>Apply for this role</h4><p>'+esc(j.title)+' · '+esc(j.dept)+' · '+esc(j.loc)+'</p>'+
-    '<div class="f"><label>Full name</label><input id="aName" autocomplete="name"></div>'+
-    '<div class="f"><label>Email</label><input id="aEmail" type="email" autocomplete="email"></div>'+
-    '<div class="f"><label>Mobile</label><input id="aPhone" type="tel" autocomplete="tel" inputmode="numeric"></div>'+
-    '<div class="f"><label for="aFile">Upload your resume (PDF or Word, up to 2 MB)</label><input id="aFile" type="file" accept=".pdf,.doc,.docx"></div>'+
-    '<div class="f"><label for="aCv">Or paste a link to your resume</label><input id="aCv" type="url" placeholder="https://"></div>'+
-    '<p class="hint" style="margin:0 0 10px">We use these details only to process this application.</p>'+
-    '<div class="row"><button class="btn sec" id="aBack" type="button">Back</button><button class="btn" id="aSubmit" type="button">Submit application</button></div>', function(){
-    $('aBack').onclick = function(){ openCareers(); };
-    $('aSubmit').onclick = function(){
-      var a = {action:'apply', job:j.id, name:$('aName').value.trim(), email:$('aEmail').value.trim(), phone:$('aPhone').value.trim(), resume:$('aCv').value.trim(), src:'careers', stage:'Applied', at:new Date().toISOString()};
-      if(!a.name || !/^\S+@\S+\.\S+$/.test(a.email) || a.phone.replace(/\D/g,'').length<10){ toast('Please enter your name, a valid email and a 10-digit mobile number.'); return; }
-      function done(){ closeModal(); toast('Application submitted for '+j.title+'. We will be in touch.'); }
-      if(LIVE){
-        var fl=$('aFile').files[0], sb=$('aSubmit');
-        var send=function(file){ sb.disabled=true; api({action:'atsApply', job:a.job, name:a.name, email:a.email, phone:a.phone, resume:a.resume, file:file}).then(function(r){ if(r.ok) done(); else { sb.disabled=false; toast(r.error||'Could not submit right now.'); } }).catch(function(){ sb.disabled=false; toast('Could not submit right now. Please try again.'); }); };
-        if(!fl) return send(null);
-        if(!/\.(pdf|docx?)$/i.test(fl.name)) return toast('Please upload a PDF or Word file.');
-        if(fl.size>2*1024*1024) return toast('That file is too large. Please upload a resume under 2 MB.');
-        var fr=new FileReader(); fr.onload=function(){ send({name:fl.name, data:String(fr.result).split(',')[1]||''}); }; fr.onerror=function(){ toast('Could not read that file.'); }; fr.readAsDataURL(fl); return; }
-      toast('Applications are not open right now. Please try again later.'); return;
-    };
-  });
+  var loc = j.loc||'the job location', NT=['Immediate','15 days','30 days','45 days','60 days','90 days'], TT=['Basic details','Employment details','Screening questions'];
+  var S={step:1,name:'',email:'',phone:'',linkedin:'',experience:'',currentCtc:'',expectedCtc:'',notice:'',relevant:'',locFit:'',note:'',cv:'',declared:false};
+  function f(i,l,x,req){ return '<div class="f"><label for="'+i+'">'+l+(req?' <span style="color:#C7391A" aria-hidden="true">*</span>':'')+'</label>'+x+'</div>'; }
+  function inp(i,l,t,v,req,ex){ return f(i,l,'<input id="'+i+'" type="'+t+'" value="'+esc(v)+'"'+(req?' aria-required="true"':'')+' '+(ex||'')+'>',req); }
+  function radios(nm,opts,v){ return opts.map(function(o){ return '<label style="display:block;margin:6px 0;font-weight:400"><input type="radio" name="'+nm+'" value="'+esc(o)+'"'+(o===v?' checked':'')+'> '+esc(o)+'</label>'; }).join(''); }
+  function val(i){ var e=$(i); return e?e.value.trim():''; }
+  function rad(nm){ var e=document.querySelector('input[name="'+nm+'"]:checked'); return e?e.value:''; }
+  function read(){
+    if(S.step===1){ S.name=val('aName'); S.email=val('aEmail'); S.phone=val('aPhone'); S.linkedin=val('aLi'); }
+    else if(S.step===2){ S.experience=val('aExp'); S.currentCtc=val('aCur'); S.expectedCtc=val('aExpCtc'); S.notice=$('aNotice').value; }
+    else { S.relevant=rad('aRel'); S.locFit=rad('aLoc'); S.note=val('aNote'); S.cv=val('aCv'); S.declared=$('aDecl').checked; }
+  }
+  function check(){
+    var lakh=function(v){ return /^\d+(\.\d+)?$/.test(v) && parseFloat(v)<=500; };
+    if(S.step===1){
+      if(!S.name || !/^\S+@\S+\.\S+$/.test(S.email) || S.phone.replace(/\D/g,'').length<10) return 'Please enter your name, a valid email and a 10-digit mobile number.';
+      if(S.linkedin && !/^https?:\/\/([a-z]{2,3}\.)?linkedin\.com\/\S{2,200}$/i.test(S.linkedin)) return 'Please enter a valid LinkedIn profile link, or leave it blank.';
+    } else if(S.step===2){
+      if(!/^\d+(\.\d+)?$/.test(S.experience) || parseFloat(S.experience)>60) return 'Please enter your total experience in years.';
+      if(!lakh(S.currentCtc) || !lakh(S.expectedCtc)) return 'Please enter your CTC in lakhs per annum, for example 14 or 22.5, not the full rupee amount.';
+      if(!S.notice) return 'Please choose your notice period.';
+    } else {
+      if(!S.relevant || !S.locFit) return 'Please answer both screening questions.';
+      if(!S.declared) return 'Please accept the declaration to continue.';
+    }
+    return '';
+  }
+  function body(){
+    if(S.step===1) return inp('aName','Full name','text',S.name,1,'autocomplete="name"')+inp('aEmail','Email','email',S.email,1,'autocomplete="email"')+inp('aPhone','Mobile','tel',S.phone,1,'autocomplete="tel" inputmode="numeric"')+inp('aLi','LinkedIn profile (optional)','url',S.linkedin,0,'placeholder="https://www.linkedin.com/in/…"');
+    if(S.step===2) return inp('aExp','Total experience (years)','text',S.experience,1,'inputmode="decimal" placeholder="e.g. 6.5"')+inp('aCur','Current CTC (in lakhs per annum)','text',S.currentCtc,1,'inputmode="decimal" placeholder="e.g. 14 or 22.5"')+inp('aExpCtc','Expected CTC (in lakhs per annum)','text',S.expectedCtc,1,'inputmode="decimal" placeholder="e.g. 18"')+
+      f('aNotice','Notice period','<select id="aNotice"><option value="">Select…</option>'+NT.map(function(n){ return '<option'+(n===S.notice?' selected':'')+'>'+n+'</option>'; }).join('')+'</select>',1);
+    return '<fieldset class="f" style="border:0;padding:0;margin:0 0 8px"><legend style="font-weight:600">Have you worked in a relevant role? <span style="color:#C7391A" aria-hidden="true">*</span></legend>'+radios('aRel',['Yes','No'],S.relevant)+'</fieldset>'+
+      '<fieldset class="f" style="border:0;padding:0;margin:0 0 8px"><legend style="font-weight:600">Are you based out of '+esc(loc)+', or ready to work from '+esc(loc)+'? <span style="color:#C7391A" aria-hidden="true">*</span></legend>'+radios('aLoc',['Based in '+loc,'Ready to work from '+loc,'No'],S.locFit)+'</fieldset>'+
+      f('aNote','Why should we consider your application? (optional)','<textarea id="aNote" rows="3" maxlength="600">'+esc(S.note)+'</textarea>')+
+      f('aFile','Upload your resume (PDF or Word, up to 2 MB)','<input id="aFile" type="file" accept=".pdf,.doc,.docx">')+inp('aCv','Or paste a link to your resume','url',S.cv,0,'placeholder="https://"')+
+      '<label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-weight:400"><input id="aDecl" type="checkbox"'+(S.declared?' checked':'')+'> <span>I declare that the information given is true and complete, and I agree to Curefoods using it to process this application. <span style="color:#C7391A" aria-hidden="true">*</span></span></label>';
+  }
+  function submit(){
+    var sb=$('aSubmit'), fl=$('aFile').files[0];
+    var det={experience:S.experience,currentCtc:S.currentCtc,expectedCtc:S.expectedCtc,notice:S.notice,relevant:S.relevant,locFit:S.locFit,linkedin:S.linkedin,note:S.note,declared:S.declared};
+    function done(){ if(CAREERS_MODE) return cpDone(j); closeModal(); toast('Application submitted for '+j.title+'. A confirmation email is on its way.'); }
+    var send=function(file){ sb.disabled=true; api({action:'atsApply', job:j.id, name:S.name, email:S.email, phone:S.phone, resume:S.cv, file:file, details:det}).then(function(r){ if(r.ok) done(); else { sb.disabled=false; toast(r.error||'Could not submit right now.'); } }).catch(function(){ sb.disabled=false; toast('Could not submit right now. Please try again.'); }); };
+    if(!fl && !S.cv) return toast('Please upload your resume or paste a link to it.');
+    if(!fl) return send(null);
+    if(!/\.(pdf|docx?)$/i.test(fl.name)) return toast('Please upload a PDF or Word file.');
+    if(fl.size>2*1024*1024) return toast('That file is too large. Please upload a resume under 2 MB.');
+    var fr=new FileReader(); fr.onload=function(){ send({name:fl.name, data:String(fr.result).split(',')[1]||''}); }; fr.onerror=function(){ toast('Could not read that file.'); }; fr.readAsDataURL(fl);
+  }
+  function showPage(){
+    var steps='<div class="steps"><div class="track"><i style="width:'+((S.step-1)*50)+'%"></i></div><ol>'+TT.map(function(t,i){ return '<li class="'+(i+1===S.step?'on':i+1<S.step?'past':'')+'"><b>'+(i+1)+'</b>'+esc(t)+'</li>'; }).join('')+'</ol></div><p class="count">Step '+S.step+' of 3</p>';
+    cpBody('<section class="cj-hero center"><div class="cj-w"><div><h1>'+esc(j.title)+'</h1><div class="cj-meta">'+PIN+esc(loc)+'</div></div></div></section>'+
+      '<main class="cj-w cj-main"><div id="formpage"><a class="cj-link" href="#" id="aJd">&larr; Back to job description</a><h2>Apply now</h2><p class="cj-note"><span class="req">*</span> Required</p>'+steps+
+      '<div class="cj-form"><div class="st">'+TT[S.step-1]+'</div><div class="cj-grid'+(S.step===3?' one':'')+'">'+body()+'</div><p class="lerror" id="aErr" role="alert"></p>'+
+      '<div class="cj-nav">'+(S.step>1?'<button class="cj-pill ghost" id="aBack" type="button">Previous</button>':'')+(S.step<3?'<button class="cj-pill nx" id="aNext" type="button">Next</button>':'<button class="cj-pill nx" id="aSubmit" type="button">Submit application</button>')+'</div></div></div></main>', function(){
+      $('aJd').onclick=function(e){ e.preventDefault(); read(); openJobDetail(id); };
+      if($('aBack')) $('aBack').onclick=function(){ read(); S.step--; showPage(); };
+      if($('aNext')) $('aNext').onclick=function(){ read(); var m=check(); if(m) return err('aErr',m); S.step++; showPage(); };
+      if($('aSubmit')) $('aSubmit').onclick=function(){ read(); var m=check(); if(m) return err('aErr',m); submit(); };
+    });
+  }
+  function show(){
+    if(CAREERS_MODE) return showPage();
+    modal('<h4>Apply for this role</h4><p>'+esc(j.title)+' · '+esc(j.dept)+' · '+esc(loc)+'</p>'+
+      '<p class="hint" style="margin:0 0 4px">Step '+S.step+' of 3 · '+TT[S.step-1]+' &nbsp;<span style="color:#C7391A">* required</span></p><div style="height:6px;background:#e3e6ee;border-radius:4px;margin:0 0 12px" role="presentation"><div style="height:6px;width:'+Math.round(S.step*100/3)+'%;background:#052264;border-radius:4px"></div></div>'+
+      body()+'<p class="lerror" id="aErr" role="alert"></p>'+
+      '<div class="row"><button class="btn sec" id="aBack" type="button">'+(S.step===1?'Back to roles':'Previous')+'</button>'+(S.step<3?'<button class="btn" id="aNext" type="button">Next</button>':'<button class="btn" id="aSubmit" type="button">Submit application</button>')+'</div>', function(){
+      $('aBack').onclick=function(){ if(S.step===1) return openJobDetail(id); read(); S.step--; show(); };
+      if($('aNext')) $('aNext').onclick=function(){ read(); var m=check(); if(m) return err('aErr',m); S.step++; show(); };
+      if($('aSubmit')) $('aSubmit').onclick=function(){ read(); var m=check(); if(m) return err('aErr',m); submit(); };
+    });
+  }
+  show();
 }
-$('jobsBtn').onclick = function(){ openCareers(); };
+$('jobsBtn').onclick = function(){ var u=location.href.split('#')[0].split('?')[0]+'?careers=1'; var a=document.createElement('a'); a.href=u; a.target='_blank'; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); };
 
 // ===================== EMPLOYEE MASTER — extra profile columns (sample) =====================
 // Same column names as the real Employee Master export, so swapping in the real sheet needs no mapping.
@@ -1173,8 +1357,56 @@ function atsLoad(done){
 }
 function atsTabs(){
   var acc=atS().data.access, t=[];
-  if(acc.recruiter||acc.hm){ t.push(['dash','Overview'],['jobs','Jobs'],['pipe','Pipeline']); }
+  if(acc.recruiter||acc.hm){ t.push(['dash','Overview'],['jobs','Jobs'],['pipe','Pipeline'],['list','List']); }
   t.push(['iv', acc.recruiter||acc.hm ? 'Interviews' : 'My interviews']); return t;
+}
+
+function lstPill(st){ var m={Applied:'new',Screening:'new','HM review':'int',Interview:'int','Final round':'off',Offer:'off',Hired:'hire',Rejected:'rej'}; return '<span class="rd-pill rd-'+(m[st]||'new')+'">'+esc(st)+'</span>'; }
+function lstBase(){
+  var a=atS(), q=(a.lq||'').toLowerCase().trim();
+  return a.data.candidates.filter(function(c){ if(!c.full) return false; if(a.lj && c.job!==a.lj) return false; var D=c.details||{}; if(a.ln && D.notice!==a.ln) return false;
+    return !q || (c.name+' '+c.email+' '+c.phone+' '+c.id+' '+(D.locFit||'')).toLowerCase().indexOf(q)!==-1; });
+}
+function lstKey(c,k){ var D=c.details||{};
+  return k==='name'?String(c.name).toLowerCase():k==='job'?String(c.jobTitle).toLowerCase():k==='exp'?(D.experience==null?-1:+D.experience):k==='ctc'?(D.expectedCtc==null?-1:+D.expectedCtc):
+    k==='notice'?NOTICE_ORD.indexOf(D.notice):k==='resume'?(c.resume?1:0):k==='stage'?atS().data.stages.indexOf(c.stage):String(c.appliedAt); }
+function lstRows(){
+  var a=atS(), k=a.sk||'time', dir=a.sd||-1, rows=lstBase().filter(function(c){ return !a.ls || c.stage===a.ls; });
+  rows.sort(function(x,y){ var p=lstKey(x,k), q=lstKey(y,k); return (p<q?-1:p>q?1:0)*dir; }); return rows;
+}
+function atsList(){ return '<div class="rd" id="atListWrap">'+atsListInner()+'</div>'; }
+function atsListInner(){
+  var a=atS(), d=a.data, base=lstBase(), cnt={}, rows=lstRows(), jobs=d.jobs.filter(function(j){ return j.hm!==undefined; }), k=a.sk||'time', dir=a.sd||-1;
+  d.stages.forEach(function(s){ cnt[s]=0; }); base.forEach(function(c){ cnt[c.stage]=(cnt[c.stage]||0)+1; });
+  var h='<div class="rd-stats"><button type="button" class="rd-stat'+(!a.ls?' on':'')+'" data-ls=""><b>'+base.length+'</b><span>All candidates</span></button>'+
+    d.stages.map(function(s){ return '<button type="button" class="rd-stat'+(a.ls===s?' on':'')+'" data-ls="'+esc(s)+'"><b>'+cnt[s]+'</b><span>'+esc(s)+'</span></button>'; }).join('')+'</div>';
+  h+='<div class="rd-bar"><input id="atLq" type="search" placeholder="Search name, email, phone or ID" aria-label="Search candidates" value="'+esc(a.lq||'')+'">'+
+    '<select id="atLj" aria-label="Job"><option value="">All jobs</option>'+jobs.map(function(j){ return '<option value="'+esc(j.id)+'"'+(a.lj===j.id?' selected':'')+'>'+esc(j.title)+'</option>'; }).join('')+'</select>'+
+    '<select id="atLn" aria-label="Notice period"><option value="">Any notice period</option>'+NOTICE_ORD.map(function(n){ return '<option'+(a.ln===n?' selected':'')+'>'+n+'</option>'; }).join('')+'</select>'+
+    '<button class="rd-btn ghost" id="atLcsv" type="button">Export CSV</button><span class="rd-cnt" role="status">'+rows.length+' of '+base.length+' shown</span></div>';
+  var cols=[['time','Applied'],['name','Candidate'],['job','Job'],['exp','Exp'],['ctc','CTC (cur → exp)'],['notice','Notice'],['resume','Resume'],['stage','Stage']];
+  h+='<div class="rd-tw"><table><thead><tr>'+cols.map(function(c){ var on=c[0]===k; return '<th class="'+(on?'sorted':'')+'" aria-sort="'+(on?(dir>0?'ascending':'descending'):'none')+'"><button class="sb" type="button" data-lk="'+c[0]+'">'+c[1]+'<span class="arr" aria-hidden="true">'+(on?(dir>0?'↑':'↓'):'↕')+'</span></button></th>'; }).join('')+'</tr></thead><tbody>'+
+    rows.map(function(c){ var D=c.details||{};
+      return '<tr tabindex="0" data-at-list="'+esc(c.id)+'"><td>'+fmtDay(c.appliedAt)+'</td><td><b>'+esc(c.name)+'</b><small>'+esc(c.email)+' · '+esc(c.phone)+'</small></td><td>'+esc(c.jobTitle)+'</td><td>'+(D.experience!=null?esc(D.experience)+' yrs':'—')+'</td><td>'+(D.currentCtc!=null?esc(D.currentCtc)+' → '+esc(D.expectedCtc)+' LPA':'—')+'</td><td>'+esc(D.notice||'—')+'</td><td>'+(c.resume?'Yes':'—')+'</td><td>'+lstPill(c.stage)+'</td></tr>'; }).join('')+'</tbody></table>'+(rows.length?'':'<div class="rd-empty">No candidates match.</div>')+'</div>';
+  return h;
+}
+function atsListPaint(){
+  var w=$('atListWrap'); if(!w) return; var f=document.activeElement, keep=f&&f.id==='atLq', pos=keep?f.selectionStart:0;
+  w.innerHTML=atsListInner(); atsListBind(); if(keep){ var n=$('atLq'); n.focus(); try{ n.setSelectionRange(pos,pos); }catch(e){} }
+}
+function csvCell(v){ v=String(v==null?'':v); if(/^[=+\-@\t\r]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; }
+function lstCsv(){
+  var H=['Applied','ID','Name','Email','Phone','Job','Stage','Experience (yrs)','Current CTC (LPA)','Expected CTC (LPA)','Notice period','Relevant role','Location answer','LinkedIn','Source'];
+  var L=[H.map(csvCell).join(',')]; lstRows().forEach(function(c){ var D=c.details||{}; L.push([String(c.appliedAt).slice(0,10),c.id,c.name,c.email,c.phone,c.jobTitle,c.stage,D.experience,D.currentCtc,D.expectedCtc,D.notice,D.relevant,D.locFit,D.linkedin,c.source].map(csvCell).join(',')); });
+  var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+L.join('\r\n')],{type:'text/csv'})); a.download='candidates.csv'; document.body.appendChild(a); a.click(); a.remove(); toast('Exported '+(L.length-1)+' candidates');
+}
+function atsListBind(){
+  var a=atS(), w=$('atListWrap'); if(!w) return;
+  [].forEach.call(w.querySelectorAll('[data-ls]'),function(b){ b.onclick=function(){ a.ls=b.dataset.ls; atsListPaint(); }; });
+  $('atLq').oninput=function(){ a.lq=this.value; atsListPaint(); }; $('atLj').onchange=function(){ a.lj=this.value; atsListPaint(); }; $('atLn').onchange=function(){ a.ln=this.value; atsListPaint(); };
+  $('atLcsv').onclick=lstCsv;
+  [].forEach.call(w.querySelectorAll('[data-lk]'),function(b){ b.onclick=function(){ var k=b.dataset.lk; if((a.sk||'time')===k) a.sd=-(a.sd||-1); else { a.sk=k; a.sd=(k==='time'||k==='exp'||k==='ctc')?-1:1; } atsListPaint(); }; });
+  [].forEach.call(w.querySelectorAll('[data-at-list]'),function(r){ var open=function(){ atsCandModal(r.dataset.atList, lstRows().map(function(c){ return c.id; })); }; r.onclick=open; r.onkeydown=function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } }; });
 }
 function atsPill(st){ var c = st==='Open'||st==='Hired'||st==='Done' ? 'closed' : st==='Rejected'||st==='Closed'||st==='Cancelled' ? 'over' : st==='Awaiting approval'||st==='On hold'||st==='Draft' ? 'open' : 'progress'; return '<span class="pill '+c+'">'+esc(st)+'</span>'; }
 function atsHTML(){
@@ -1183,7 +1415,7 @@ function atsHTML(){
   if(!a.data) return h+'<div class="panel"><p class="hint">Loading recruitment…</p></div>';
   var tabs=atsTabs(); if(!a.tab || !tabs.some(function(t){ return t[0]===a.tab; })) a.tab=tabs[0][0];
   h+='<div class="tabs" role="tablist">'+tabs.map(function(t){ return '<button class="tab'+(t[0]===a.tab?' active':'')+'" role="tab" aria-selected="'+(t[0]===a.tab)+'" data-at-tab="'+t[0]+'">'+t[1]+'</button>'; }).join('')+'</div>';
-  return h + (a.tab==='dash'?atsDash():a.tab==='jobs'?atsJobs():a.tab==='pipe'?atsPipe():atsIvs());
+  return h + (a.tab==='dash'?atsDash():a.tab==='jobs'?atsJobs():a.tab==='pipe'?atsPipe():a.tab==='list'?atsList():atsIvs());
 }
 function atsStat(label,val,sub){ return '<div class="panel" style="padding:14px"><div style="font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--ink-faint)">'+esc(label)+'</div><div style="font-size:26px;font-weight:700;margin-top:2px">'+esc(val)+'</div>'+(sub?'<div class="hint" style="margin:2px 0 0">'+esc(sub)+'</div>':'')+'</div>'; }
 function atsDash(){
@@ -1210,7 +1442,7 @@ function atsJobs(){
     if(acc.recruiter && j.status!=='Closed') a+='<button class="btn sec" data-at-jedit="'+esc(j.id)+'" type="button">Edit</button>';
     return '<div class="panel" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><b>'+esc(j.title)+'</b><div class="hint" style="margin:2px 0">'+esc(j.id)+' · '+esc(j.dept)+' · '+esc(j.loc)+(j.type?' · '+esc(j.type):'')+(j.exp?' · '+esc(j.exp):'')+'</div>'+
       '<div class="hint" style="margin:2px 0">Hiring manager: '+esc(j.hm?atN(j.hm):'not set')+' · '+j.openings+' opening'+(j.openings===1?'':'s')+' · '+n+' candidate'+(n===1?'':'s')+'</div></div>'+atsPill(j.status)+'</div>'+
-      (a?'<div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px">'+a+'<button class="btn sec" data-at-jp="'+esc(j.id)+'" type="button">Pipeline</button></div>':'<div class="row" style="margin-top:10px"><button class="btn sec" data-at-jp="'+esc(j.id)+'" type="button">Pipeline</button></div>')+'</div>';
+      (a?'<div class="row" style="margin-top:10px;flex-wrap:wrap;gap:8px">'+a+'<button class="btn sec" data-at-jp="'+esc(j.id)+'" type="button">Pipeline</button><button class="btn sec" data-at-jl="'+esc(j.id)+'" type="button">List</button>'+(j.status==='Open'?'<button class="btn sec" data-at-jc="'+esc(j.id)+'" type="button">Copy link</button>':'')+'</div>':'<div class="row" style="margin-top:10px"><button class="btn sec" data-at-jp="'+esc(j.id)+'" type="button">Pipeline</button><button class="btn sec" data-at-jl="'+esc(j.id)+'" type="button">List</button>'+(j.status==='Open'?'<button class="btn sec" data-at-jc="'+esc(j.id)+'" type="button">Copy link</button>':'')+'</div>')+'</div>';
   }).join('');
   return h;
 }
@@ -1239,9 +1471,17 @@ function atsJobModal(id){
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 12px">'+f('jtDept','Department *','<input id="jtDept" value="'+esc(j.dept)+'">')+f('jtLoc','Location *','<input id="jtLoc" value="'+esc(j.loc)+'">')+
     f('jtType','Type','<select id="jtType">'+['Full time','Contract','Intern'].map(function(x){ return '<option'+(j.type===x?' selected':'')+'>'+x+'</option>'; }).join('')+'</select>')+f('jtExp','Experience','<input id="jtExp" placeholder="e.g. 5 to 8 yrs" value="'+esc(j.exp||'')+'">')+
     f('jtOpen','Openings','<input id="jtOpen" type="number" min="1" max="99" value="'+esc(j.openings||1)+'">')+f('jtHm','Hiring manager (Employee ID)','<input id="jtHm" autocapitalize="characters" value="'+esc(j.hm||'')+'">')+'</div>'+
-    f('jtSkills','Skills (comma separated)','<input id="jtSkills" value="'+esc((j.skills||[]).join(', '))+'">')+f('jtDesc','Description shown on the careers site','<textarea id="jtDesc" rows="4">'+esc(j.desc||'')+'</textarea>')+
+    f('jtSkills','Skills (comma separated)','<input id="jtSkills" value="'+esc((j.skills||[]).join(', '))+'">')+f('jtDesc','Description shown on the careers site (# heading, ## sub-heading, - bullet)','<textarea id="jtDesc" rows="7">'+esc(j.desc||'')+'</textarea>')+'<div class="note cp-jd" id="jtPrev" style="max-height:180px" aria-live="polite"></div>'+
     '<p class="lerror" id="jtErr" role="alert"></p><div class="row"><button class="btn sec" id="jtCancel" type="button">Cancel</button><button class="btn sec" id="jtDraft" type="button">Save as draft</button><button class="btn" id="jtSend" type="button">Send for approval</button></div>', function(){
-    $('jtCancel').onclick=closeModal;
+    $('jtCancel').onclick=closeModal; var pv=function(){ $('jtPrev').innerHTML=jdHtml($('jtDesc').value)||'<p class="hint">Preview appears here.</p>'; }; $('jtDesc').oninput=pv; pv();
+    var box=document.querySelector('#modalRoot .modal'); box.classList.add('rdw');
+    var h4=box.querySelector('h4'), prev=$('jtPrev'), dl=document.createElement('div'); dl.className='dl';
+    [].slice.call(box.childNodes).forEach(function(k){ if(k!==h4 && k!==prev) dl.appendChild(k); });
+    var mh=document.createElement('div'); mh.className='mh'; mh.innerHTML='<strong class="grow" style="font:600 18px Outfit,sans-serif;color:#052264"></strong><button class="x" type="button" aria-label="Close">×</button>'; mh.firstChild.textContent=h4.textContent; mh.lastChild.onclick=closeModal;
+    var rv=document.createElement('div'); rv.className='rv'; rv.innerHTML='<div class="rh">Live preview of the careers page</div>'; var rp=document.createElement('div'); rp.className='rp'; rp.style.overflow='auto'; prev.className='cj-pv'; prev.style.maxHeight='none'; rp.appendChild(prev); rv.appendChild(rp);
+    var mb=document.createElement('div'); mb.className='mb'; mb.appendChild(dl); mb.appendChild(rv); box.innerHTML=''; box.appendChild(mh); box.appendChild(mb);
+    pv=function(){ prev.innerHTML='<div class="cj-hero"><div class="cj-w"><div><h1>'+(esc($('jtTitle').value)||'Job title')+'</h1><div class="cj-meta">'+PIN+(esc($('jtLoc').value)||'Location')+'</div></div></div></div><div class="cj-w cj-jd" style="padding-top:12px;padding-bottom:20px">'+(jdHtml($('jtDesc').value)||'<p class="hint">The description appears here as you type.</p>')+'</div>'; };
+    ['jtTitle','jtLoc','jtDesc'].forEach(function(i){ $(i).oninput=pv; }); pv();
     function save(send){
       var job={id:id||'', title:$('jtTitle').value, dept:$('jtDept').value, loc:$('jtLoc').value, type:$('jtType').value, exp:$('jtExp').value, openings:$('jtOpen').value, hm:$('jtHm').value, skills:$('jtSkills').value, desc:$('jtDesc').value, send:send};
       err('jtErr'); api({action:'atsJobSave', session:session(), job:job}).then(function(r){ if(!r.ok) return err('jtErr', r.error||'Could not save.'); closeModal(); toast(send?'Sent to the hiring manager for approval':'Saved as draft'); atsLoad(); }).catch(function(){ err('jtErr','Could not reach the server.'); });
@@ -1249,13 +1489,16 @@ function atsJobModal(id){
     $('jtDraft').onclick=function(){ save(false); }; $('jtSend').onclick=function(){ save(true); };
   });
 }
-function atsCandModal(id){
+function atsCandModal(id, nav){
+  if(nav!==undefined) AT_NAV=nav; var NV=AT_NAV;
   api({action:'atsCandidate', session:session(), id:id}).then(function(r){
     if(!r.ok) return toast(r.error||'Could not open the candidate.');
     var c=r.candidate, d=atS().data, acc=d.access, P=r.candidate.people||{}; function nm(code){ return code==='system'?'System':(P[code]?P[code]['Employee Name']:atN(code)); }
     var h='<h4>'+esc(c.name)+' '+atsPill(c.stage)+'</h4><p class="hint" style="margin:0 0 8px">'+esc(c.id)+' · '+esc(c.jobTitle)+' · '+esc(c.source||'')+' · applied '+fmtDay(c.appliedAt)+'</p>';
     if(c.full){ h+='<div class="note" style="margin-bottom:8px">'+esc(c.email)+' · '+esc(c.phone)+'</div>'; }
     if(c.resume) h+='<p style="margin:0 0 8px">'+resumeLink(c)+'</p>';
+    if(c.full && c.details){ var D=c.details, li=/^https?:\/\//.test(D.linkedin||'')?'<a href="'+esc(D.linkedin)+'" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>':'—';
+      h+='<div class="sec-h">Application answers</div><div class="note" style="margin-bottom:8px;line-height:1.7">Experience: <b>'+esc(D.experience)+' yrs</b><br>CTC: <b>'+esc(D.currentCtc)+' → '+esc(D.expectedCtc)+' LPA</b><br>Notice period: <b>'+esc(D.notice)+'</b><br>Worked in a relevant role: <b>'+esc(D.relevant)+'</b><br>Location: <b>'+esc(D.locFit)+'</b><br>LinkedIn: '+li+(D.note?'<br>Why consider: '+esc(D.note):'')+'</div>'; }
     if(c.full){
       var st=d.stages.map(function(x){ var dis=!acc.recruiter && (x==='Offer'||x==='Hired'); return '<option'+(x===c.stage?' selected':'')+(dis?' disabled':'')+'>'+x+'</option>'; }).join('');
       h+='<div class="f"><label for="cdStage">Stage</label><div style="display:flex;gap:8px"><select id="cdStage">'+st+'</select><button class="btn" id="cdMove" type="button">Move</button><button class="btn sec" id="cdReject" type="button">Reject…</button></div></div>';
@@ -1266,10 +1509,11 @@ function atsCandModal(id){
     if(c.full) h+='<div class="row" style="margin:8px 0"><button class="btn sec" id="cdSched" type="button">Schedule interview</button>'+(acc.recruiter?'<button class="btn" id="cdOffer" type="button">Make offer</button>':'')+'</div>'+
       '<div class="sec-h">Timeline</div><ul class="timeline">'+c.timeline.slice().reverse().map(function(t){ return '<li><div class="when">'+fmt(t.at)+' · '+esc(nm(t.by))+'</div><div class="what">'+esc(t.text)+'</div></li>'; }).join('')+'</ul>';
     h+='<div class="row" style="margin-top:12px"><button class="btn sec" id="cdClose" type="button">Close</button></div>';
-    modal(h, function(){
+    modal(NV?atsWrap(h,c,NV):h, function(){
+      if(NV) atsWideMount(c,NV);
       $('cdClose').onclick=closeModal;
       [].forEach.call(document.querySelectorAll('[data-at-iv2]'),function(b){ b.onclick=function(){ closeModal(); atsIvModal(b.dataset.atIv2); }; });
-      if($('cdMove')) $('cdMove').onclick=function(){ var s2=$('cdStage').value; if(s2==='Rejected') return atsRejectModal(c); api({action:'atsMove', session:session(), id:c.id, stage:s2}).then(function(x){ if(!x.ok) return toast(x.error||'Could not move.'); closeModal(); toast('Moved to '+s2); atsLoad(); }); };
+      if($('cdMove')) $('cdMove').onclick=function(){ var s2=$('cdStage').value; if(s2==='Rejected') return atsRejectModal(c); api({action:'atsMove', session:session(), id:c.id, stage:s2}).then(function(x){ if(!x.ok) return toast(x.error||'Could not move.'); if(!NV) closeModal(); toast('Moved to '+s2); atsLoad(NV?function(){ atsCandModal(c.id); }:undefined); }); };
       if($('cdReject')) $('cdReject').onclick=function(){ atsRejectModal(c); };
       if($('cdAdd')) $('cdAdd').onclick=function(){ api({action:'atsNote', session:session(), id:c.id, text:$('cdNote').value}).then(function(x){ if(!x.ok) return toast(x.error||'Could not add the note.'); toast('Note added'); atsCandModal(c.id); }); };
       if($('cdSched')) $('cdSched').onclick=function(){ atsSchedModal(c); };
@@ -1277,11 +1521,41 @@ function atsCandModal(id){
     });
   }).catch(function(){ toast('Could not reach the server.'); });
 }
+
+function atsWrap(h,c,nv){
+  var i=nv.indexOf(c.id);
+  return '<div class="mh"><button class="rd-btn ghost sm" id="atPrev" type="button"'+(i<=0?' disabled':'')+'>‹ Previous</button><span id="atPos">'+(i+1)+' of '+nv.length+'</span><button class="rd-btn ghost sm" id="atNext" type="button"'+(i>=nv.length-1?' disabled':'')+'>Next ›</button><span class="grow"></span><button class="x" id="atX" type="button" aria-label="Close">×</button></div>'+
+    '<div class="mb"><div class="dl">'+h+'<div class="quick">'+(c.email?'<a class="rd-btn ghost sm" href="mailto:'+esc(c.email)+'">Email</a>':'')+(c.phone?'<a class="rd-btn ghost sm" href="tel:'+esc(c.phone)+'">Call</a>':'')+((c.details&&/^https?:\/\//.test(c.details.linkedin||''))?'<a class="rd-btn ghost sm" href="'+esc(c.details.linkedin)+'" target="_blank" rel="noopener noreferrer">LinkedIn</a>':'')+'</div></div>'+
+    '<div class="rv"><div class="rh">Resume preview</div><div class="rp" id="atRp"><p id="atRmsg">Loading resume…</p></div></div></div>';
+}
+function atsWideMount(c,nv){
+  var box=document.querySelector('#modalRoot .modal'); box.classList.add('rdw'); AT_CUR=c.id; if(AT_BLOB){ URL.revokeObjectURL(AT_BLOB); AT_BLOB=null; }
+  var i=nv.indexOf(c.id), msg=function(t){ if(AT_CUR===c.id && $('atRp')) $('atRp').innerHTML='<p id="atRmsg">'+esc(t)+'</p>'; };
+  $('atX').onclick=closeModal; if($('atPrev')) $('atPrev').onclick=function(){ if(i>0) atsCandModal(nv[i-1]); }; if($('atNext')) $('atNext').onclick=function(){ if(i<nv.length-1) atsCandModal(nv[i+1]); };
+  if(!c.resume) return msg('No resume was uploaded.');
+  if(!/^file:/.test(c.resume)) return msg('This candidate shared a link instead of a file. Use "Open resume" on the left.');
+  api({action:'atsResume', session:session(), id:c.id}).then(function(r){
+    if(AT_CUR!==c.id) return; if(!r.ok) return msg(r.error||'Could not load the resume.');
+    if(!/pdf/i.test(r.ext||'')) return msg('Word files cannot be previewed here. Use "Open resume" on the left to download it.');
+    var bin=atob(r.base64), arr=new Uint8Array(bin.length); for(var k=0;k<bin.length;k++) arr[k]=bin.charCodeAt(k);
+    AT_BLOB=URL.createObjectURL(new Blob([arr],{type:'application/pdf'})); $('atRp').innerHTML='<iframe title="Resume preview" src="'+AT_BLOB+'"></iframe>';
+  }).catch(function(){ msg('Could not reach the server.'); });
+}
+document.addEventListener('keydown',function(e){
+  if((e.key!=='ArrowLeft' && e.key!=='ArrowRight') || !document.querySelector('#modalRoot .modal.rdw')) return;
+  var t=e.target&&e.target.tagName; if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT') return;
+  var b=$(e.key==='ArrowLeft'?'atPrev':'atNext'); if(b && !b.disabled) b.click();
+});
 function atsRejectModal(c){
-  modal('<h4>Reject '+esc(c.name)+'?</h4><div class="f"><label for="rjWhy">Reason (kept in the timeline)</label><input id="rjWhy" placeholder="e.g. Salary expectations too high"></div><p class="lerror" id="rjErr" role="alert"></p><div class="row"><button class="btn sec" id="mCancel" type="button">Cancel</button><button class="btn" id="mOk" type="button">Reject</button></div>', function(){
-    $('mCancel').onclick=function(){ atsCandModal(c.id); };
-    $('mOk').onclick=function(){ api({action:'atsMove', session:session(), id:c.id, stage:'Rejected', reason:$('rjWhy').value}).then(function(x){ if(!x.ok) return err('rjErr', x.error||'Could not reject.'); closeModal(); toast('Rejected'); atsLoad(); }); };
-  });
+  api({action:'atsRejectPreview', session:session(), id:c.id}).then(function(p){
+    var em=p.ok?p:null;
+    modal('<h4>Reject '+esc(c.name)+'?</h4><div class="f"><label for="rjWhy">Reason (kept in the timeline, not sent to the candidate)</label><input id="rjWhy" placeholder="e.g. Salary expectations too high"></div>'+
+      (em && !em.already ? '<label style="display:flex;gap:8px;align-items:center;margin:6px 0;font-weight:400"><input id="rjMail" type="checkbox" checked> Send this rejection email to the candidate</label><div class="note" style="white-space:pre-wrap;font-size:13px;max-height:220px;overflow:auto;margin-bottom:8px"><b>To:</b> '+esc(em.to)+'\n<b>Subject:</b> '+esc(em.subject)+'\n\n'+esc(em.body)+'</div>' : (em?'<p class="hint">A rejection email was already sent to this candidate.</p>':''))+
+      '<p class="lerror" id="rjErr" role="alert"></p><div class="row"><button class="btn sec" id="mCancel" type="button">Cancel</button><button class="btn" id="mOk" type="button">Reject</button></div>', function(){
+      $('mCancel').onclick=function(){ atsCandModal(c.id); };
+      $('mOk').onclick=function(){ var mail=!!($('rjMail') && $('rjMail').checked); api({action:'atsMove', session:session(), id:c.id, stage:'Rejected', reason:$('rjWhy').value, email:mail}).then(function(x){ if(!x.ok) return err('rjErr', x.error||'Could not reject.'); var keep=!!AT_NAV; if(!keep) closeModal(); atsLoad(keep?function(){ atsCandModal(c.id); }:undefined); toast(mail?(x.mail==='Sent'?'Rejected, and the email was sent':'Rejected, but the email failed'):'Rejected'); }); };
+    });
+  }).catch(function(){ toast('Could not reach the server.'); });
 }
 function atsSchedModal(c){
   function f(i,l,x){ return '<div class="f"><label for="'+i+'">'+l+'</label>'+x+'</div>'; }
@@ -1326,9 +1600,12 @@ function bindAts(){
   if($('atJob')) $('atJob').onchange=function(){ a.job=this.value; render(); };
   if($('atJobNew')) $('atJobNew').onclick=function(){ atsJobModal(''); };
   [].forEach.call(v.querySelectorAll('[data-at-jedit]'),function(b){ b.onclick=function(){ atsJobModal(b.dataset.atJedit); }; });
+  if(a.tab==='list') atsListBind();
+  [].forEach.call(v.querySelectorAll('[data-at-jl]'),function(b){ b.onclick=function(){ a.lj=b.dataset.atJl; a.ls=''; a.tab='list'; render(); }; });
+  [].forEach.call(v.querySelectorAll('[data-at-jc]'),function(b){ b.onclick=function(){ var u=location.href.split('#')[0].split('?')[0]+'?careers=1&job='+b.dataset.atJc; (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){ toast('Job link copied'); }).catch(function(){ toast(u); }); }; });
   [].forEach.call(v.querySelectorAll('[data-at-jp]'),function(b){ b.onclick=function(){ a.job=b.dataset.atJp; a.tab='pipe'; render(); }; });
   [].forEach.call(v.querySelectorAll('[data-at-js]'),function(b){ b.onclick=function(){ var p=b.dataset.atJs.split('|'); api({action:'atsJobStatus', session:session(), id:p[0], status:p[1]}).then(function(r){ if(!r.ok) return toast(r.error||'Not allowed.'); toast(p[1]==='Open'?'Job is open':'Job updated'); atsLoad(); }); }; });
-  [].forEach.call(v.querySelectorAll('[data-at-cand]'),function(b){ b.onclick=function(){ atsCandModal(b.dataset.atCand); }; });
+  [].forEach.call(v.querySelectorAll('[data-at-cand]'),function(b){ b.onclick=function(){ var ids=[],seen={}; [].forEach.call(document.querySelectorAll('[data-at-cand]'),function(x){ var k=x.dataset.atCand; if(!seen[k]){ seen[k]=1; ids.push(k); } }); atsCandModal(b.dataset.atCand, ids); }; });
   [].forEach.call(v.querySelectorAll('[data-at-iv]'),function(b){ b.onclick=function(){ atsIvModal(b.dataset.atIv); }; });
 }
 
@@ -2465,5 +2742,6 @@ $('navTickets').onclick = function(){ go('actions'); };
 
 var _renderOnce = render; render = function(){ _renderOnce.apply(this, arguments); fixLabels($('view')); };
 fixLabels(document);
+if(CAREERS_MODE) showCareersPage();
 </script></body></html>
 </body></html>
