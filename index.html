@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KCESt/7N6j9/uWq71j+TLxxNDwtIbCEYtCJDAY6jbXA='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EQ8VbclfulZKCdU0CuhQsraJxfO6QTUTO3Ai1M3ijLo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* polish */
 .lhint:empty{display:none}
 .ijp-main .n{color:var(--ink)}
@@ -2809,7 +2809,7 @@ function fxScan(){
   [].forEach.call(document.querySelectorAll(FX_SPOT.split(',').map(function(x){ return x + ':not(.fx-spot)'; }).join(',')), function(n){ n.classList.add('fx-spot'); });
   [].forEach.call(document.querySelectorAll('.trow[data-at-cand]:not([draggable]),[data-at-list]:not([draggable])'), function(n){ n.setAttribute('draggable', 'true'); });
   [].forEach.call(document.querySelectorAll('.fx-n:not([data-fx]),.mcard .badge:not([data-fx]),.ijp-chip small:not([data-fx]),.tab .n:not([data-fx]),.rd-stat b:not([data-fx])'), fxCount);
-  [].forEach.call(document.querySelectorAll('.tabs:not([data-fx])'), fxTabs);
+  [].forEach.call(document.querySelectorAll('.tabs'), function(n){ if(!n.querySelector(':scope>.fx-ind')) fxTabs(n); }); // also tab bars repainted in place (Reports)
   [].forEach.call(document.querySelectorAll('.rd th.sorted .arr:not([data-fx])'), fxArrow);
   [].forEach.call(document.querySelectorAll('.empty,.hint,.cp-load,p,button'), function(n){ var on = !n.children.length && /^(Loading|Saving|Sending|Submitting|Verifying|Uploading|Moving|Working|Undoing)\b/.test(n.textContent); if(on !== n.classList.contains('fx-ld')) n.classList.toggle('fx-ld', on); });
   if(fxSnapM) fxPlay();
