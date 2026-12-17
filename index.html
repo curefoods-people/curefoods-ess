@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EQ8VbclfulZKCdU0CuhQsraJxfO6QTUTO3Ai1M3ijLo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aS5fNnTAUUS65hl4C9gwaiR1sQ8GVC44dvAUlhpLOzQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* polish */
 .lhint:empty{display:none}
 .ijp-main .n{color:var(--ink)}
@@ -802,7 +802,7 @@ document.addEventListener('click', function(e){
 function openApply(id){
   var j = ATS_JOBS.filter(function(x){ return x.id===id; })[0]; if(!j) return;
   var loc = j.loc||'the job location', NT=['Immediate','15 days','30 days','45 days','60 days','90 days'], TT=['Basic details','Employment details','Screening questions'];
-  var S={step:1,name:'',email:'',phone:'',linkedin:'',experience:'',currentCtc:'',expectedCtc:'',notice:'',relevant:'',locFit:'',note:'',cv:'',declared:false};
+  var S={step:1,name:'',email:'',phone:'',linkedin:'',experience:'',currentCtc:'',expectedCtc:'',notice:'',relevant:'',locFit:'',pos:'',note:'',cv:'',declared:false};
   function f(i,l,x,req){ return '<div class="f"><label for="'+i+'">'+l+(req?' <span style="color:#C7391A" aria-hidden="true">*</span>':'')+'</label>'+x+'</div>'; }
   function inp(i,l,t,v,req,ex){ return f(i,l,'<input id="'+i+'" type="'+t+'" value="'+esc(v)+'"'+(req?' aria-required="true"':'')+' '+(ex||'')+'>',req); }
   function radios(nm,opts,v){ return opts.map(function(o){ return '<label style="display:block;margin:6px 0;font-weight:400"><input type="radio" name="'+nm+'" value="'+esc(o)+'"'+(o===v?' checked':'')+'> '+esc(o)+'</label>'; }).join(''); }
@@ -811,7 +811,7 @@ function openApply(id){
   function read(){
     if(S.step===1){ S.name=val('aName'); S.email=val('aEmail'); S.phone=val('aPhone'); S.linkedin=val('aLi'); }
     else if(S.step===2){ S.experience=val('aExp'); S.currentCtc=val('aCur'); S.expectedCtc=val('aExpCtc'); S.notice=$('aNotice').value; }
-    else { S.relevant=rad('aRel'); S.locFit=rad('aLoc'); S.note=val('aNote'); S.cv=val('aCv'); S.declared=$('aDecl').checked; }
+    else { S.relevant=rad('aRel'); S.locFit=rad('aLoc'); S.pos=j.dept===GEN_DEPT?val('aPos'):''; S.note=val('aNote'); S.cv=val('aCv'); S.declared=$('aDecl').checked; }
   }
   function check(){
     var lakh=function(v){ return /^\d+(\.\d+)?$/.test(v) && parseFloat(v)<=500; };
@@ -823,6 +823,7 @@ function openApply(id){
       if(!lakh(S.currentCtc) || !lakh(S.expectedCtc)) return 'Please enter your CTC in lakhs per annum, for example 14 or 22.5, not the full rupee amount.';
       if(!S.notice) return 'Please choose your notice period.';
     } else {
+      if(j.dept===GEN_DEPT && !S.pos) return 'Please tell us which position you want to apply for.';
       if(!S.relevant || !S.locFit) return 'Please answer both screening questions.';
       if(!S.declared) return 'Please accept the declaration to continue.';
     }
@@ -832,15 +833,15 @@ function openApply(id){
     if(S.step===1) return inp('aName','Full name','text',S.name,1,'autocomplete="name"')+inp('aEmail','Email','email',S.email,1,'autocomplete="email"')+inp('aPhone','Mobile','tel',S.phone,1,'autocomplete="tel" inputmode="numeric"')+inp('aLi','LinkedIn profile (optional)','url',S.linkedin,0,'placeholder="https://www.linkedin.com/in/…"');
     if(S.step===2) return inp('aExp','Total experience (years)','text',S.experience,1,'inputmode="decimal" placeholder="e.g. 6.5"')+inp('aCur','Current CTC (in lakhs per annum)','text',S.currentCtc,1,'inputmode="decimal" placeholder="e.g. 14 or 22.5"')+inp('aExpCtc','Expected CTC (in lakhs per annum)','text',S.expectedCtc,1,'inputmode="decimal" placeholder="e.g. 18"')+
       f('aNotice','Notice period','<select id="aNotice"><option value="">Select…</option>'+NT.map(function(n){ return '<option'+(n===S.notice?' selected':'')+'>'+n+'</option>'; }).join('')+'</select>',1);
-    return '<fieldset class="f" style="border:0;padding:0;margin:0 0 8px"><legend style="font-weight:600">Have you worked in a relevant role? <span style="color:#C7391A" aria-hidden="true">*</span></legend>'+radios('aRel',['Yes','No'],S.relevant)+'</fieldset>'+
+    return (j.dept===GEN_DEPT?inp('aPos','Which position are you applying for?','text',S.pos,1,'maxlength="60" placeholder="e.g. Operations Manager, Marketing Lead"'):'')+'<fieldset class="f" style="border:0;padding:0;margin:0 0 8px"><legend style="font-weight:600">Have you worked in a relevant role? <span style="color:#C7391A" aria-hidden="true">*</span></legend>'+radios('aRel',['Yes','No'],S.relevant)+'</fieldset>'+
       '<fieldset class="f" style="border:0;padding:0;margin:0 0 8px"><legend style="font-weight:600">Are you based out of '+esc(loc)+', or ready to work from '+esc(loc)+'? <span style="color:#C7391A" aria-hidden="true">*</span></legend>'+radios('aLoc',['Based in '+loc,'Ready to work from '+loc,'No'],S.locFit)+'</fieldset>'+
-      f('aNote','Why should we consider your application? (optional)','<textarea id="aNote" rows="3" maxlength="600">'+esc(S.note)+'</textarea>')+
+      f('aNote','Why should we consider your application? (optional)','<textarea id="aNote" rows="3" maxlength="500">'+esc(S.note)+'</textarea>')+
       f('aFile','Upload your resume (PDF or Word, up to 2 MB)','<input id="aFile" type="file" accept=".pdf,.doc,.docx">')+inp('aCv','Or paste a link to your resume','url',S.cv,0,'placeholder="https://"')+
       '<label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-weight:400"><input id="aDecl" type="checkbox"'+(S.declared?' checked':'')+'> <span>I declare that the information given is true and complete, and I agree to Curefoods using it to process this application. <span style="color:#C7391A" aria-hidden="true">*</span></span></label>';
   }
   function submit(){
     var sb=$('aSubmit'), fl=$('aFile').files[0];
-    var det={experience:S.experience,currentCtc:S.currentCtc,expectedCtc:S.expectedCtc,notice:S.notice,relevant:S.relevant,locFit:S.locFit,linkedin:S.linkedin,note:S.note,declared:S.declared};
+    var det={experience:S.experience,currentCtc:S.currentCtc,expectedCtc:S.expectedCtc,notice:S.notice,relevant:S.relevant,locFit:S.locFit,linkedin:S.linkedin,note:(j.dept===GEN_DEPT&&S.pos?'Position applying for: '+S.pos+'\n':'')+S.note,declared:S.declared};
     function done(){ if(CAREERS_MODE) return cpDone(j); closeModal(); toast('Application submitted for '+j.title+'. A confirmation email is on its way.'); }
     var send=function(file){ sb.disabled=true; api({action:'atsApply', job:j.id, name:S.name, email:S.email, phone:S.phone, resume:S.cv, file:file, details:det}).then(function(r){ if(r.ok) done(); else { sb.disabled=false; toast(r.error||'Could not submit right now.'); } }).catch(function(){ sb.disabled=false; toast('Could not submit right now. Please try again.'); }); };
     if(!fl && !S.cv) return toast('Please upload your resume or paste a link to it.');
