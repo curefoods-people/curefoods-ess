@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aS5fNnTAUUS65hl4C9gwaiR1sQ8GVC44dvAUlhpLOzQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w9i1Jfbmfbr6SreLnARZS8fH/aWSJdDDK1/wFtHQvbQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* polish */
 .lhint:empty{display:none}
 .ijp-main .n{color:var(--ink)}
@@ -2812,7 +2812,12 @@ function fxScan(){
   [].forEach.call(document.querySelectorAll('.fx-n:not([data-fx]),.mcard .badge:not([data-fx]),.ijp-chip small:not([data-fx]),.tab .n:not([data-fx]),.rd-stat b:not([data-fx])'), fxCount);
   [].forEach.call(document.querySelectorAll('.tabs'), function(n){ if(!n.querySelector(':scope>.fx-ind')) fxTabs(n); }); // also tab bars repainted in place (Reports)
   [].forEach.call(document.querySelectorAll('.rd th.sorted .arr:not([data-fx])'), fxArrow);
-  [].forEach.call(document.querySelectorAll('.empty,.hint,.cp-load,p,button'), function(n){ var on = !n.children.length && /^(Loading|Saving|Sending|Submitting|Verifying|Uploading|Moving|Working|Undoing)\b/.test(n.textContent); if(on !== n.classList.contains('fx-ld')) n.classList.toggle('fx-ld', on); });
+  [].forEach.call(document.querySelectorAll('.empty,.hint,.cp-load,p,button'), function(n){
+    var k = n.children.length, w = k === 1 && n.firstElementChild.classList.contains('fx-t');
+    var on = (!k || w) && /^(Loading|Saving|Sending|Submitting|Verifying|Uploading|Moving|Working|Undoing|Checking|Signing|Generating)\b/.test(n.textContent);
+    if(on && !w){ var m = /^(.*?)\s*(\u2026|\.{3})$/.exec(n.textContent); if(m){ n.innerHTML = '<span class="fx-t"></span>'; n.firstChild.appendChild(document.createTextNode(m[1])); var d = document.createElement('span'); d.className = 'fx-dots'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = '<i>.</i><i>.</i><i>.</i>'; n.firstChild.appendChild(d); } }
+    if(on !== n.classList.contains('fx-ld')) n.classList.toggle('fx-ld', on);
+  });
   if(fxSnapM) fxPlay();
 }
 new MutationObserver(function(){ if(!fxQ) fxQ = requestAnimationFrame(function(){ fxQ = 0; fxScan(); }); }).observe(document.body, {childList:true, subtree:true});
@@ -2875,10 +2880,16 @@ if(CAREERS_MODE) showCareersPage();
 .fx-ld{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(90deg,currentColor 0%,currentColor 35%,rgba(128,128,128,.45) 50%,currentColor 65%,currentColor 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:fxsh 1.4s linear infinite}
 div.fx-ld,p.fx-ld{display:flex}
 .fx-ld::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(128,128,128,.3);border-top-color:#052264;-webkit-text-fill-color:initial;animation:fxsp .7s linear infinite}
+@keyframes fxdot{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-.45em)}}
+.fx-dots{display:inline-block;margin-left:1px}.fx-dots i{display:inline-block;font-style:normal;animation:fxdot 1s ease-in-out infinite}.fx-dots i:nth-child(2){animation-delay:.15s}.fx-dots i:nth-child(3){animation-delay:.3s}
+.fx-ld .fx-t{display:inline-block}.lbtn.fx-ld::before,button.fx-ld::before{display:none}
 button.fx-ld::before{border-top-color:currentColor;width:14px;height:14px}
+button.fx-ld{-webkit-text-fill-color:currentColor;-webkit-background-clip:border-box;background-clip:border-box;background-image:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.35) 50%,rgba(255,255,255,0) 70%);background-size:250% 100%;animation:fxsh 1.2s linear infinite;opacity:1}
+button.fx-ld:disabled{opacity:.92!important;cursor:progress}
+.lbtn.fx-ld{display:flex}
 @keyframes fxsp{to{transform:rotate(360deg)}}
 @keyframes fxsh{to{background-position:-250% 0}}
-@media (prefers-reduced-motion:reduce){#fxBar,.fx-ld,.fx-ld::before{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.fx-ld{animation-duration:2.4s}}
 /* 01 press + 05 magnetic (translate via --tx/--ty set by script) + 08 expanding buttons */
 button,.mcard,.trow,a.rd-btn{transition:transform .16s var(--fx-ease)}
 button:active:not(:disabled){transform:scale(.97)}
@@ -2922,6 +2933,6 @@ body.fx-dnd [data-at-stage],body.fx-dnd [data-ls]:not([data-ls=""]){animation:fx
 #toast:hover .bar,#toast.working .bar{animation-play-state:paused}#toast.done .bar{opacity:0}
 @keyframes fxbar{to{transform:scaleX(0)}}@keyframes fxspin{to{transform:rotate(-360deg)}}
 #careersPage{overflow-x:hidden}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+@media (prefers-reduced-motion:reduce){*:not(.fx-ld):not(.fx-ld *):not(#fxBar),*:not(.fx-ld):not(.fx-ld *):not(#fxBar)::before,*:not(.fx-ld):not(.fx-ld *):not(#fxBar)::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </body></html>
