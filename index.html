@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w9i1Jfbmfbr6SreLnARZS8fH/aWSJdDDK1/wFtHQvbQ='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4VT5abjunf2RczuYTWoj0zeBOnnr5lQWnWCTbJI/Q+M='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* polish */
 .lhint:empty{display:none}
 .ijp-main .n{color:var(--ink)}
@@ -48,7 +48,7 @@
 #careersPage h1,#careersPage h2,#careersPage h3{font-family:'Outfit',system-ui,sans-serif!important}#careersPage,#careersPage .cp-main,#careersPage .cj-main{background:#fff}
 #careersPage fieldset label{text-transform:none!important;justify-content:flex-start!important;letter-spacing:0!important}#careersPage fieldset input[type=radio]{width:auto!important;margin:0!important;flex:none}#careersPage legend{text-transform:none;letter-spacing:0}
 @media (max-width:720px){.cj-grid{grid-template-columns:1fr}.cj-form{padding:4px 18px 24px}}
-.cp-gen{margin:22px 0 0;padding:18px 20px;text-align:center;background:#f5f6fa;border-radius:12px;color:#4a4a4a}.cp-gen[hidden]{display:none}.cp-linkbtn{border:0;background:none;color:#052264;font:600 16px 'Outfit',sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+.cj-resume{margin:14px 0 10px;padding:14px 16px;border:2px dashed #052264;background:#eef3ff;border-radius:12px}.cj-resume.bad{border-color:#C7391A;background:#fdeeea}.cj-resume .cj-rt{display:block;margin-bottom:6px;color:#052264;font-size:15px}.cj-resume .f{margin:0}.cj-resume input[type=file]{width:100%;padding:8px;background:#fff;border-radius:8px}.cp-gen{margin:22px 0 0;padding:18px 20px;text-align:center;background:#f5f6fa;border-radius:12px;color:#4a4a4a}.cp-gen[hidden]{display:none}.cp-linkbtn{border:0;background:none;color:#052264;font:600 16px 'Outfit',sans-serif;text-decoration:underline;cursor:pointer;padding:0}
 </style></head><body>
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -528,7 +528,7 @@ var INFLIGHT = {};     // the same request already on its way is not sent twice 
 function api(payload){
   var body=JSON.stringify(payload); if(INFLIGHT[body]) return INFLIGHT[body];
   fxBusy(1); var p = fetch(CONFIG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body})
-    .then(function(r){ return r.json(); })
+    .then(function(r){ return fxFixExp(r.json ? r.json() : r); })
     .then(function(r){ if(r && r.auth && typeof me!=='undefined' && me){ toast('Your session has expired. Please sign in again.'); signOut(); } return r; });
   var done=function(){ delete INFLIGHT[body]; fxBusy(-1); }; p.then(done,done);
   return INFLIGHT[body]=p;
@@ -825,6 +825,7 @@ function openApply(id){
     } else {
       if(j.dept===GEN_DEPT && !S.pos) return 'Please tell us which position you want to apply for.';
       if(!S.relevant || !S.locFit) return 'Please answer both screening questions.';
+      if(!$('aFile').files[0]){ var rb=$('aResBox'); if(rb){ rb.classList.add('bad'); rb.scrollIntoView({block:'center',behavior:'smooth'}); } return 'Please upload your resume (PDF or Word) to continue.'; }
       if(!S.declared) return 'Please accept the declaration to continue.';
     }
     return '';
@@ -833,10 +834,10 @@ function openApply(id){
     if(S.step===1) return inp('aName','Full name','text',S.name,1,'autocomplete="name"')+inp('aEmail','Email','email',S.email,1,'autocomplete="email"')+inp('aPhone','Mobile','tel',S.phone,1,'autocomplete="tel" inputmode="numeric"')+inp('aLi','LinkedIn profile (optional)','url',S.linkedin,0,'placeholder="https://www.linkedin.com/in/…"');
     if(S.step===2) return inp('aExp','Total experience (years)','text',S.experience,1,'inputmode="decimal" placeholder="e.g. 6.5"')+inp('aCur','Current CTC (in lakhs per annum)','text',S.currentCtc,1,'inputmode="decimal" placeholder="e.g. 14 or 22.5"')+inp('aExpCtc','Expected CTC (in lakhs per annum)','text',S.expectedCtc,1,'inputmode="decimal" placeholder="e.g. 18"')+
       f('aNotice','Notice period','<select id="aNotice"><option value="">Select…</option>'+NT.map(function(n){ return '<option'+(n===S.notice?' selected':'')+'>'+n+'</option>'; }).join('')+'</select>',1);
-    return (j.dept===GEN_DEPT?inp('aPos','Which position are you applying for?','text',S.pos,1,'maxlength="60" placeholder="e.g. Operations Manager, Marketing Lead"'):'')+'<fieldset class="f" style="border:0;padding:0;margin:0 0 8px"><legend style="font-weight:600">Have you worked in a relevant role? <span style="color:#C7391A" aria-hidden="true">*</span></legend>'+radios('aRel',['Yes','No'],S.relevant)+'</fieldset>'+
+    return '<div class="cj-resume" id="aResBox"><b class="cj-rt">Upload your resume <span style="color:#C7391A" aria-hidden="true">*</span></b>'+f('aFile','PDF or Word, up to 5 MB','<input id="aFile" type="file" accept=".pdf,.doc,.docx" required>')+'<input id="aCv" type="hidden" value=""></div>'+(j.dept===GEN_DEPT?inp('aPos','Which position are you applying for?','text',S.pos,1,'maxlength="60" placeholder="e.g. Operations Manager, Marketing Lead"'):'')+'<fieldset class="f" style="border:0;padding:0;margin:0 0 8px"><legend style="font-weight:600">Have you worked in a relevant role? <span style="color:#C7391A" aria-hidden="true">*</span></legend>'+radios('aRel',['Yes','No'],S.relevant)+'</fieldset>'+
       '<fieldset class="f" style="border:0;padding:0;margin:0 0 8px"><legend style="font-weight:600">Are you based out of '+esc(loc)+', or ready to work from '+esc(loc)+'? <span style="color:#C7391A" aria-hidden="true">*</span></legend>'+radios('aLoc',['Based in '+loc,'Ready to work from '+loc,'No'],S.locFit)+'</fieldset>'+
-      f('aNote','Why should we consider your application? (optional)','<textarea id="aNote" rows="3" maxlength="500">'+esc(S.note)+'</textarea>')+
-      f('aFile','Upload your resume (PDF or Word, up to 2 MB)','<input id="aFile" type="file" accept=".pdf,.doc,.docx">')+inp('aCv','Or paste a link to your resume','url',S.cv,0,'placeholder="https://"')+
+      f('aNote','Why should we hire you? (optional)','<textarea id="aNote" rows="2" maxlength="500" style="min-height:0;height:58px">'+esc(S.note)+'</textarea>')+
+      
       '<label style="display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-weight:400"><input id="aDecl" type="checkbox"'+(S.declared?' checked':'')+'> <span>I declare that the information given is true and complete, and I agree to Curefoods using it to process this application. <span style="color:#C7391A" aria-hidden="true">*</span></span></label>';
   }
   function submit(){
@@ -844,10 +845,10 @@ function openApply(id){
     var det={experience:S.experience,currentCtc:S.currentCtc,expectedCtc:S.expectedCtc,notice:S.notice,relevant:S.relevant,locFit:S.locFit,linkedin:S.linkedin,note:(j.dept===GEN_DEPT&&S.pos?'Position applying for: '+S.pos+'\n':'')+S.note,declared:S.declared};
     function done(){ if(CAREERS_MODE) return cpDone(j); closeModal(); toast('Application submitted for '+j.title+'. A confirmation email is on its way.'); }
     var send=function(file){ sb.disabled=true; api({action:'atsApply', job:j.id, name:S.name, email:S.email, phone:S.phone, resume:S.cv, file:file, details:det}).then(function(r){ if(r.ok) done(); else { sb.disabled=false; toast(r.error||'Could not submit right now.'); } }).catch(function(){ sb.disabled=false; toast('Could not submit right now. Please try again.'); }); };
-    if(!fl && !S.cv) return toast('Please upload your resume or paste a link to it.');
+    if(!fl) return toast('Please upload your resume to continue.');
     if(!fl) return send(null);
     if(!/\.(pdf|docx?)$/i.test(fl.name)) return toast('Please upload a PDF or Word file.');
-    if(fl.size>2*1024*1024) return toast('That file is too large. Please upload a resume under 2 MB.');
+    if(fl.size>5*1024*1024) return toast('That file is too large. Please upload a resume under 5 MB.');
     var fr=new FileReader(); fr.onload=function(){ send({name:fl.name, data:String(fr.result).split(',')[1]||''}); }; fr.onerror=function(){ toast('Could not read that file.'); }; fr.readAsDataURL(fl);
   }
   function showPage(){
@@ -2796,6 +2797,8 @@ function fxArrow(a){
   var k = btn.dataset.lk, asc = b.getAttribute('aria-sort') === 'ascending', prev = fxSort;
   a.animate(prev.k === k && prev.asc !== asc ? [{transform:'rotate(180deg)'},{transform:'none'}] : [{transform:'scale(.3)', opacity:0},{transform:'none', opacity:1}], {duration:360, easing:FX_EASE}); fxSort = {k:k, asc:asc};
 }
+// Sheets turns a typed "3-5" into a date; show it as "3-5 Years" again
+function fxFixExp(r){ if(r && r.jobs && r.jobs.forEach) r.jobs.forEach(function(j){ var m = j && typeof j.exp === 'string' && /^\w{3} (\w{3}) (\d{2}) \d{4} \d\d:\d\d:\d\d GMT/.exec(j.exp); if(m) j.exp = ('JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[1]) / 3 + 1) + '-' + (+m[2]) + ' Years'; }); return r; }
 // loading: top progress bar while any backend call is in flight
 var fxN = 0, fxB = null, fxT = 0;
 function fxBusy(d){
