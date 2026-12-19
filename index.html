@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4VT5abjunf2RczuYTWoj0zeBOnnr5lQWnWCTbJI/Q+M='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OSoMD4XTBIsuGzcj2c7EKVG8Ebrx7d43rZ7caJ4R++0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* polish */
 .lhint:empty{display:none}
 .ijp-main .n{color:var(--ink)}
@@ -52,7 +52,7 @@
 </style></head><body>
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Curefoods Employee Self Service Portal</title>
+<title>Curefoods Employee Self Service Portal</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22119 427.5 140 140%22%3E%3Crect x=%22119%22 y=%22427.5%22 width=%22140%22 height=%22140%22 rx=%2228%22 fill=%22%23042b85%22/%3E%3Cpath fill=%22%23fff%22 d=%22M195.75%2C450.46c12.24%2C0%2C21.1%2C4.08%2C26.46%2C7.58%2C3.85%2C2.8%2C4.2%2C6.53%2C1.63%2C10.61l-3.5%2C5.83c-2.56%2C4.31-6.06%2C4.78-10.37%2C2.21-3.96-2.21-8.63-3.85-13.06-3.85-15.5%2C0-20.4%2C10.72-20.4%2C20.28s5.6%2C21.57%2C20.28%2C21.57c5.25%2C0%2C10.49-2.21%2C14.57-5.01%2C4.2-2.8%2C7.81-2.68%2C10.61%2C1.52l4.08%2C5.6c2.56%2C3.85%2C2.45%2C7.81-1.4%2C10.61-5.71%2C4.43-15.39%2C9.68-29.03%2C9.68-27.39%2C0-44.53-18.42-44.53-43.36s18.3-43.25%2C44.65-43.25Z%22/%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@400;500;600&display=swap');
 :root{
@@ -454,8 +454,8 @@ button{font-family:inherit}
 // ---- security guards ----
 if(window.top!==window.self){ try{ window.top.location=window.self.location; }catch(e){ document.documentElement.innerHTML=''; } }     // never render inside someone else's frame
 (function(){
-  var IDLE_MS = 15*60*1000, timer = null;
-  function bump(){ clearTimeout(timer); if(typeof me!=='undefined' && me) timer=setTimeout(function(){ if(me){ toast('Signed out after 15 minutes of inactivity.'); signOut(); } }, IDLE_MS); }
+  var IDLE_MS = 5*60*1000, WARN_MS = 30*1000, timer = null, warn = null;
+  function bump(){ clearTimeout(timer); clearTimeout(warn); if(typeof me!=='undefined' && me){ warn=setTimeout(function(){ if(me) toast('You will be signed out in 30 seconds due to inactivity. Tap or press a key to stay signed in.'); }, IDLE_MS-WARN_MS); timer=setTimeout(function(){ if(me){ toast('Signed out after 5 minutes of inactivity.'); signOut(); } }, IDLE_MS); } }
   ['click','keydown','touchstart','scroll'].forEach(function(ev){ window.addEventListener(ev, bump, {passive:true}); });
   setInterval(function(){ if(typeof me!=='undefined' && me && !timer) bump(); }, 30000);
   window.addEventListener('pageshow', function(e){ if(e.persisted) location.reload(); });
@@ -1519,7 +1519,7 @@ function atsCandModal(id, nav){
       if(NV) atsWideMount(c,NV);
       $('cdClose').onclick=closeModal;
       [].forEach.call(document.querySelectorAll('[data-at-iv2]'),function(b){ b.onclick=function(){ closeModal(); atsIvModal(b.dataset.atIv2); }; });
-      if($('cdMove')) $('cdMove').onclick=function(){ var s2=$('cdStage').value; if(s2==='Rejected') return atsRejectModal(c); api({action:'atsMove', session:session(), id:c.id, stage:s2}).then(function(x){ if(!x.ok) return toast(x.error||'Could not move.'); if(!NV) closeModal(); fxSnap(); toastUndo('Moved to '+s2, function(){ return api({action:'atsMove', session:session(), id:c.id, stage:c.stage}).then(function(y){ if(!y.ok) throw 0; fxSnap(); atsLoad(NV?function(){ atsCandModal(c.id); }:undefined); }); }); atsLoad(NV?function(){ atsCandModal(c.id); }:undefined); }); };
+      if($('cdMove')) $('cdMove').onclick=function(){ var s2=$('cdStage').value; if(s2==='Rejected') return atsRejectModal(c); if(!NV) closeModal(); var pv=c.stage; toastUndo('Moved to '+s2, function(){ return fxMoveOpt(c.id, pv).then(function(k){ if(!k) throw 0; fxAfterMove(NV, c.id); }); }); fxMoveOpt(c.id, s2).then(function(k){ if(k) fxAfterMove(NV, c.id); }); };
       if($('cdReject')) $('cdReject').onclick=function(){ atsRejectModal(c); };
       if($('cdAdd')) $('cdAdd').onclick=function(){ api({action:'atsNote', session:session(), id:c.id, text:$('cdNote').value}).then(function(x){ if(!x.ok) return toast(x.error||'Could not add the note.'); toast('Note added'); atsCandModal(c.id); }); };
       if($('cdSched')) $('cdSched').onclick=function(){ atsSchedModal(c); };
@@ -2842,14 +2842,21 @@ document.addEventListener('click', function(e){
 // 11 drag and drop: drag a candidate onto a stage (Pipeline chips, List stage cards)
 var fxDrag = null;
 function fxDropEl(e){ var t = e.target.closest && e.target.closest('[data-at-stage],[data-ls]'); return t && (t.dataset.atStage || t.dataset.ls) ? t : null; }
+var fxPend = 0;
+// optimistic stage move: repaint at once, save in the background, roll back if the server says no
+function fxMoveOpt(id, st){
+  var d = atS().data, c = d && d.candidates.filter(function(x){ return x.id === id; })[0], prev = c && c.stage;
+  function back(m){ fxPend--; if(c) c.stage = prev; fxSnap(); render(); toast(m); return false; }
+  if(c){ c.stage = st; fxPend++; fxSnap(); render(); } else fxPend++;
+  return api({action:'atsMove', session:session(), id:id, stage:st}).then(function(x){ if(!x.ok) return back(x.error || 'Could not move.'); fxPend--; return true; }, function(){ return back('Could not reach the server.'); });
+}
+function fxAfterMove(nv, id){ if(!fxPend) atsLoad(nv ? function(){ atsCandModal(id); } : undefined); }
 function fxMoveTo(id, st){
   var d = atS().data, c = d && d.candidates.filter(function(x){ return x.id === id; })[0]; if(!c || c.stage === st) return;
   if(st === 'Rejected') return atsRejectModal(c);
   var prev = c.stage;
-  api({action:'atsMove', session:session(), id:id, stage:st}).then(function(x){
-    if(!x.ok) return toast(x.error || 'Could not move.');
-    fxSnap(); toastUndo(c.name + ' moved to ' + st, function(){ return api({action:'atsMove', session:session(), id:id, stage:prev}).then(function(y){ if(!y.ok) throw 0; fxSnap(); atsLoad(); }); }); atsLoad();
-  });
+  toastUndo(c.name + ' moved to ' + st, function(){ return fxMoveOpt(id, prev).then(function(k){ if(!k) throw 0; fxAfterMove(); }); });
+  fxMoveOpt(id, st).then(function(k){ if(k) fxAfterMove(); });
 }
 document.addEventListener('dragstart', function(e){ var el = e.target.closest && e.target.closest('[data-at-cand][draggable],[data-at-list][draggable]'); if(!el) return; fxDrag = el.dataset.atCand || el.dataset.atList; el.classList.add('fx-dragging'); e.dataTransfer.effectAllowed = 'move'; try{ e.dataTransfer.setData('text/plain', fxDrag); }catch(x){} document.body.classList.add('fx-dnd'); });
 document.addEventListener('dragend', function(){ fxDrag = null; document.body.classList.remove('fx-dnd'); [].forEach.call(document.querySelectorAll('.fx-dragging,.fx-over'), function(n){ n.classList.remove('fx-dragging', 'fx-over'); }); });
