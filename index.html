@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7Qtd0yG7uv6tp2xgGyvQVNk/jBEfqzgKDuqVW+sm2yc='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22119 427.5 140 140%22%3E%3Crect x=%22119%22 y=%22427.5%22 width=%22140%22 height=%22140%22 rx=%2228%22 fill=%22%23042b85%22/%3E%3Cpath fill=%22%23fff%22 d=%22M195.75%2C450.46c12.24%2C0%2C21.1%2C4.08%2C26.46%2C7.58%2C3.85%2C2.8%2C4.2%2C6.53%2C1.63%2C10.61l-3.5%2C5.83c-2.56%2C4.31-6.06%2C4.78-10.37%2C2.21-3.96-2.21-8.63-3.85-13.06-3.85-15.5%2C0-20.4%2C10.72-20.4%2C20.28s5.6%2C21.57%2C20.28%2C21.57c5.25%2C0%2C10.49-2.21%2C14.57-5.01%2C4.2-2.8%2C7.81-2.68%2C10.61%2C1.52l4.08%2C5.6c2.56%2C3.85%2C2.45%2C7.81-1.4%2C10.61-5.71%2C4.43-15.39%2C9.68-29.03%2C9.68-27.39%2C0-44.53-18.42-44.53-43.36s18.3-43.25%2C44.65-43.25Z%22/%3E%3C/svg%3E"><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jK1GQOAoeLOEPT6HZef7A0vlo6SZ1UU1AKHomtXINN8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22119 427.5 140 140%22%3E%3Crect x=%22119%22 y=%22427.5%22 width=%22140%22 height=%22140%22 rx=%2228%22 fill=%22%23042b85%22/%3E%3Cpath fill=%22%23fff%22 d=%22M195.75%2C450.46c12.24%2C0%2C21.1%2C4.08%2C26.46%2C7.58%2C3.85%2C2.8%2C4.2%2C6.53%2C1.63%2C10.61l-3.5%2C5.83c-2.56%2C4.31-6.06%2C4.78-10.37%2C2.21-3.96-2.21-8.63-3.85-13.06-3.85-15.5%2C0-20.4%2C10.72-20.4%2C20.28s5.6%2C21.57%2C20.28%2C21.57c5.25%2C0%2C10.49-2.21%2C14.57-5.01%2C4.2-2.8%2C7.81-2.68%2C10.61%2C1.52l4.08%2C5.6c2.56%2C3.85%2C2.45%2C7.81-1.4%2C10.61-5.71%2C4.43-15.39%2C9.68-29.03%2C9.68-27.39%2C0-44.53-18.42-44.53-43.36s18.3-43.25%2C44.65-43.25Z%22/%3E%3C/svg%3E"><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* polish */
 .lhint:empty{display:none}
 .ijp-main .n{color:var(--ink)}
@@ -1848,6 +1848,7 @@ function render(){
   else if(ui.view==='profile') v.innerHTML = profileHTML();
   else if(ui.view==='pinreset') v.innerHTML = pinResetHTML();
   else if(ui.view==='viewas') v.innerHTML = viewAsHTML();
+  else if(ui.view==='pms') v.innerHTML = pmsHTML();
   else if(ui.view==='settings') v.innerHTML = settingsHTML();
   else if(ui.view==='exitlookup') v.innerHTML = exitHTML();
   else if(ui.view==='offergen') v.innerHTML = offerGenHTML();
@@ -2262,6 +2263,7 @@ function homeHTML(){
   function tile(go, ic, t, s2, grp, badge){ return '<button class="mcard hm-t" data-go="'+go+'">'+(badge?'<span class="badge">'+badge+'</span>':'')+'<div class="ic">'+ic+'</div><div><div class="hm-g">'+grp+'</div><div class="t">'+t+'</div><div class="s">'+s2+'</div></div></button>'; }
   var tiles = '' +
     tile('ijp', ICON_JOB, 'Internal Job Posting', 'Open roles for returning employees', 'Employee info') +
+    (me.PmsAccess && !impState() ? tile('pms', ICON_ATS, 'Performance review', 'Self review and your team\u2019s reviews', 'Employee info') : '') +
     (LIVE && !impState() ? tile('referral', ICON_REF, 'Refer a Candidate', 'Refer someone for a role at Curefoods', 'HR processes') : '') +
     (atsOK() ? tile('ats', ICON_ATS, 'Recruitment', 'Jobs, candidates, interviews', 'HR processes') : '') +
     ((hr || atsOK()) && !impState() ? tile('exitlookup', ICON_OFFER, 'Exit employee details', 'Verify past employees before rejoining', 'HR processes') : '') +
@@ -2298,6 +2300,7 @@ function stPaint(r){
     stArea('stHead','HR Head',r.heads,'Receives confidential (POSH) tickets and escalations.')+
     '<h4 class="st-h4">Payroll: who can generate payslips</h4>'+r.payroll.map(function(e){ return stArea('stPay_'+e.key, e.name, e.value, 'Employee IDs.'); }).join('')+
     '<p class="lerror" id="stRoleErr"></p><button class="btn" id="stRoleSave" type="button">Save roles</button></div>'+
+    '<div class="panel" style="margin-top:16px"><h3 class="st-h">General setup</h3><p class="hint">Saved values apply straight away.</p>'+r.general.map(function(g){ return '<div class="f"><label for="stG_'+esc(g.key)+'">'+esc(g.label)+'</label><input id="stG_'+esc(g.key)+'" value="'+esc(g.value||'')+'"><p class="hint" style="margin:4px 0 0">'+esc(g.hint)+'</p></div>'; }).join('')+'<p class="lerror" id="stGErr"></p><button class="btn" id="stGSave" type="button">Save general setup</button></div>'+
     '<div class="panel" style="margin-top:16px"><h3 class="st-h">Minimum wages by state</h3><p class="hint">Monthly amounts used by the offer-letter salary calculation.'+(r.custom?'':' Showing the built-in table; saving here replaces it.')+'</p>'+
     '<table class="st-t"><thead><tr><th>State</th><th>Unskilled (₹)</th><th>Skilled (₹)</th><th></th></tr></thead><tbody id="stWB">'+r.wages.map(stRow).join('')+'</tbody></table>'+
     '<div class="row" style="margin-top:10px"><button class="btn sec" id="stAdd" type="button">Add a state</button></div><p class="lerror" id="stWErr"></p><button class="btn" id="stWSave" type="button">Save minimum wages</button></div>';
@@ -2308,6 +2311,10 @@ function stPaint(r){
     var b=$('stRoleSave'); b.disabled=true; err('stRoleErr'); var pay={};
     r.payroll.forEach(function(e){ pay[e.key]=$('stPay_'+e.key).value; });
     api({action:'settingsSave', session:session(), section:'roles', admins:$('stAdm').value, heads:$('stHead').value, payroll:pay}).then(function(x){ b.disabled=false; if(!x.ok) return err('stRoleErr', x.error||'Could not save.'); toast('Roles saved'); }).catch(function(){ b.disabled=false; err('stRoleErr','Could not reach the server.'); });
+  };
+  $('stGSave').onclick=function(){
+    var b=$('stGSave'); b.disabled=true; err('stGErr'); var vals={}; r.general.forEach(function(g){ vals[g.key]=$('stG_'+g.key).value; });
+    api({action:'settingsSave', session:session(), section:'general', values:vals}).then(function(x){ b.disabled=false; if(!x.ok) return err('stGErr', x.error||'Could not save.'); toast('Setup saved'); }).catch(function(){ b.disabled=false; err('stGErr','Could not reach the server.'); });
   };
   $('stWSave').onclick=function(){
     var b=$('stWSave'); b.disabled=true; err('stWErr');
@@ -2351,6 +2358,180 @@ function atsAssign(id){
     $('asSave').onclick=function(){ var b=$('asSave'); b.disabled=true; err('asErr');
       api({action:'atsJobAssign', session:session(), id:id, codes:$('asCodes').value}).then(function(r){ b.disabled=false; if(!r.ok) return err('asErr', r.error||'Could not save.'); closeModal(); toast('Job assignment saved'); atsLoad(); }).catch(function(){ b.disabled=false; err('asErr','Could not reach the server.'); }); };
   });
+}
+
+
+/* ---------- PMS: performance review ---------- */
+var PM={d:null, tab:'me', who:null, dr:{}};
+function pmsHTML(){ return '<div class="crumb"><button class="iconbtn" data-go="home">'+ICON_BACK+'</button><h2>Performance review</h2></div><div id="pmBody"><div class="empty">Loading\u2026</div></div>'; }
+function bindPms(){
+  if(!LIVE){ $('pmBody').innerHTML='<div class="panel"><div class="note">Performance review opens once the portal is connected to its backend.</div></div>'; return; }
+  api({action:'pmsHome', session:session()}).then(function(r){ if(!$('pmBody')) return; if(!r.ok){ $('pmBody').innerHTML='<div class="panel"><div class="note">'+esc(r.error||'Could not load.')+'</div></div>'; return; } PM.d=r; PM.who=null; if(PM.u!==me['Employee Code']){ PM.u=me['Employee Code']; PM.tab='me'; PM.seen=0; PM.dr={}; PH.f='All'; } pmPaint(); }).catch(function(){ if($('pmBody')) $('pmBody').innerHTML='<div class="panel"><div class="note">Could not reach the server.</div></div>'; });
+}
+function pmCards(){ [].forEach.call(document.querySelectorAll('#pmMain table.st-c'),function(t){ var h=[].map.call(t.querySelectorAll('thead th'),function(x){ return x.textContent; }); [].forEach.call(t.querySelectorAll('tbody tr'),function(tr){ [].forEach.call(tr.children,function(td,i){ if(h[i]) td.setAttribute('data-l',h[i]); }); }); }); }
+/* Cycle strip: the cycle, then each deadline with where this person stands */
+function pmDue(d){
+  var D=d.dates||{}, t=new Date(Date.now()+19800000).toISOString().slice(0,10), n=d.team.filter(function(x){ return !x.mgrDone; }).length;
+  var left=function(x){ var k=Math.round((Date.parse(x)-Date.parse(t))/864e5); return k<0?['Overdue','late']:k===0?['Due today','late']:[k+(k===1?' day left':' days left'),'']; };
+  var st=function(x){ return !d.open?['Closed','']:x?left(x):['Pending','']; };
+  var self=d.self?['Submitted','ok']:d.inCycle?st(D.self):null, mgr=d.team.length?(n?st(D.mgr):['All done','ok']):d.inCycle?(d.mgrDone?['Completed','ok']:['Pending','']):null;
+  var cell=function(l,v,s_){ return '<div><span>'+l+'</span><p><b>'+v+'</b>'+(s_?'<em class="'+s_[1]+'">'+s_[0]+'</em>':'')+'</p></div>'; }, day=function(x){ return x?'Due '+fmtDay(x+'T00:00:00'):'No due date'; };
+  return '<div class="pr-cy">'+cell('Review cycle',esc(d.cycle),d.open?['Open','ok']:['Closed',''])+cell('Self review',day(D.self),self)+cell(d.team.length&&n?'Manager review, '+n+' to go':'Manager review',day(D.mgr),mgr)+(d.sheet?'<a href="'+esc(d.sheet)+'" target="_blank" rel="noopener">Open review sheet</a>':'')+'</div>';
+}
+function pmPaint(){
+  var d=PM.d, b=$('pmBody'), adm=!!me['Is Admin'], isHr=isHR(me)||adm||me.Role==='hrhead';
+  if(!d.cycle){ b.innerHTML='<div class="panel"><div class="note">No review cycle is open right now.</div></div>'; return; }
+  var tabs=[['me','My review']]; if(d.team.length) tabs.push(['team','My team',d.team.filter(function(t){ return t.selfDone && !t.mgrDone; }).length]); if(d.team2.length) tabs.push(['team2','Teams under me']);
+  if(isHr) tabs.push(['status','Status'],['rep','Reports']);
+  if(PM.tab==='me'&&!d.inCycle&&tabs.length>1&&!PM.seen) PM.tab=tabs[1][0]; PM.seen=1;
+  if(!tabs.some(function(t){ return t[0]===PM.tab; })) PM.tab='me';
+  b.innerHTML=pmDue(d)+
+    (tabs.length>1?'<div class="pr-tabs" role="group" aria-label="View">'+tabs.map(function(t){ return '<button type="button" aria-pressed="'+(PM.tab===t[0])+'" data-pt="'+t[0]+'">'+t[1]+(t[2]?'<small>'+t[2]+'</small>':'')+'</button>'; }).join('')+'</div>':'')+'<div id="pmMain"></div>';
+  [].forEach.call(b.querySelectorAll('[data-pt]'),function(x){ x.onclick=function(){ PM.tab=x.dataset.pt; PM.who=null; pmPaint(); }; });
+  ({team:pmTeam, team2:pmTeam, status:pmStatus, rep:pmRep}[PM.tab]||pmMine)();
+}
+function pmFirst(n){ return String(n||'').trim().split(/\s+/)[0]; }
+/* 1 to 5 scale. own = the employee's own rating, marked with a dot when a manager is rating */
+function pmScale(k,label,val,own){
+  var o=''; for(var i=1;i<=5;i++) o+='<button type="button" class="pm-n'+(own===i?' own':'')+'" role="radio" aria-checked="'+(val===i)+'"'+(own===i?' title="Their own rating"':'')+' data-k="'+k+'" data-v="'+i+'">'+i+'</button>';
+  return '<div class="pm-rate" role="radiogroup" aria-label="'+esc(label)+'">'+o+'</div>';
+}
+/* One question. o = {q, rk: rating key, rl: rating label, rv, tk: text key, tl: text label, tv, min: required text length, rows, own: {r,t}} */
+function pmRow(o,ro,who){
+  var ev=o.own&&(o.own.r||String(o.own.t||'').trim())?'<div class="pr-ev"><span>'+esc(who)+(o.own.r?' rated <b>'+o.own.r+' / 5</b>':' wrote')+'</span>'+(String(o.own.t||'').trim()?'<p>'+esc(o.own.t)+'</p>':'')+'</div>':'', a='';
+  if(ro){
+    if(o.rk) a+='<div class="pr-sv">'+(o.rl?'<span>'+esc(o.rl)+'</span>':'')+'<b>'+(o.rv||'\u2013')+'</b> / 5</div>';
+    if(String(o.tv||'').trim()) a+='<p class="pr-tx">'+esc(o.tv)+'</p>'; else if(!o.rk) a+='<p class="pr-tx none">No answer</p>';
+  } else {
+    if(o.rk) a+=(o.rl?'<span class="pr-lb">'+esc(o.rl)+'</span>':'')+pmScale(o.rk,o.rl||o.q,o.rv,o.own&&o.own.r);
+    a+='<textarea id="pt_'+o.tk+'" rows="'+(o.rows||2)+'" maxlength="2000" aria-label="'+esc(o.q)+'" placeholder="'+esc(o.tl)+'"'+(o.min?' data-min="'+o.min+'"':'')+'>'+esc(o.tv||'')+'</textarea>';
+  }
+  return '<div class="pr-row"><div class="pr-l"><p class="pr-q">'+esc(o.q)+'</p>'+ev+'</div><div class="pr-r">'+a+'</div></div>';
+}
+/* kind: 'self' | 'mgr'. v = answers; ro = read only; own = the employee's self review, shown beside a manager's answers; head = rail heading HTML; who = employee first name */
+function pmForm(kind,v,ro,own,head,who){
+  v=v||{}; var r=v.r||{}, t=v.t||{}, ov=v.o||[], sp=PM.d.spec, L=sp.labels[kind], me_=kind==='self', S=own||null, ok=PM.ok||[], rk=me_?'okrScore':'okrRating';
+  var row=function(o){ return pmRow(o,ro,who); }, ow=function(rk_,tk){ return S?{r:(S.r||{})[rk_],t:(S.t||{})[tk]}:null; };
+  /* section names, order and wording come from the Questions tab; behaviour titles (before the colon) are left out */
+  var B={}; sp.behaviours.forEach(function(b){ B[b[0]]=b[me_?2:3]; });
+  var one=function(k){
+    if(B[k]) return row({q:B[k], rk:k, rv:r[k], tk:'c_'+k, tl:me_?'Add an example (optional)':'Add feedback (optional)', tv:t['c_'+k], own:ow(k,'c_'+k)});
+    if(k==='okr') return ok.map(function(it,i){ var o=ov[i]||{}, so=S&&(S.o||[])[i]; return row({q:it, rk:'o_'+i, rv:o.r, tk:'po_'+i, tl:me_?'What did you achieve?':'Add a comment (optional)', tv:o.u, min:me_?3:0, own:so?{r:so.r,t:so.u}:null}); }).join('')+row({q:L.okr, rk:rk, rl:L[rk], rv:r[rk], tk:'okr', tl:me_?'Write your update':'Add a comment (optional)', tv:t.okr, min:me_?10:0, rows:4, own:ow('okrScore','okr')});
+    if(k==='special') return row({q:L.special, rk:'specialScore', rl:L.specialScore, rv:r.specialScore, tk:'special', tl:me_?'Describe the projects and tools (optional)':'Add a comment (optional)', tv:t.special, rows:5, own:ow('specialScore','special')});
+    return row({q:L[k], tk:k, tl:'Write your answer', tv:t[k], min:10, rows:5, own:ow('',k)});
+  };
+  var secs=sp.secs[kind].map(function(g){ return [esc(g.s), g.k.some(function(k){ return B[k]; })?'1 = needs improvement, 5 = outstanding':'', g.k.map(one)]; });
+  return '<div class="pr-ws'+(ro?' ro':'')+'"><aside class="pr-rail">'+head+'<nav aria-label="Sections">'+secs.map(function(x,i){ return '<button type="button" data-st="'+i+'"><i></i><span>'+x[0]+'</span><small></small></button>'; }).join('')+'</nav>'+(ro?'':'<p class="pr-dr" id="pmDraft" aria-live="polite">Answers save as you go</p>')+'</aside><div class="pr-body">'+
+    secs.map(function(x,i){ return '<section data-sec="'+i+'"><header><h3>'+x[0]+'</h3>'+(x[1]?'<p>'+x[1]+'</p>':'')+(i===0&&S&&!ro?'<p class="pr-key"><i></i>'+esc(who)+'\u2019s own rating</p>':'')+'</header>'+x[2].join('')+'</section>'; }).join('')+
+    (ro?'':'<div class="pr-ft"><button class="btn sec" id="pmPrev" type="button">Back</button><p class="lerror" id="pmErr" role="alert"></p><button class="btn" id="pmNext" type="button">Next</button></div>')+'</div></div>';
+}
+function pmCollect(){
+  var a={r:{},t:{},o:[]}, n=(PM.ok||[]).length; for(var i=0;i<n;i++) a.o.push({});
+  [].forEach.call(document.querySelectorAll('.pm-n[aria-checked="true"]'),function(x){ var k=x.dataset.k, m=k.match(/^o_(\d+)$/); if(m) a.o[+m[1]].r=+x.dataset.v; else a.r[k]=+x.dataset.v; });
+  [].forEach.call(document.querySelectorAll('[id^="pt_"]'),function(x){ var k=x.id.slice(3), m=k.match(/^po_(\d+)$/); if(m) a.o[+m[1]].u=x.value; else a.t[k]=x.value; });
+  return a;
+}
+/* Read-only review: every section is on the page, the rail jumps to one */
+function pmJump(){ [].forEach.call(document.querySelectorAll('#pmMain [data-st]'),function(x){ x.onclick=function(){ document.querySelector('#pmMain [data-sec="'+x.dataset.st+'"]').scrollIntoView({block:'start'}); }; }); }
+/* Editable review: one section at a time, progress in the rail, auto-saved draft, confirm before submit */
+function pmWire(label,fn,kind,code){
+  var m=$('pmMain'), secs=[].slice.call(m.querySelectorAll('[data-sec]')), nav=[].slice.call(m.querySelectorAll('[data-st]')), cur=0, last=secs.length-1;
+  var needs=function(x){ return [].slice.call(x.querySelectorAll('.pm-rate,textarea[data-min]')); }, done=function(x){ return x.className.indexOf('pm-rate')===0?!!x.querySelector('[aria-checked="true"]'):x.value.trim().length>=+x.dataset.min; };
+  var paint=function(){ nav.forEach(function(x,i){ var n=needs(secs[i]), d=n.filter(done).length; x.classList.toggle('ok',d===n.length); x.querySelector('small').textContent=d===n.length?'Done':d+' of '+n.length; }); };
+  var show=function(i,top){ cur=i; secs.forEach(function(x,j){ x.hidden=j!==i; }); nav.forEach(function(x,j){ if(j===i) x.setAttribute('aria-current','step'); else x.removeAttribute('aria-current'); }); $('pmPrev').style.visibility=i?'visible':'hidden'; $('pmNext').textContent=i===last?label:'Next: '+nav[i+1].querySelector('span').textContent; err('pmErr'); if(top) window.scrollTo(0,Math.max(0,m.getBoundingClientRect().top+window.scrollY-80)); };
+  var submit=function(){
+    for(var i=0;i<=last;i++){ var bad=needs(secs[i]).filter(function(x){ return !done(x); })[0]; if(bad){ show(i); var w=bad.closest('.pr-row'); w.classList.add('miss'); w.scrollIntoView({block:'center'}); err('pmErr',bad.dataset.min?'Write at least '+bad.dataset.min+' characters for the marked question':'Choose a rating for the marked question'); return; } }
+    var a=pmCollect();
+    modal('<h4>'+esc(label)+'?</h4><p class="hint" style="margin:0 0 12px">You can\u2019t change it after submitting. HR can reopen it if something needs to be corrected.</p><div class="row"><button class="btn sec" id="cfC" type="button">Go back</button><button class="btn" id="cfG" type="button">Yes, submit</button></div>',function(){
+      $('cfC').onclick=closeModal; $('cfG').onclick=function(){ closeModal(); clearTimeout(t); var b=$('pmNext'); b.disabled=true; fn(a,function(msg){ b.disabled=false; if(msg) err('pmErr',msg); }); };
+    });
+  };
+  /* the answers are read when they change, not when the timer fires: the form may be gone by then */
+  var t=null, st=function(x){ var s=$('pmDraft'); if(s) s.textContent=x; };
+  var go=function(e){ var w=e.target.closest('.pr-row'); if(w) w.classList.remove('miss'); err('pmErr'); paint(); var a=pmCollect(); PM.dr[code||'']=a; clearTimeout(t); st('Not saved yet'); t=setTimeout(function(){ api({action:'pmsDraftSave', session:session(), kind:kind, code:code, a:a}).then(function(r){ st(r.ok?'Draft saved':(r.error||'Could not save the draft')); }).catch(function(){ st('Could not save the draft'); }); },1200); };
+  [].forEach.call(m.querySelectorAll('.pm-n'),function(x){ x.onclick=function(e){ [].forEach.call(x.parentNode.children,function(y){ y.setAttribute('aria-checked', y===x?'true':'false'); }); go(e); }; });
+  [].forEach.call(m.querySelectorAll('textarea'),function(x){ x.addEventListener('input',go); });
+  nav.forEach(function(x,i){ x.onclick=function(){ show(i,true); }; }); $('pmPrev').onclick=function(){ show(cur-1,true); }; $('pmNext').onclick=function(){ if(cur===last) submit(); else show(cur+1,true); };
+  paint(); show(0);
+}
+/* Status list: who has submitted, with Reopen (HR sees only their own employees; admins see all) */
+var PH={f:'All'};
+function pmStatus(){
+  var m=$('pmMain'); m.innerHTML='<div class="empty">Loading\u2026</div>'; PH.rem=null;
+  api({action:'pmsHrList', session:session()}).then(function(r){ if(!r.ok){ m.innerHTML='<div class="note">'+esc(r.error||'Could not load.')+'</div>'; return; } PH.d=r; pmStatusPaint(''); pmRemind(); }).catch(function(){ m.innerHTML='<div class="note">Could not reach the server.</div>'; });
+}
+function pmStatusPaint(q){
+  var m=$('pmMain'), L=PH.d.list, sts=[['All','In the cycle'],['Self pending','Self review pending'],['Manager pending','Manager review pending'],['Done','Both submitted']];
+  var n=function(k){ return k==='All'?L.length:L.filter(function(x){ return x.status===k; }).length; }, dt=function(x){ return x?esc(fmtDay(x)):'<span class="pr-no">Pending</span>'; };
+  var rows=L.filter(function(x){ return (PH.f==='All'||x.status===PH.f)&&(!q||(x.name+' '+x.code+' '+(x.dept||'')+' '+(x.mgr||'')).toLowerCase().indexOf(q.toLowerCase())!==-1); });
+  m.innerHTML='<div class="pr-card"><div class="pr-nums" role="group" aria-label="Filter by status">'+sts.map(function(x){ return '<button type="button" aria-pressed="'+(PH.f===x[0])+'" data-hf="'+x[0]+'"><b>'+n(x[0])+'</b><span>'+x[1]+'</span></button>'; }).join('')+'</div>'+
+    '<div class="pr-tool"><input id="psQ" type="search" aria-label="Search" placeholder="Search name, ID, department or manager" value="'+esc(q||'')+'"><div id="pmRem"></div></div>'+
+    (rows.length?'<div class="ph-w"><table class="st-t st-c"><thead><tr><th>Employee</th><th>Department</th><th>L1 manager</th><th>Self review</th><th>Manager review</th><th>Result</th><th>Reopen</th></tr></thead><tbody>'+rows.slice(0,150).map(function(x){
+      return '<tr><td><b>'+esc(x.name)+'</b><div class="hint" style="margin:0">'+esc(x.code)+'</div></td><td>'+esc(x.dept||'\u2013')+'</td><td>'+esc(x.mgr||'\u2013')+'</td><td>'+dt(x.selfAt)+'</td><td>'+dt(x.mgrAt)+'</td><td>'+(x.final!=null?'<span><b>'+esc(x.final)+'</b> '+esc(x.tier)+'</span>':'\u2013')+'</td><td>'+(x.selfAt?'<button class="pr-ln" data-ro="'+esc(x.code)+'|self" type="button">Self review</button>':'')+(x.mgrAt?'<button class="pr-ln" data-ro="'+esc(x.code)+'|mgr" type="button">Manager review</button>':'')+'</td></tr>'; }).join('')+'</tbody></table></div>'+(rows.length>150?'<p class="hint" style="margin:12px 24px">Showing 150 of '+rows.length+'. Search to narrow.</p>':''):'<div class="empty">Nobody here</div>')+'</div>';
+  pmCards(); pmRemBtns();
+  [].forEach.call(m.querySelectorAll('[data-hf]'),function(x){ x.onclick=function(){ PH.f=x.dataset.hf; pmStatusPaint($('psQ').value); }; });
+  var qi=$('psQ'); qi.oninput=function(){ var v=qi.value, p=qi.selectionStart; pmStatusPaint(v); var i=$('psQ'); i.focus(); i.setSelectionRange(p,p); };
+  [].forEach.call(m.querySelectorAll('[data-ro]'),function(x){ x.onclick=function(){ var p=x.dataset.ro.split('|'); pmReopen(p[0],p[1]); }; });
+}
+function pmReopen(code,which){
+  var x=PH.d.list.filter(function(y){ return y.code===code; })[0];
+  modal('<h4>Reopen '+(which==='self'?'self':'manager')+' review</h4><p class="hint" style="margin:0 0 10px">'+esc(x.name)+(which==='self'?'. Their manager review is reopened too, since it depends on the self review.':'.')+' The earlier answers stay as a draft, and the person is emailed.</p><div class="f"><label for="roR">Reason</label><textarea id="roR" rows="2" style="min-height:0"></textarea></div><p class="lerror" id="roE" role="alert"></p><div class="row"><button class="btn sec" id="roC" type="button">Cancel</button><button class="btn" id="roG" type="button">Reopen</button></div>',function(){
+    $('roC').onclick=closeModal; $('roG').onclick=function(){ var b=$('roG'); b.disabled=true; err('roE');
+      api({action:'pmsReopen', session:session(), code:code, which:which, reason:$('roR').value}).then(function(r){ b.disabled=false; if(!r.ok) return err('roE', r.error||'Could not reopen.'); closeModal(); toast('Review reopened'); pmStatus(); }).catch(function(){ b.disabled=false; err('roE','Could not reach the server.'); }); };
+  });
+}
+/* Reminder buttons (the wording is the Emails tab of the review sheet) */
+function pmRemind(){ api({action:'pmsMailGet', session:session()}).then(function(r){ if(r.ok){ PH.rem=r; pmRemBtns(); } }).catch(function(){}); }
+function pmRemBtns(){
+    var r=PH.rem, b=$('pmRem'); if(!b||!r) return;
+    b.innerHTML='<button class="btn sec" id="pmRs" type="button"'+(r.selfN?'':' disabled')+'>Remind '+r.selfN+' employee'+(r.selfN===1?'':'s')+'</button><button class="btn sec" id="pmRm" type="button"'+(r.mgrN?'':' disabled')+'>Remind '+r.mgrN+' manager'+(r.mgrN===1?'':'s')+'</button>';
+    var send=function(kind,n){ modal('<h4>Send reminders</h4><p class="hint" style="margin:0 0 12px">This emails '+n+' '+(kind==='mgr'?'manager':'employee')+(n===1?'':'s')+' now. It can\u2019t be undone.</p><div class="row"><button class="btn sec" id="rmC" type="button">Cancel</button><button class="btn" id="rmG" type="button">Send</button></div>',function(){ $('rmC').onclick=closeModal; $('rmG').onclick=function(){ var g=$('rmG'); g.disabled=true; api({action:'pmsRemind', session:session(), kind:kind}).then(function(x){ closeModal(); toast(x.ok?x.sent+' of '+x.total+' emails sent':(x.error||'Could not send.')); }).catch(function(){ closeModal(); toast('Could not reach the server.'); }); }; }); };
+    if(r.selfN) $('pmRs').onclick=function(){ send('self',r.selfN); }; if(r.mgrN) $('pmRm').onclick=function(){ send('mgr',r.mgrN); };
+}
+/* Reports */
+function pmRep(){
+  var m=$('pmMain'); m.innerHTML='<div class="empty">Loading\u2026</div>';
+  api({action:'pmsReport', session:session()}).then(function(r){
+    if(!r.ok){ m.innerHTML='<div class="note">'+esc(r.error||'Could not load.')+'</div>'; return; }
+    var t=r.tot, pct=function(a,b){ return b?Math.round(a/b*100)+'%':'\u2013'; }, tierMax=Math.max.apply(null,Object.keys(r.tiers).map(function(k){ return r.tiers[k]; }).concat([1]));
+    var h='<div class="pr-card"><div class="pr-nums three"><div><b>'+t.n+'</b><span>In the cycle</span></div><div><b>'+pct(t.self,t.n)+'</b><span>Self reviews done</span></div><div><b>'+pct(t.mgr,t.n)+'</b><span>Manager reviews done</span></div><button class="btn sec" id="pmExp" type="button">Download CSV</button></div></div>'+
+      '<div class="pr-two"><div class="panel"><h3 class="st-h">Completion by department</h3><div class="ph-w"><table class="st-t st-c"><thead><tr><th>Department</th><th>People</th><th>Self</th><th>Manager</th><th>Average result</th></tr></thead><tbody>'+r.dept.map(function(d){ return '<tr><td>'+esc(d.dept)+'</td><td>'+d.n+'</td><td>'+d.self+' ('+pct(d.self,d.n)+')</td><td>'+d.mgr+' ('+pct(d.mgr,d.n)+')</td><td>'+(d.avg==null?'\u2013':d.avg)+'</td></tr>'; }).join('')+'</tbody></table></div></div>'+
+      '<div class="panel"><h3 class="st-h">Tier distribution</h3>'+(Object.keys(r.tiers).length?Object.keys(r.tiers).map(function(k){ return '<div class="pm-bar"><span>'+esc(k)+'</span><i style="width:'+Math.round(r.tiers[k]/tierMax*100)+'%"></i><b>'+r.tiers[k]+'</b></div>'; }).join(''):'<p class="hint">No manager reviews yet.</p>')+'</div>'+
+      '<div class="panel"><h3 class="st-h">Manager ratings by behaviour</h3><p class="hint">Number of employees given each rating, 1 to 5.</p>'+r.behaviours.map(function(b){ var H=r.hist[b[0]], mx=Math.max.apply(null,H.concat([1])); return '<div class="pm-hist"><span>'+esc(b[1])+'</span><div>'+H.map(function(v,i){ return '<em title="Rating '+(i+1)+': '+v+'"><i style="height:'+Math.round(v/mx*100)+'%"></i><small>'+(i+1)+'</small><b>'+v+'</b></em>'; }).join('')+'</div></div>'; }).join('')+'</div>'+
+      '<div class="panel"><h3 class="st-h">Managers with reviews pending</h3>'+(r.mgrs.length?'<div class="ph-w"><table class="st-t st-c"><thead><tr><th>Manager</th><th>Team</th><th>Reviewed</th><th>Waiting for review</th></tr></thead><tbody>'+r.mgrs.map(function(g){ return '<tr><td>'+esc(g.name||'\u2013')+'</td><td>'+g.n+'</td><td>'+g.mgr+'</td><td style="white-space:normal">'+esc(g.pending.join(', ')||'Self reviews still pending')+'</td></tr>'; }).join('')+'</tbody></table></div>':'<p class="hint">None</p>')+'</div></div>';
+    m.innerHTML=h; pmCards();
+    $('pmExp').onclick=function(){ var b=$('pmExp'); b.disabled=true; api({action:'pmsExport', session:session()}).then(function(x){ b.disabled=false; if(!x.ok) return toast(x.error||'Could not export.'); var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+x.csv],{type:'text/csv'})); a.download=x.name; document.body.appendChild(a); a.click(); a.remove(); }).catch(function(){ b.disabled=false; toast('Could not reach the server.'); }); };
+  }).catch(function(){ m.innerHTML='<div class="note">Could not reach the server.</div>'; });
+}
+function pmMine(){
+  var d=PM.d, m=$('pmMain'), hd=function(a,b){ return '<div class="pr-hd"><b>'+a+'</b><span>'+b+'</span></div>'; }; PM.ok=d.okrs||[];
+  if(d.self){ m.innerHTML=pmForm('self',d.self.a,true,null,hd('Self review','Submitted '+esc(fmtDay(d.self.at)))+'<p class="pr-nx">'+(d.mgrDone?'Your manager has completed their review':'Your manager\u2019s review is pending')+'</p>'); pmJump(); return; }
+  if(!d.inCycle){ m.innerHTML='<div class="note">You are not in this review cycle. Only people listed in the Employee Master tab of the review sheet take part; ask HR to add your ID.</div>'; return; }
+  if(!d.open){ m.innerHTML='<div class="note">The review window is closed.</div>'; return; }
+  m.innerHTML=pmForm('self',PM.dr['']||d.selfDraft,false,null,hd('Self review',esc(me['Employee Name'])));
+  pmWire('Submit self review',function(a,done){ api({action:'pmsSelfSave', session:session(), a:a}).then(function(r){ if(!r.ok) return done(r.error||'Could not submit.'); toast('Self review submitted'); bindPms(); window.scrollTo(0,0); }).catch(function(){ done('Could not reach the server.'); }); },'self');
+}
+function pmTeam(){
+  var d=PM.d, m=$('pmMain');
+  if(PM.who){ return pmMgr(PM.who); }
+  var rank=function(t){ return t.mgrDone?1:t.selfDone?0:2; }, L=(PM.tab==='team2'?d.team2:d.team).slice().sort(function(a,b){ return rank(a)-rank(b); }), n=L.filter(function(t){ return t.mgrDone; }).length, l1=PM.tab==='team';
+  m.innerHTML='<div class="pr-card"><div class="pr-th"><h3>'+n+' of '+L.length+' reviewed</h3><div class="pr-pg"><i style="width:'+(L.length?Math.round(n/L.length*100):0)+'%"></i></div></div>'+L.map(function(t){
+    return '<button class="pr-tm r'+rank(t)+'" type="button" data-pw="'+esc(t.code)+'"'+(t.selfDone?'':' disabled')+'><span class="pr-av" aria-hidden="true">'+esc(String(t.name||'').split(/\s+/).slice(0,2).map(function(x){ return x.charAt(0); }).join(''))+'</span><span class="pr-nm"><b>'+esc(t.name)+'</b><small>'+esc(t.code)+(t.designation?' \u00b7 '+esc(t.designation):'')+(t.l1?' \u00b7 L1: '+esc(t.l1):'')+'</small></span><span class="pr-ss">'+(t.mgrDone?'Reviewed':t.selfDone?(l1?'Self review in, ready for you':'Waiting for L1 manager'):'Waiting for self review')+'</span><span class="pr-go">'+(t.selfDone?(t.mgrDone||!l1?'View':'Review'):'')+'</span></button>'; }).join('')+'</div>';
+  [].forEach.call(m.querySelectorAll('[data-pw]'),function(x){ x.onclick=function(){ PM.who=x.dataset.pw; pmTeam(); window.scrollTo(0,0); }; });
+}
+function pmAvg(a){ var v=a&&a.r?PM.d.spec.behaviours.map(function(b){ return +a.r[b[0]]; }).filter(function(n){ return n>0; }):[]; return v.length?Math.round(v.reduce(function(x,y){ return x+y; },0)/v.length*10)/10:0; }
+function pmMgr(code){
+  var m=$('pmMain'); m.innerHTML='<div class="empty">Loading\u2026</div>';
+  api({action:'pmsTeamGet', session:session(), code:code}).then(function(r){
+    if(PM.who!==code||!$('pmMain')) return; if(!r.ok){ m.innerHTML='<div class="note">'+esc(r.error||'Could not load.')+'</div>'; return; }
+    PM.ok=r.okrs||[]; var edit=!r.mgr&&!r.viewOnly&&PM.d.open&&r.self, who=pmFirst(r.name), sa=pmAvg(r.self), ma=pmAvg(r.mgr);
+    var head='<button class="pr-bk" id="pmBack" type="button">\u2039 All team members</button><div class="pr-hd"><b>'+esc(r.name)+'</b><span>'+esc([r.designation,r.department].filter(Boolean).join(' \u00b7 '))+'</span></div><dl class="pr-dl"><div><dt>Self average</dt><dd>'+(sa||'\u2013')+'</dd></div>'+(ma?'<div><dt>Manager average</dt><dd>'+ma+'</dd></div>':'')+'</dl>'+
+      (edit?'':'<p class="pr-nx">'+(r.mgr?(r.viewOnly?'View only':'You have submitted this review'):r.viewOnly?'The L1 manager has not submitted a review yet':'The review window is closed')+'</p>');
+    m.innerHTML=edit||r.mgr?pmForm('mgr',r.mgr||PM.dr[code]||r.draft,!edit,r.self,head,who):pmForm('self',r.self,true,null,head,who);
+    $('pmBack').onclick=function(){ PM.who=null; pmTeam(); };
+    if(!edit) return pmJump();
+    pmWire('Submit review',function(a,done_){ api({action:'pmsMgrSave', session:session(), code:code, a:a}).then(function(x){ if(!x.ok) return done_(x.error||'Could not submit.'); toast('Review submitted'); PM.d.team.forEach(function(t){ if(t.code===code) t.mgrDone=true; }); PM.who=null; pmPaint(); window.scrollTo(0,0); }).catch(function(){ done_('Could not reach the server.'); }); },'mgr',code);
+  }).catch(function(){ m.innerHTML='<div class="note">Could not reach the server.</div>'; });
 }
 
 function tabsFor(){
@@ -2711,6 +2892,7 @@ function bindView(){
   if($('openSlipPdf')) $('openSlipPdf').onclick = function(){ openPdf('payslip', ui.slipMonth, 'Payslip'); };
   if(ui.view==='pinreset') bindPinReset();
   if(ui.view==='viewas') bindViewAs();
+  if(ui.view==='pms') bindPms();
   if(ui.view==='settings') bindSettings();
   if(ui.view==='exitlookup') bindExit();
   if(ui.view==='offergen') bindOfferGen();
@@ -3123,4 +3305,39 @@ body[data-view=home] .main{max-width:1600px!important}
 .ex-c{margin-top:12px}.ex-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.ex-n{font-size:18px;font-weight:600}.ex-id{font-size:13px;color:var(--ink-faint);margin-top:2px}
 .ex-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px 20px;margin-top:14px}.ex-f span,.ex-m span{display:block;font-size:12px;color:var(--ink-faint)}.ex-f b{font-weight:500;font-size:14px}
 .ex-m{display:flex;gap:32px;margin-top:16px;padding:12px 16px;background:var(--sapphire-soft);border-radius:12px}.ex-m b{font-size:18px;font-weight:600;color:var(--sapphire)}
+</style><style id="pmCss">
+body[data-view=pms] .main{max-width:1360px!important}
+#pmBody{--ln:rgba(5,34,100,.1);--mu:#5b6783;--ac:#042b85;--ink:#111a33}
+#pmBody button{font-family:inherit}
+.pr-cy{display:flex;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:16px;margin:0 0 24px}.pr-cy>div{flex:1;min-width:0;padding:16px 24px;border-right:1px solid var(--ln)}.pr-cy>div:last-child{border-right:0}.pr-cy span{font-size:13px;color:var(--mu)}.pr-cy p{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px;margin:4px 0 0}.pr-cy b{font-size:18px;line-height:24px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}.pr-cy em{font-style:normal;font-size:14px;color:var(--mu)}.pr-cy em::before{content:"";display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:8px;background:#a9b2c6}.pr-cy .ok::before{background:#2e7d4f}.pr-cy .late{color:#b3261e;font-weight:500}.pr-cy .late::before{background:#b3261e}.pr-cy a{padding:0 24px;font-size:14px;color:var(--ac);white-space:nowrap}
+.pr-tabs{display:flex;gap:24px;border-bottom:1px solid var(--ln);margin:0 0 24px;overflow-x:auto}.pr-tabs button{border:0;background:none;padding:8px 0 12px;font-size:15px;color:var(--mu);cursor:pointer;white-space:nowrap;box-shadow:inset 0 -2px 0 transparent}.pr-tabs button:hover{color:var(--ink)}.pr-tabs button[aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ac)}.pr-tabs small{margin-left:8px;font-size:12px;font-weight:600;color:var(--ac)}
+.pr-ws,.pr-card{background:#fff;border:1px solid var(--ln);border-radius:16px}
+.pr-ws{display:grid;grid-template-columns:264px minmax(0,1fr)}
+.pr-rail{position:sticky;top:80px;align-self:start;padding:24px 16px}.pr-body{border-left:1px solid var(--ln);min-width:0}
+.pr-hd{padding:0 12px 16px}.pr-hd b{display:block;font-size:18px;font-weight:600;color:var(--ink)}.pr-hd span{font-size:14px;color:var(--mu)}
+.pr-bk{border:0;background:none;padding:0 12px 16px;font-size:14px;color:var(--ac);cursor:pointer}
+.pr-dl{margin:0 12px 16px;display:grid;gap:4px;font-size:14px}.pr-dl div{display:flex;justify-content:space-between}.pr-dl dt{color:var(--mu)}.pr-dl dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.pr-nx,.pr-dr{margin:0 12px 16px;font-size:13px;line-height:1.45;color:var(--mu)}.pr-dr{margin:16px 12px 0}
+.pr-rail nav{display:grid;gap:4px}.pr-rail nav button{display:flex;align-items:center;gap:12px;width:100%;min-height:40px;padding:0 12px;border:0;border-radius:8px;background:none;text-align:left;font-size:15px;color:var(--ink);cursor:pointer}.pr-rail nav button:hover{background:#f5f7fb}.pr-rail nav button[aria-current]{background:#eef2fb;font-weight:600}
+.pr-rail nav i{width:8px;height:8px;border-radius:4px;box-shadow:inset 0 0 0 1.5px #a9b2c6;flex:none}.pr-rail nav .ok i{background:var(--ac);box-shadow:none}.pr-rail nav small{margin-left:auto;font-size:12px;font-weight:400;color:var(--mu);font-variant-numeric:tabular-nums}.ro .pr-rail nav i{display:none}
+.pr-body section{padding:24px 32px 0;scroll-margin-top:72px}.pr-body section[hidden]{display:none}.pr-body header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:0 0 16px;border-bottom:1px solid var(--ln)}.pr-body h3,.pr-th h3{margin:0;font-size:20px;font-weight:600;color:var(--ink)}.pr-body header p{margin:0;font-size:14px;color:var(--mu)}
+.pr-key{margin-left:auto!important;display:flex;align-items:center;gap:8px}.pr-key i{width:6px;height:6px;border-radius:3px;background:#d9822b}
+.pr-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px;padding:24px 0;border-bottom:1px solid var(--ln)}.pr-row:last-child{border-bottom:0}.pr-row.miss{box-shadow:-16px 0 0 #fff,-19px 0 0 #b3261e}
+.pr-q{margin:0;font-size:15px;line-height:1.5;color:var(--ink);max-width:56ch}
+.pr-ev{margin:12px 0 0;font-size:14px;line-height:1.5;color:var(--mu)}.pr-ev b{font-weight:600;color:var(--ink)}.pr-ev p{margin:4px 0 0;color:var(--ink);background:#f5f7fb;border-radius:8px;padding:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pr-r{display:grid;gap:12px;align-content:start}.pr-lb{font-size:14px;color:var(--mu);margin-bottom:-4px}
+.pr-r textarea{width:100%;box-sizing:border-box;border:1px solid rgba(5,34,100,.18);border-radius:8px;padding:8px 12px;font:inherit;font-size:14px;line-height:1.5;color:var(--ink);background:#fff;resize:vertical}.pr-r textarea::placeholder{color:#6d7690}.pr-r textarea:focus{outline:2px solid var(--ac);outline-offset:-1px;border-color:transparent}
+.pm-rate{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.pm-n{position:relative;height:44px;border:1px solid rgba(5,34,100,.18);border-radius:8px;background:#fff;font-size:16px;font-weight:500;color:var(--ink);cursor:pointer;font-variant-numeric:tabular-nums;transition:background-color .12s,border-color .12s}.pm-n:hover{border-color:var(--ac);background:#f5f7fb}.pm-n[aria-checked=true]{background:var(--ac);border-color:var(--ac);color:#fff}.pm-n.own::after{content:"";position:absolute;left:50%;bottom:4px;width:6px;height:6px;margin-left:-3px;border-radius:3px;background:#d9822b}
+#pmBody button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.pr-sv{font-size:14px;color:var(--mu);font-variant-numeric:tabular-nums}.pr-sv span{display:block;margin-bottom:4px}.pr-sv b{font-size:24px;line-height:28px;font-weight:600;color:var(--ac)}.pr-tx{margin:0;font-size:15px;line-height:1.5;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}.pr-tx.none,.pr-no{color:var(--mu)}
+.pr-ft{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 32px;background:#fff;border-top:1px solid var(--ln);border-radius:0 0 16px 0}.pr-ft .lerror{margin:0;flex:1;text-align:right}
+.pr-th{display:flex;align-items:center;gap:24px;padding:24px}.pr-pg{flex:1;max-width:240px;height:6px;border-radius:3px;background:#e7ebf4;overflow:hidden}.pr-pg i{display:block;height:100%;background:var(--ac)}
+.pr-tm{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,240px) 72px;align-items:center;gap:16px;width:100%;padding:16px 24px;border:0;border-top:1px solid var(--ln);background:none;text-align:left;font-size:14px;color:var(--mu);cursor:pointer}.pr-tm:last-child{border-radius:0 0 16px 16px}.pr-tm:not(:disabled):hover{background:#f5f7fb}.pr-tm:disabled{cursor:default}.pr-av{width:40px;height:40px;border-radius:20px;display:grid;place-items:center;background:#eef2fb;color:var(--ac);font-size:14px;font-weight:600}.pr-nm b{display:block;font-size:16px;font-weight:600;color:var(--ink)}.pr-nm small{font-size:13px}.r0 .pr-ss{color:var(--ink)}.pr-go{text-align:right;font-weight:600;color:var(--ac)}
+.pr-nums{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ln)}.pr-nums>*{padding:20px 24px 16px;border:0;border-right:1px solid var(--ln);background:none;text-align:left}.pr-nums>:last-child{border-right:0}.pr-nums b{display:block;font-size:28px;line-height:32px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}.pr-nums span{font-size:14px;color:var(--mu)}.pr-nums button[data-hf]{cursor:pointer}.pr-nums button[data-hf]:hover{background:#f5f7fb}.pr-nums button[aria-pressed=true]{box-shadow:inset 0 -2px 0 var(--ac)}.pr-nums button[aria-pressed=true] span{color:var(--ink);font-weight:600}
+.pr-nums.three{border-bottom:0;grid-template-columns:repeat(3,1fr) auto;align-items:center}.pr-nums.three .btn{margin:0 24px;padding:10px 16px;border-radius:8px;border:1px solid var(--ln);text-align:center}
+.pr-tool{display:flex;gap:16px;align-items:center;padding:16px 24px}.pr-tool input{flex:1;min-width:0;height:40px;box-sizing:border-box;border:1px solid rgba(5,34,100,.18);border-radius:8px;padding:0 12px;font:inherit;font-size:14px;background:#fff}#pmRem{display:flex;gap:8px;flex-wrap:wrap}
+.pr-card .ph-w{padding:0 24px 16px}@media(min-width:701px){#pmMain .st-t{width:100%;border-collapse:collapse}#pmMain .st-t td,#pmMain .st-t th{padding:12px 16px 12px 0;border-bottom:1px solid var(--ln)}#pmMain .st-t tr:last-child td{border-bottom:0}}.pr-ln{border:0;background:none;padding:4px 0;margin-right:16px;font-size:14px;color:var(--ac);cursor:pointer}.pr-ln:hover{text-decoration:underline}
+.pr-two{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-top:16px}.pr-two .panel{margin:0}
+.pm-bar{display:grid;grid-template-columns:200px 1fr 40px;gap:10px;align-items:center;margin:8px 0;font-size:14px}.pm-bar i{display:block;height:10px;border-radius:5px;background:#042b85}.pm-bar b{text-align:right}.pm-hist{display:grid;grid-template-columns:220px 1fr;gap:12px;align-items:end;margin:10px 0}.pm-hist>div{display:flex;gap:10px;height:56px;align-items:flex-end}.pm-hist em{flex:1;max-width:48px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-style:normal;position:relative}.pm-hist em i{display:block;width:100%;background:#042b85;border-radius:4px 4px 0 0;min-height:2px}.pm-hist em small{font-size:11px;color:#6b7280}.pm-hist em b{font-size:11px;font-weight:500}@media(max-width:700px){.pm-bar{grid-template-columns:120px 1fr 32px}.pm-hist{grid-template-columns:1fr}}@media(max-width:700px){.st-c thead{display:none}.st-c tr{display:block;border-bottom:1px solid rgba(5,34,100,.1);padding:10px 0}.st-c td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:3px 0;white-space:normal!important}.st-c td::before{content:attr(data-l);color:#6b7280;font-size:12px;flex:none}.st-c td:first-child::before,.st-c td:empty::before{content:none}.st-c td:first-child{display:block}.st-c td:last-child{justify-content:flex-start;flex-wrap:wrap}}.ph-w{overflow-x:auto}.ph-w td,.ph-w th{white-space:nowrap}
+@media(max-width:900px){.pr-ws{grid-template-columns:minmax(0,1fr)}.pr-rail{position:static;padding:16px 8px 8px}.pr-body{border-left:0;border-top:1px solid var(--ln)}.pr-rail nav{grid-template-columns:1fr 1fr}.pr-rail nav small{display:none}.pr-body section{padding:16px 16px 0}.pr-row{grid-template-columns:minmax(0,1fr);padding:20px 0}.pr-ft{padding:12px 16px;border-radius:0 0 16px 16px;flex-wrap:wrap}.pr-ft .lerror{order:-1;flex-basis:100%;text-align:left}.pr-ft .lerror:empty{display:none}.pr-key{margin-left:0!important}.pr-two{grid-template-columns:minmax(0,1fr)}.pr-nums{grid-template-columns:1fr 1fr}.pr-nums>*{padding:16px;border-bottom:1px solid var(--ln)}.pr-nums.three{grid-template-columns:1fr 1fr}.pr-nums.three .btn{margin:16px}.pr-tool{flex-wrap:wrap;padding:16px}.pr-tool input{flex-basis:100%}.pr-card .ph-w{padding:0 16px 16px}.pr-cy{display:grid;grid-template-columns:1fr 1fr}.pr-cy>div{padding:12px 16px}.pr-cy>div:first-child{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;border-right:0;border-bottom:1px solid var(--ln)}.pr-cy>div:first-child p{flex:1;justify-content:space-between;margin:0}.pr-cy>div:nth-child(3){border-right:0}.pr-cy b{font-size:16px}.pr-cy a{grid-column:1/-1;padding:12px 16px;border-top:1px solid var(--ln)}.pr-tm{grid-template-columns:40px minmax(0,1fr) auto;padding:16px;gap:4px 12px}.pr-tm .pr-ss{grid-column:2;grid-row:2}.pr-go{grid-column:3;grid-row:1}}
 </style></body></html>
