@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hpy8/FnD62RuLzhaopkbfUFXhf0rGYoCXL6sAd/YAMo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22119 427.5 140 140%22%3E%3Crect x=%22119%22 y=%22427.5%22 width=%22140%22 height=%22140%22 rx=%2228%22 fill=%22%23042b85%22/%3E%3Cpath fill=%22%23fff%22 d=%22M195.75%2C450.46c12.24%2C0%2C21.1%2C4.08%2C26.46%2C7.58%2C3.85%2C2.8%2C4.2%2C6.53%2C1.63%2C10.61l-3.5%2C5.83c-2.56%2C4.31-6.06%2C4.78-10.37%2C2.21-3.96-2.21-8.63-3.85-13.06-3.85-15.5%2C0-20.4%2C10.72-20.4%2C20.28s5.6%2C21.57%2C20.28%2C21.57c5.25%2C0%2C10.49-2.21%2C14.57-5.01%2C4.2-2.8%2C7.81-2.68%2C10.61%2C1.52l4.08%2C5.6c2.56%2C3.85%2C2.45%2C7.81-1.4%2C10.61-5.71%2C4.43-15.39%2C9.68-29.03%2C9.68-27.39%2C0-44.53-18.42-44.53-43.36s18.3-43.25%2C44.65-43.25Z%22/%3E%3C/svg%3E"><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WxN5DUAaojFKx1/HSkplhKs08E6GDf5T8LmGkcbGjS0='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22119 427.5 140 140%22%3E%3Crect x=%22119%22 y=%22427.5%22 width=%22140%22 height=%22140%22 rx=%2228%22 fill=%22%23042b85%22/%3E%3Cpath fill=%22%23fff%22 d=%22M195.75%2C450.46c12.24%2C0%2C21.1%2C4.08%2C26.46%2C7.58%2C3.85%2C2.8%2C4.2%2C6.53%2C1.63%2C10.61l-3.5%2C5.83c-2.56%2C4.31-6.06%2C4.78-10.37%2C2.21-3.96-2.21-8.63-3.85-13.06-3.85-15.5%2C0-20.4%2C10.72-20.4%2C20.28s5.6%2C21.57%2C20.28%2C21.57c5.25%2C0%2C10.49-2.21%2C14.57-5.01%2C4.2-2.8%2C7.81-2.68%2C10.61%2C1.52l4.08%2C5.6c2.56%2C3.85%2C2.45%2C7.81-1.4%2C10.61-5.71%2C4.43-15.39%2C9.68-29.03%2C9.68-27.39%2C0-44.53-18.42-44.53-43.36s18.3-43.25%2C44.65-43.25Z%22/%3E%3C/svg%3E"><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* polish */
 .lhint:empty{display:none}
 .ijp-main .n{color:var(--ink)}
@@ -531,7 +531,8 @@ function api(payload){
     .then(function(r){ return fxFixExp(r.json ? r.json() : r); })
     .then(function(r){ if(r && r.auth && typeof me!=='undefined' && me && (!payload.session || payload.session===session())){   // a late reply for an earlier sign-in must not sign this person out
       toast('Your session has expired. Please sign in again.'); signOut(); } return r; });
-  var done=function(){ delete INFLIGHT[body]; fxRel(); }; p.then(done,done);
+  var pmW=/^pms/.test(payload.action) && !/^pms(Home|TeamGet|HrList|Report|Export|MailGet)$/.test(payload.action); if(pmW) PM.c=null;   // a review changed: read it again next time
+  var done=function(){ delete INFLIGHT[body]; fxRel(); if(pmW) PM.c=null; }; p.then(done,done);
   return INFLIGHT[body]=p;
 }
 window.addEventListener('unhandledrejection', function(){ if(typeof me!=='undefined' && me) toast('Could not reach the server. Please try again.'); });
@@ -644,8 +645,9 @@ function enter(emp, pre){
     var local=lookup(emp['Employee Code']); if(local){ for(var k in emp) local[k]=emp[k]; emp=local; } else EMPLOYEE_MASTER.push(emp);
     if(pre && pre.boot && pre.openings) return boot(pre).then(function(){ startApp(emp); }).catch(function(){ toast('Could not load your data. Please try again.'); });
     applyBoot({}); IJP_ROWS=[]; ui.loading=true; startApp(emp);
-    var tok=session(), load1=function(n){
-      return boot().then(function(){ ui.loading=false; if(LOADS_DATA[ui.view]) render(); else refreshView(); slipToast(); })
+    var tok=session(), pre=function(){ if(me && me.PmsAccess && !impState()) pmGet().catch(function(){}); }; pre();
+    var load1=function(n){
+      return boot().then(function(){ ui.loading=false; if(LOADS_DATA[ui.view]) render(); else refreshView(); slipToast(); pre(); })
         .catch(function(){ if(session()!==tok || !me) return; if(n) return load1(n-1); ui.loading=false; lastSync=0; toast('Could not load your data. Please refresh the page.'); refreshView(); });
     };
     load1(1); return Promise.resolve();
@@ -2377,9 +2379,15 @@ function atsAssign(id){
 /* ---------- PMS: performance review ---------- */
 var PM={d:null, tab:'me', who:null, dr:{}};
 function pmsHTML(){ return '<div class="crumb"><button class="iconbtn" data-go="home">'+ICON_BACK+'</button><h2>Performance review</h2></div><div id="pmBody"><div class="empty">Loading\u2026</div></div>'; }
+/* The review home, fetched during sign-in and reused for 3 minutes. Any review save drops it (see api), so an old draft never returns. */
+function pmGet(){
+  var c=PM.c; if(c && c.tok===session() && Date.now()-c.at<180000) return c.p;
+  c=PM.c={tok:session(), at:Date.now()}; var drop=function(){ if(PM.c===c) PM.c=null; };
+  return c.p=api({action:'pmsHome', session:c.tok}).then(function(x){ if(!x.ok) drop(); return x; }, function(e){ drop(); throw e; });
+}
 function bindPms(){
   if(!LIVE){ $('pmBody').innerHTML='<div class="panel"><div class="note">Performance review opens once the portal is connected to its backend.</div></div>'; return; }
-  api({action:'pmsHome', session:session()}).then(function(r){ if(!$('pmBody')) return; if(!r.ok){ $('pmBody').innerHTML='<div class="panel"><div class="note">'+esc(r.error||'Could not load.')+'</div></div>'; return; } PM.d=r; PM.who=null; if(PM.u!==me['Employee Code']){ PM.u=me['Employee Code']; PM.tab='me'; PM.seen=0; PM.dr={}; PH.f='All'; } pmPaint(); }).catch(function(){ if($('pmBody')) $('pmBody').innerHTML='<div class="panel"><div class="note">Could not reach the server.</div></div>'; });
+  pmGet().then(function(r){ if(!$('pmBody')) return; if(!r.ok){ $('pmBody').innerHTML='<div class="panel"><div class="note">'+esc(r.error||'Could not load.')+'</div></div>'; return; } PM.d=r; PM.who=null; if(PM.u!==me['Employee Code']){ PM.u=me['Employee Code']; PM.tab='me'; PM.seen=0; PM.dr={}; PH.f='All'; } pmPaint(); }).catch(function(){ if($('pmBody')) $('pmBody').innerHTML='<div class="panel"><div class="note">Could not reach the server.</div></div>'; });
 }
 function pmCards(){ [].forEach.call(document.querySelectorAll('#pmMain table.st-c'),function(t){ var h=[].map.call(t.querySelectorAll('thead th'),function(x){ return x.textContent; }); [].forEach.call(t.querySelectorAll('tbody tr'),function(tr){ [].forEach.call(tr.children,function(td,i){ if(h[i]) td.setAttribute('data-l',h[i]); }); }); }); }
 /* Cycle strip: the cycle, then each deadline with where this person stands */
