@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jK1GQOAoeLOEPT6HZef7A0vlo6SZ1UU1AKHomtXINN8='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22119 427.5 140 140%22%3E%3Crect x=%22119%22 y=%22427.5%22 width=%22140%22 height=%22140%22 rx=%2228%22 fill=%22%23042b85%22/%3E%3Cpath fill=%22%23fff%22 d=%22M195.75%2C450.46c12.24%2C0%2C21.1%2C4.08%2C26.46%2C7.58%2C3.85%2C2.8%2C4.2%2C6.53%2C1.63%2C10.61l-3.5%2C5.83c-2.56%2C4.31-6.06%2C4.78-10.37%2C2.21-3.96-2.21-8.63-3.85-13.06-3.85-15.5%2C0-20.4%2C10.72-20.4%2C20.28s5.6%2C21.57%2C20.28%2C21.57c5.25%2C0%2C10.49-2.21%2C14.57-5.01%2C4.2-2.8%2C7.81-2.68%2C10.61%2C1.52l4.08%2C5.6c2.56%2C3.85%2C2.45%2C7.81-1.4%2C10.61-5.71%2C4.43-15.39%2C9.68-29.03%2C9.68-27.39%2C0-44.53-18.42-44.53-43.36s18.3-43.25%2C44.65-43.25Z%22/%3E%3C/svg%3E"><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hpy8/FnD62RuLzhaopkbfUFXhf0rGYoCXL6sAd/YAMo='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22119 427.5 140 140%22%3E%3Crect x=%22119%22 y=%22427.5%22 width=%22140%22 height=%22140%22 rx=%2228%22 fill=%22%23042b85%22/%3E%3Cpath fill=%22%23fff%22 d=%22M195.75%2C450.46c12.24%2C0%2C21.1%2C4.08%2C26.46%2C7.58%2C3.85%2C2.8%2C4.2%2C6.53%2C1.63%2C10.61l-3.5%2C5.83c-2.56%2C4.31-6.06%2C4.78-10.37%2C2.21-3.96-2.21-8.63-3.85-13.06-3.85-15.5%2C0-20.4%2C10.72-20.4%2C20.28s5.6%2C21.57%2C20.28%2C21.57c5.25%2C0%2C10.49-2.21%2C14.57-5.01%2C4.2-2.8%2C7.81-2.68%2C10.61%2C1.52l4.08%2C5.6c2.56%2C3.85%2C2.45%2C7.81-1.4%2C10.61-5.71%2C4.43-15.39%2C9.68-29.03%2C9.68-27.39%2C0-44.53-18.42-44.53-43.36s18.3-43.25%2C44.65-43.25Z%22/%3E%3C/svg%3E"><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* polish */
 .lhint:empty{display:none}
 .ijp-main .n{color:var(--ink)}
@@ -529,7 +529,8 @@ function api(payload){
   var body=JSON.stringify(payload); if(INFLIGHT[body]) return INFLIGHT[body];
   var fxR = 0, fxRel = function(){ if(!fxR){ fxR = 1; fxBusy(-1); } }; fxBusy(1); setTimeout(fxRel, 10000); var p = fetch(CONFIG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body})
     .then(function(r){ return fxFixExp(r.json ? r.json() : r); })
-    .then(function(r){ if(r && r.auth && typeof me!=='undefined' && me){ toast('Your session has expired. Please sign in again.'); signOut(); } return r; });
+    .then(function(r){ if(r && r.auth && typeof me!=='undefined' && me && (!payload.session || payload.session===session())){   // a late reply for an earlier sign-in must not sign this person out
+      toast('Your session has expired. Please sign in again.'); signOut(); } return r; });
   var done=function(){ delete INFLIGHT[body]; fxRel(); }; p.then(done,done);
   return INFLIGHT[body]=p;
 }
@@ -625,20 +626,29 @@ function applyBoot(b){
   TICKETS=b.tickets||[]; PEOPLE=b.people||{}; HR_LIST=b.hrs||[]; SNAP={};
   TICKETS.forEach(function(t){ SNAP[t.id]=JSON.stringify(t); });
   IjpStore.set(b.ijpApps||[]); lastSync=Date.now(); ATS_ACCESS=b.ats||null;
-  ui.ref=b.ref||null; ui.rp=null; ui.who=b.who||{}; ui.hasOffer=!!b.hasOffer; ui.slipNew=b.payslipNew||[];   // never carry one person's lists into the next sign-in
+  ui.ref=b.ref||null; ui.rp=null; ui.who=b.who||{}; ui.hasOffer=!!b.hasOffer; ui.slipNew=b.payslipNew||[]; if(me && b.pms!=null) me.PmsAccess=b.pms;   // never carry one person's lists into the next sign-in
 }
 function boot(pre){
   var data = pre && pre.boot && pre.openings ? Promise.resolve([pre.boot, pre.openings]) : Promise.all([api({action:'bootstrap', session:session()}), api({action:'ijpOpenings', session:session()})]);
+  var tok=session();
   return data.then(function(rs){
+    if(session()!==tok) throw new Error('stale');   // signed out or switched account meanwhile: never show one person's data to another
     if(!rs[0].ok) throw new Error('boot');
     applyBoot(rs[0]);
     if(rs[1].ok){ IJP_ROWS=rs[1].rows; IJP_AS_OF=rs[1].asOf||IJP_AS_OF; }
   });
 }
+var LOADS_DATA={helpdesk:1, ticket:1, ijp:1, actions:1, reports:1, referral:1, offer:1};   // these views wait for the first load
 function enter(emp, pre){
   if(LIVE){
     var local=lookup(emp['Employee Code']); if(local){ for(var k in emp) local[k]=emp[k]; emp=local; } else EMPLOYEE_MASTER.push(emp);
-    return boot(pre).then(function(){ startApp(emp); }).catch(function(){ toast('Could not load your data. Please try again.'); });
+    if(pre && pre.boot && pre.openings) return boot(pre).then(function(){ startApp(emp); }).catch(function(){ toast('Could not load your data. Please try again.'); });
+    applyBoot({}); IJP_ROWS=[]; ui.loading=true; startApp(emp);
+    var tok=session(), load1=function(n){
+      return boot().then(function(){ ui.loading=false; if(LOADS_DATA[ui.view]) render(); else refreshView(); slipToast(); })
+        .catch(function(){ if(session()!==tok || !me) return; if(n) return load1(n-1); ui.loading=false; lastSync=0; toast('Could not load your data. Please refresh the page.'); refreshView(); });
+    };
+    load1(1); return Promise.resolve();
   }
   startApp(emp);
 }
@@ -1808,8 +1818,9 @@ function startApp(emp){
   $('whoMeta').textContent = emp['Employee Code']+' · '+(ROLE_LABEL[emp['Role']]||'Employee')+(emp['Is Admin']?' · Admin':'');
   paintImpBanner();
   go('home');
-  if(!impState() && (ui.slipNew||[]).length){ var n0=ui.slipNew[0]; toast('Your payslip for '+n0.month+' '+n0.year+' is ready. Open Payslips.'); }
+  slipToast();
 }
+function slipToast(){ if(!impState() && (ui.slipNew||[]).length){ var n0=ui.slipNew[0]; toast('Your payslip for '+n0.month+' '+n0.year+' is ready. Open Payslips.'); } }
 function signOut(){
   ATS_LAST=null; closeModal(); $('view').innerHTML=''; ui={view:'home', tab:null, ticketId:null, draftFiles:[]}; docCache={who:null, offers:null, slips:null}; if(LIVE){ TICKETS=[]; PEOPLE={}; HR_LIST=[]; SNAP={}; IjpStore.set([]); }
   if(LIVE && session()) api({action:'logout', session:session()}).catch(function(){}); me=null; setImpState(null); try{ sessionStorage.removeItem('cf_emp'); sessionStorage.removeItem('cf_session'); sessionStorage.removeItem('cf_admin_session'); }catch(e){} s.empCode=''; clearPins();
@@ -1821,6 +1832,7 @@ function go(view, opts){
   if(view==='offergen' && !(canOffer(me) && !impState())) view='home';
   if(view==='ats' && !atsOK()) view='home';
   if(view==='referral' && (!LIVE || impState())) view='home';
+  if(view==='viewas' && !(me && me.SuperAdmin && !impState())) view='home';
   if(view==='payroll' && !(LIVE && me && me.PayrollAccess && !impState())) view='home';
   if(view==='ats' && ui.view!=='ats') ui.at=null;       // HR Managers only, never inside an admin access session   // payslips: NAPS employees only
   ui.view=view; opts=opts||{};
@@ -1840,6 +1852,7 @@ function refreshView(){
 function render(){
   fxSnap(); tbPaint();
   var v=$('view');
+  if(ui.loading && LOADS_DATA[ui.view]){ v.innerHTML='<div class="crumb"><button class="iconbtn" data-go="home" aria-label="Back">'+ICON_BACK+'</button></div><div class="panel"><div class="empty">Loading\u2026</div></div>'; v.querySelector('[data-go]').onclick=function(){ go('home'); }; return; }
   if(ui.view==='home') v.innerHTML = homeHTML();
   else if(ui.view==='helpdesk') v.innerHTML = helpdeskHTML();
   else if(ui.view==='ticket') v.innerHTML = ticketHTML();
@@ -2243,12 +2256,12 @@ function tbNotif(open){ var m=$('tbNp'); if(!m) return; var mm=$('tbMenu'); if(m
 function tbPaint(){
   var r=$('tbR'); if(!r) return; document.body.dataset.view = ui.view; var th=$('tbHome'); if(th) th.classList.toggle('on', ui.view==='home');
   if(typeof me==='undefined' || !me){ r.innerHTML=''; return; }
-  var canPin=false, canView=false; try{ canPin = isHR(me) && !impState(); canView = !!me['Is Admin'] && !impState(); }catch(e){}
+  var canPin=false, canView=false, canSet=false; try{ canPin = isHR(me) && !impState(); canSet = !!me['Is Admin'] && !impState(); canView = canSet && !!me.SuperAdmin; }catch(e){}
   var nm=me['Employee Name']||'', ini=nm.split(' ').map(function(w){ return w[0]; }).join('').slice(0,2).toUpperCase(), n=0;
   try{ n = (isHR(me) ? hrPending().length : myOpen().length) + ((ui.slipNew||[]).length) + (ui.hasOffer?1:0); }catch(e){}
   var NL=notifList(); n=notifN();
-  r.innerHTML='<div class="tb-set"><button class="tb-bell" id="tbBell" type="button" aria-label="Notifications" aria-haspopup="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'+(n?'<i>'+n+'</i>':'')+'</button><div class="tb-menu tb-np" id="tbNp" hidden><div class="tb-mh">Notifications</div>'+notifRows(NL, 6)+'<button type="button" class="tb-all" id="tbAll">View all actions</button></div></div><div class="tb-set"><button class="tb-u tb-uc" id="tbSet" type="button" aria-haspopup="true"><span class="tb-av">'+esc(ini)+'</span><span class="tb-name">'+esc(nm)+'</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tb-menu" id="tbMenu" hidden><div class="tb-mh">'+esc(nm)+'</div><button type="button" id="tbProf">My profile</button>'+(canView?'<button type="button" id="tbView">Access any employee<small>Open any employee\u2019s portal</small></button><button type="button" id="tbSettings">Settings<small>Roles and minimum wages</small></button>':'')+(canPin?'<button type="button" id="tbPin">PIN Reset<small>Reset an employee\u2019s sign-in PIN</small></button>':'')+'<div class="tb-sep"></div><button type="button" id="tbOut">Sign out</button></div></div>';
-  $('tbOut').onclick=signOut; var mn=$('tbMenu'); $('tbSet').onclick=function(e){ e.stopPropagation(); var was=mn.hidden; tbNotif(false); mn.hidden=!was; }; $('tbProf').onclick=function(){ mn.hidden=true; go('profile'); }; if(canView){ $('tbView').onclick=function(){ mn.hidden=true; go('viewas'); }; $('tbSettings').onclick=function(){ mn.hidden=true; go('settings'); }; } if(canPin) $('tbPin').onclick=function(){ mn.hidden=true; go('pinreset'); }; $('tbBell').onclick=function(e){ e.stopPropagation(); tbNotif(); };
+  r.innerHTML='<div class="tb-set"><button class="tb-bell" id="tbBell" type="button" aria-label="Notifications" aria-haspopup="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>'+(n?'<i>'+n+'</i>':'')+'</button><div class="tb-menu tb-np" id="tbNp" hidden><div class="tb-mh">Notifications</div>'+notifRows(NL, 6)+'<button type="button" class="tb-all" id="tbAll">View all actions</button></div></div><div class="tb-set"><button class="tb-u tb-uc" id="tbSet" type="button" aria-haspopup="true"><span class="tb-av">'+esc(ini)+'</span><span class="tb-name">'+esc(nm)+'</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="tb-menu" id="tbMenu" hidden><div class="tb-mh">'+esc(nm)+'</div><button type="button" id="tbProf">My profile</button>'+(canView?'<button type="button" id="tbView">Access any employee<small>Open any employee\u2019s portal</small></button>':'')+(canSet?'<button type="button" id="tbSettings">Settings<small>Roles and minimum wages</small></button>':'')+(canPin?'<button type="button" id="tbPin">PIN Reset<small>Reset an employee\u2019s sign-in PIN</small></button>':'')+'<div class="tb-sep"></div><button type="button" id="tbOut">Sign out</button></div></div>';
+  $('tbOut').onclick=signOut; var mn=$('tbMenu'); $('tbSet').onclick=function(e){ e.stopPropagation(); var was=mn.hidden; tbNotif(false); mn.hidden=!was; }; $('tbProf').onclick=function(){ mn.hidden=true; go('profile'); }; if(canView){ $('tbView').onclick=function(){ mn.hidden=true; go('viewas'); }; } if(canSet){ $('tbSettings').onclick=function(){ mn.hidden=true; go('settings'); }; } if(canPin) $('tbPin').onclick=function(){ mn.hidden=true; go('pinreset'); }; $('tbBell').onclick=function(e){ e.stopPropagation(); tbNotif(); };
   [].forEach.call($('tbNp').querySelectorAll('.hm-n'),function(b,i){ b.onclick=function(){ tbNotif(false); NL[i].open(); }; }); $('tbAll').onclick=function(){ tbNotif(false); go('actions'); };
 }
 document.addEventListener('click', function(e){ var m=$('tbMenu'); if(m) m.hidden=true; var q=$('tbNp'); if(q) q.hidden=!(e.target.closest && e.target.closest('#hmNotes')); });
@@ -2272,7 +2285,7 @@ function homeHTML(){
     (rpOK() ? tile('reports', ICON_ATS, 'Reports', 'Helpdesk, referrals, recruitment, letters', 'Documents') : '') +
     (me.PayrollAccess && !impState() ? tile('payroll', ICON_SLIP, 'Payroll', 'Generate payslips for your company', 'Documents') : '') +
     (isNaps(me) ? tile('payslips', ICON_SLIP, 'Payslips', 'Monthly payslips & stipend slips', 'Documents', (ui.slipNew||[]).length||'') : '');
-  var nl = notifList(), notes = notifRows(nl, 4);
+  var nl = notifList(), notes = ui.loading ? '<p class="hint" style="margin:0">Getting your latest updates\u2026</p>' : notifRows(nl, 4);
   var nBell = nl.length;
   return '<div class="hm-top"><div class="greet"><h2>Hi, '+first+'</h2><p>'+esc(me['Designation']||'Welcome to the Curefoods Employee Self-Service Portal')+(me['Entity']?' · '+esc(me['Entity']):'')+'</p></div></div>'+
     '<div class="hm-shell"><div class="hm-grid">'+
@@ -2296,7 +2309,7 @@ function stArea(id, label, val, hint){ return '<div class="f"><label for="'+id+'
 function stRow(w){ w=w||{}; return '<tr><td><input class="st-s" value="'+esc(w.state||'')+'" placeholder="State"></td><td><input class="st-u" inputmode="numeric" value="'+esc(w.unskilled||'')+'"></td><td><input class="st-k" inputmode="numeric" value="'+esc(w.skilled||'')+'"></td><td><button type="button" class="iconbtn st-x" aria-label="Remove row">×</button></td></tr>'; }
 function stPaint(r){
   var h='<div class="panel"><h3 class="st-h">Role permissions</h3><p class="hint">Employee IDs separated by commas. Saved changes apply straight away and are logged under your name.</p>'+
-    stArea('stAdm','Admins',r.admins,'Can open this page and Access any employee. You must stay on this list.')+
+    stArea('stAdm','Admins',r.admins,'Can open this page. You must stay on this list.')+
     stArea('stHead','HR Head',r.heads,'Receives confidential (POSH) tickets and escalations.')+
     '<h4 class="st-h4">Payroll: who can generate payslips</h4>'+r.payroll.map(function(e){ return stArea('stPay_'+e.key, e.name, e.value, 'Employee IDs.'); }).join('')+
     '<p class="lerror" id="stRoleErr"></p><button class="btn" id="stRoleSave" type="button">Save roles</button></div>'+
