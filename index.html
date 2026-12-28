@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SWtkgye9tcdd5lZk99OtEYeH6smyQv/9Js8gOkMtzCY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com https://hxtbawfdreqshffhjxny.supabase.co; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22119 427.5 140 140%22%3E%3Crect x=%22119%22 y=%22427.5%22 width=%22140%22 height=%22140%22 rx=%2228%22 fill=%22%23042b85%22/%3E%3Cpath fill=%22%23fff%22 d=%22M195.75%2C450.46c12.24%2C0%2C21.1%2C4.08%2C26.46%2C7.58%2C3.85%2C2.8%2C4.2%2C6.53%2C1.63%2C10.61l-3.5%2C5.83c-2.56%2C4.31-6.06%2C4.78-10.37%2C2.21-3.96-2.21-8.63-3.85-13.06-3.85-15.5%2C0-20.4%2C10.72-20.4%2C20.28s5.6%2C21.57%2C20.28%2C21.57c5.25%2C0%2C10.49-2.21%2C14.57-5.01%2C4.2-2.8%2C7.81-2.68%2C10.61%2C1.52l4.08%2C5.6c2.56%2C3.85%2C2.45%2C7.81-1.4%2C10.61-5.71%2C4.43-15.39%2C9.68-29.03%2C9.68-27.39%2C0-44.53-18.42-44.53-43.36s18.3-43.25%2C44.65-43.25Z%22/%3E%3C/svg%3E"><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bpugXQHOk8CQ+9WVEsLAC50d/7hXuRwb8uB4aKgVYO4='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com https://hxtbawfdreqshffhjxny.supabase.co; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22119 427.5 140 140%22%3E%3Crect x=%22119%22 y=%22427.5%22 width=%22140%22 height=%22140%22 rx=%2228%22 fill=%22%23042b85%22/%3E%3Cpath fill=%22%23fff%22 d=%22M195.75%2C450.46c12.24%2C0%2C21.1%2C4.08%2C26.46%2C7.58%2C3.85%2C2.8%2C4.2%2C6.53%2C1.63%2C10.61l-3.5%2C5.83c-2.56%2C4.31-6.06%2C4.78-10.37%2C2.21-3.96-2.21-8.63-3.85-13.06-3.85-15.5%2C0-20.4%2C10.72-20.4%2C20.28s5.6%2C21.57%2C20.28%2C21.57c5.25%2C0%2C10.49-2.21%2C14.57-5.01%2C4.2-2.8%2C7.81-2.68%2C10.61%2C1.52l4.08%2C5.6c2.56%2C3.85%2C2.45%2C7.81-1.4%2C10.61-5.71%2C4.43-15.39%2C9.68-29.03%2C9.68-27.39%2C0-44.53-18.42-44.53-43.36s18.3-43.25%2C44.65-43.25Z%22/%3E%3C/svg%3E"><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* polish */
 .lhint:empty{display:none}
 .ijp-main .n{color:var(--ink)}
@@ -557,8 +557,8 @@ function api(payload){
   var fxR = 0, fxRel = function(){ if(!fxR){ fxR = 1; fxBusy(-1); } }; fxBusy(1); setTimeout(fxRel, 10000); var p = route(payload, body)
     .then(function(r){ if(r && r.auth && typeof me!=='undefined' && me && (!payload.session || payload.session===session())){   // a late reply for an earlier sign-in must not sign this person out
       toast('Your session has expired. Please sign in again.'); signOut(); } return r; });
-  var pmW=/^pms/.test(payload.action) && !/^pms(Home|TeamGet|HrList|Report|Export|MailGet)$/.test(payload.action); if(pmW) PM.c=null;   // a review changed: read it again next time
-  var done=function(){ delete INFLIGHT[body]; fxRel(); if(pmW) PM.c=null; }; p.then(done,done);
+  var pmW=/^pms/.test(payload.action) && !/^pms(Home|TeamGet|TeamAll|HrList|Report|Export|MailGet)$/.test(payload.action); if(pmW) PM.c=PM.ta=null;   // a review changed: read it again next time
+  var done=function(){ delete INFLIGHT[body]; fxRel(); if(pmW) PM.c=PM.ta=null; }; p.then(done,done);
   return INFLIGHT[body]=p;
 }
 window.addEventListener('unhandledrejection', function(){ if(typeof me!=='undefined' && me) toast('Could not reach the server. Please try again.'); });
@@ -2405,7 +2405,18 @@ function atsAssign(id){
 
 /* ---------- PMS: performance review ---------- */
 var PM={d:null, tab:'me', who:null, dr:{}};
-function pmsHTML(){ return '<div class="crumb"><button class="iconbtn" data-go="home">'+ICON_BACK+'</button><h2>Performance Management System</h2></div><div id="pmBody"><div class="empty">Loading\u2026</div></div>'; }
+function pmsHTML(){ return '<div class="crumb"><button class="iconbtn" data-go="home">'+ICON_BACK+'</button><h2>Performance Management System</h2></div><div id="pmBody">'+pmSk()+'</div>'; }
+/* The outline of the page, shown until the answers arrive */
+function pmSk(){ return '<div class="pr-sk" role="status"><span class="sr">Loading</span><i class="h"></i><i></i><i class="s"></i><i class="b"></i><i class="b"></i><i class="b"></i></div>'; }
+/* A manager's submitted team reviews, fetched ahead so that opening a name does not wait. Dropped on any review save, like PM.c. */
+function pmAhead(){
+  var d=PM.d, c=PM.ta, tok=session(); if(!d || !d.team.concat(d.team2).some(function(t){ return t.selfDone; })) return; if(c && c.tok===tok && Date.now()-c.at<180000) return;
+  c=PM.ta={tok:tok, at:Date.now()}; c.p=api({action:'pmsTeamAll', session:tok, n:c.at}).then(function(x){ return x.ok&&x.t||{}; }).catch(function(){ if(PM.ta===c) PM.ta=null; return {}; });
+}
+function pmOne(code){
+  var c=PM.ta, one=function(){ return api({action:'pmsTeamGet', session:session(), code:code}); };
+  return c && c.tok===session() && Date.now()-c.at<180000 ? c.p.then(function(t){ return PM.ta===c && t[code] || one(); }) : one();
+}
 /* The review home, fetched during sign-in and reused for 3 minutes. Any review save drops it (see api), so an old draft never returns. */
 function pmGet(){
   var c=PM.c; if(c && c.tok===session() && Date.now()-c.at<180000) return c.p;
@@ -2414,7 +2425,7 @@ function pmGet(){
 }
 function bindPms(){
   if(!LIVE){ $('pmBody').innerHTML='<div class="panel"><div class="note">The Performance Management System opens once the portal is connected to its backend.</div></div>'; return; }
-  pmGet().then(function(r){ if(!$('pmBody')) return; if(!r.ok){ $('pmBody').innerHTML='<div class="panel"><div class="note">'+esc(r.error||'Could not load.')+'</div></div>'; return; } PM.d=r; PM.who=null; if(PM.u!==me['Employee Code']){ PM.u=me['Employee Code']; PM.tab='me'; PM.seen=0; PM.dr={}; PM.sm={}; PH.f='All'; } pmPaint(); }).catch(function(){ if($('pmBody')) $('pmBody').innerHTML='<div class="panel"><div class="note">Could not reach the server.</div></div>'; });
+  pmGet().then(function(r){ if(!$('pmBody')) return; if(!r.ok){ $('pmBody').innerHTML='<div class="panel"><div class="note">'+esc(r.error||'Could not load.')+'</div></div>'; return; } PM.d=r; PM.who=null; if(PM.u!==me['Employee Code']){ PM.u=me['Employee Code']; PM.tab='me'; PM.seen=0; PM.dr={}; PM.sm={}; PH.f='All'; } pmPaint(); pmAhead(); }).catch(function(){ if($('pmBody')) $('pmBody').innerHTML='<div class="panel"><div class="note">Could not reach the server.</div></div>'; });
 }
 function pmCards(){ [].forEach.call(document.querySelectorAll('#pmMain table.st-c'),function(t){ var h=[].map.call(t.querySelectorAll('thead th'),function(x){ return x.textContent; }); [].forEach.call(t.querySelectorAll('tbody tr'),function(tr){ [].forEach.call(tr.children,function(td,i){ if(h[i]) td.setAttribute('data-l',h[i]); }); }); }); }
 /* Cycle strip: the cycle, then each deadline with where this person stands */
@@ -2539,7 +2550,7 @@ function pmWire(label,fn,kind,code){
 /* Status list: who has submitted, with Reopen (HR sees only their own employees; admins see all) */
 var PH={f:'All'};
 function pmStatus(){
-  var m=$('pmMain'); m.innerHTML='<div class="empty">Loading\u2026</div>'; PH.rem=null;
+  var m=$('pmMain'); m.innerHTML=pmSk(); PH.rem=null;
   api({action:'pmsHrList', session:session()}).then(function(r){ if(!r.ok){ m.innerHTML='<div class="note">'+esc(r.error||'Could not load.')+'</div>'; return; } PH.d=r; if(r.mail) PH.rem={n:r.mail}; pmStatusPaint(''); if(!r.mail) pmRemind(); }).catch(function(){ m.innerHTML='<div class="note">Could not reach the server.</div>'; });
 }
 function pmStatusPaint(q){
@@ -2576,7 +2587,7 @@ function pmRemBtns(){
 }
 /* Reports */
 function pmRep(){
-  var m=$('pmMain'); m.innerHTML='<div class="empty">Loading\u2026</div>';
+  var m=$('pmMain'); m.innerHTML=pmSk();
   api({action:'pmsReport', session:session()}).then(function(r){
     if(!r.ok){ m.innerHTML='<div class="note">'+esc(r.error||'Could not load.')+'</div>'; return; }
     var t=r.tot, pct=function(a,b){ return b?Math.round(a/b*100)+'%':'\u2013'; }, tierMax=Math.max.apply(null,Object.keys(r.tiers).map(function(k){ return r.tiers[k]; }).concat([1]));
@@ -2600,7 +2611,7 @@ function pmMine(){
 }
 function pmTeam(){
   var d=PM.d, m=$('pmMain');
-  if(PM.who){ return pmMgr(PM.who); }
+  if(PM.who){ return pmMgr(PM.who); } pmAhead();
   var rank=function(t){ return t.mgrDone?1:t.selfDone?0:2; }, L=(PM.tab==='team2'?d.team2:d.team).slice().sort(function(a,b){ return rank(a)-rank(b); }), n=L.filter(function(t){ return t.mgrDone; }).length, l1=PM.tab==='team';
   m.innerHTML='<div class="pr-card"><div class="pr-th"><h3>'+n+' of '+L.length+' reviewed</h3><div class="pr-pg"><i style="width:'+(L.length?Math.round(n/L.length*100):0)+'%"></i></div></div>'+L.map(function(t){
     return '<button class="pr-tm r'+rank(t)+'" type="button" data-pw="'+esc(t.code)+'"'+(t.selfDone?'':' disabled')+'><span class="pr-av" aria-hidden="true">'+esc(String(t.name||'').split(/\s+/).slice(0,2).map(function(x){ return x.charAt(0); }).join(''))+'</span><span class="pr-nm"><b>'+esc(t.name)+'</b><small>'+esc(t.code)+(t.designation?' \u00b7 '+esc(t.designation):'')+(t.l1?' \u00b7 L1: '+esc(t.l1):'')+'</small></span><span class="pr-ss">'+(t.mgrDone?(t.ans==='Yes'?'Reviewed, discussion confirmed':t.ans==='No'?'Reviewed, employee says not discussed':'Reviewed'):t.selfDone?(l1?(t.when?(Date.parse(t.when)>Date.now()?'Discussion on '+esc(pmWhen(t)):'Discussion was '+esc(pmWhen(t))+', submit your review'):'Self review in, book the discussion'):'Waiting for L1 manager'):'Waiting for self review')+'</span><span class="pr-go">'+(t.selfDone?(t.mgrDone||!l1?'View':'Review'):'')+'</span></button>'; }).join('')+'</div>';
@@ -2608,8 +2619,8 @@ function pmTeam(){
 }
 function pmAvg(a){ var v=a&&a.r?PM.d.spec.behaviours.map(function(b){ return +a.r[b[0]]; }).filter(function(n){ return n>0; }):[]; return v.length?Math.round(v.reduce(function(x,y){ return x+y; },0)/v.length*10)/10:0; }
 function pmMgr(code){
-  var m=$('pmMain'); m.innerHTML='<div class="empty">Loading\u2026</div>';
-  api({action:'pmsTeamGet', session:session(), code:code}).then(function(r){
+  var m=$('pmMain'); m.innerHTML=pmSk();
+  pmOne(code).then(function(r){
     if(PM.who!==code||!$('pmMain')) return; if(!r.ok){ m.innerHTML='<div class="note">'+esc(r.error||'Could not load.')+'</div>'; return; }
     PM.ok=r.okrs||[]; var edit=!r.mgr&&!r.viewOnly&&PM.d.open&&r.self, who=pmFirst(r.name), sa=pmAvg(r.self), ma=pmAvg(r.mgr);
     var head='<button class="pr-bk" id="pmBack" type="button">\u2039 All team members</button><div class="pr-hd"><b>'+esc(r.name)+'</b><span>'+esc([r.designation,r.department].filter(Boolean).join(' \u00b7 '))+'</span></div><dl class="pr-dl"><div><dt>Self average</dt><dd>'+(sa||'\u2013')+'</dd></div>'+(ma?'<div><dt>Manager average</dt><dd>'+ma+'</dd></div>':'')+'</dl>'+
@@ -3175,7 +3186,7 @@ function fxArrow(a){
 // Sheets turns a typed "3-5" into a date; show it as "3-5 Years" again
 function fxFixExp(r){ if(r && r.jobs && r.jobs.forEach) r.jobs.forEach(function(j){ var m = j && typeof j.exp === 'string' && /^\w{3} (\w{3}) (\d{2}) \d{4} \d\d:\d\d:\d\d GMT/.exec(j.exp); if(m) j.exp = ('JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[1]) / 3 + 1) + '-' + (+m[2]) + ' Years'; }); return r; }
 // loading: top progress bar while any backend call is in flight
-var fxN = 0, fxB = null, fxT = 0;
+var fxN = fxN || 0, fxB = fxB || null, fxT = fxT || 0;
 function fxBusy(d){
   if(!fxB || !fxB.isConnected){ [].forEach.call(document.querySelectorAll('#fxBar'), function(n){ n.remove(); }); fxB = document.createElement('div'); fxB.id = 'fxBar'; fxB.setAttribute('aria-hidden', 'true'); document.body.appendChild(fxB); }
   fxN = Math.max(0, fxN + d); clearTimeout(fxT);
@@ -3398,6 +3409,7 @@ body[data-view=pms] .main{max-width:1360px!important}
 #pmBody button{font-family:inherit}
 .pr-cy{display:flex;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:16px;margin:0 0 24px}.pr-cy>div{flex:1;min-width:0;padding:16px 24px;border-right:1px solid var(--ln)}.pr-cy>div:last-child{border-right:0}.pr-cy span{font-size:13px;color:var(--mu)}.pr-cy p{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px;margin:4px 0 0}.pr-cy b{font-size:18px;line-height:24px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}.pr-cy em{font-style:normal;font-size:14px;color:var(--mu)}.pr-cy em::before{content:"";display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:8px;background:#a9b2c6}.pr-cy .ok::before{background:#2e7d4f}.pr-cy .late{color:#b3261e;font-weight:500}.pr-cy .late::before{background:#b3261e}.pr-cy a{padding:0 24px;font-size:14px;color:var(--ac);white-space:nowrap}
 .pr-tabs{display:flex;gap:24px;border-bottom:1px solid var(--ln);margin:0 0 24px;overflow-x:auto}.pr-tabs button{border:0;background:none;padding:8px 0 12px;font-size:15px;color:var(--mu);cursor:pointer;white-space:nowrap;box-shadow:inset 0 -2px 0 transparent}.pr-tabs button:hover{color:var(--ink)}.pr-tabs button[aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px 0 var(--ac)}.pr-tabs small{margin-left:8px;font-size:12px;font-weight:600;color:var(--ac)}
+.pr-sk{display:grid;gap:12px;padding:4px 0}.pr-sk i{display:block;height:16px;border-radius:8px;background:var(--ln)}.pr-sk .h{width:45%;height:24px}.pr-sk .s{width:70%}.pr-sk .b{height:72px;border-radius:16px}.pr-sk .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .pr-ws,.pr-card{background:#fff;border:1px solid var(--ln);border-radius:16px}
 .pr-ws{display:grid;grid-template-columns:264px minmax(0,1fr)}
 .pr-rail{position:sticky;top:80px;align-self:start;padding:24px 16px}.pr-body{border-left:1px solid var(--ln);min-width:0}
