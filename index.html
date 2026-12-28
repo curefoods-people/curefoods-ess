@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gU5FFc4MrZYnPOK4dgdRHX2vyfeUkzt+1QEBYmyRAZU='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22119 427.5 140 140%22%3E%3Crect x=%22119%22 y=%22427.5%22 width=%22140%22 height=%22140%22 rx=%2228%22 fill=%22%23042b85%22/%3E%3Cpath fill=%22%23fff%22 d=%22M195.75%2C450.46c12.24%2C0%2C21.1%2C4.08%2C26.46%2C7.58%2C3.85%2C2.8%2C4.2%2C6.53%2C1.63%2C10.61l-3.5%2C5.83c-2.56%2C4.31-6.06%2C4.78-10.37%2C2.21-3.96-2.21-8.63-3.85-13.06-3.85-15.5%2C0-20.4%2C10.72-20.4%2C20.28s5.6%2C21.57%2C20.28%2C21.57c5.25%2C0%2C10.49-2.21%2C14.57-5.01%2C4.2-2.8%2C7.81-2.68%2C10.61%2C1.52l4.08%2C5.6c2.56%2C3.85%2C2.45%2C7.81-1.4%2C10.61-5.71%2C4.43-15.39%2C9.68-29.03%2C9.68-27.39%2C0-44.53-18.42-44.53-43.36s18.3-43.25%2C44.65-43.25Z%22/%3E%3C/svg%3E"><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SWtkgye9tcdd5lZk99OtEYeH6smyQv/9Js8gOkMtzCY='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob:; connect-src https://script.google.com https://script.googleusercontent.com https://hxtbawfdreqshffhjxny.supabase.co; frame-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><meta charset=utf8><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%22119 427.5 140 140%22%3E%3Crect x=%22119%22 y=%22427.5%22 width=%22140%22 height=%22140%22 rx=%2228%22 fill=%22%23042b85%22/%3E%3Cpath fill=%22%23fff%22 d=%22M195.75%2C450.46c12.24%2C0%2C21.1%2C4.08%2C26.46%2C7.58%2C3.85%2C2.8%2C4.2%2C6.53%2C1.63%2C10.61l-3.5%2C5.83c-2.56%2C4.31-6.06%2C4.78-10.37%2C2.21-3.96-2.21-8.63-3.85-13.06-3.85-15.5%2C0-20.4%2C10.72-20.4%2C20.28s5.6%2C21.57%2C20.28%2C21.57c5.25%2C0%2C10.49-2.21%2C14.57-5.01%2C4.2-2.8%2C7.81-2.68%2C10.61%2C1.52l4.08%2C5.6c2.56%2C3.85%2C2.45%2C7.81-1.4%2C10.61-5.71%2C4.43-15.39%2C9.68-29.03%2C9.68-27.39%2C0-44.53-18.42-44.53-43.36s18.3-43.25%2C44.65-43.25Z%22/%3E%3C/svg%3E"><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* polish */
 .lhint:empty{display:none}
 .ijp-main .n{color:var(--ink)}
@@ -468,10 +468,37 @@ var EMPLOYEE_MASTER = [];
 // ===================== CONFIG =====================
 // API_URL empty  -> demo mode: PINs are kept in this browser, sample Employee Master in this file.
 // API_URL filled -> Apps Script backend (Code.gs) holds PINs (hashed) and the real Employee Master.
-var CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbyhDO2V5NWAq926SeGPvGCyWsGGbBa_iZzg-t2P99AnHPGM5v4B4ANL0uJ8mGYxEUWY/exec' };
+var CONFIG = { API_URL: 'https://script.google.com/macros/s/AKfycbyhDO2V5NWAq926SeGPvGCyWsGGbBa_iZzg-t2P99AnHPGM5v4B4ANL0uJ8mGYxEUWY/exec', SB_URL: 'https://hxtbawfdreqshffhjxny.supabase.co/functions/v1/ess' };
 var LIVE = !!CONFIG.API_URL;
 /* wake the Apps Script backend while the person is still typing their ID, so the first real call is not a cold start */
 if(LIVE){ try{ fetch(CONFIG.API_URL,{mode:'no-cors'}).catch(function(){}); }catch(e){} }
+/* Sign-in, home, tickets, referrals, job postings and recruitment are served by Supabase once it is switched on there; letters, payslips, reviews and settings always by Google. */
+var SB={on:null}, GOOGLE=/^(googleFlags|myOffers|offerPdf|myPayslips|payslipPdf|payroll\w+|letterReport|offer(Config|Preview|Generate)|settings\w+|pms\w+)$/, PASS=null, FLAGS=null;
+function sbOn(){      // asked once a page load; a failed check is asked again by the next request
+  if(!CONFIG.SB_URL) return Promise.resolve(false);
+  return SB.on || (SB.on=new Promise(function(ok){ var t=setTimeout(function(){ SB.on=null; ok(false); },8000);
+    fetch(CONFIG.SB_URL).then(function(r){ return r.json(); }).then(function(r){ clearTimeout(t); ok(!!r.live); }).catch(function(){ clearTimeout(t); SB.on=null; ok(false); }); }));
+}
+if(LIVE) sbOn();
+function send(url, body){ return fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}).then(function(r){ return fxFixExp(r.json ? r.json() : r); }); }
+function keepPass(tok, p){ if(tok && p) PASS={tok:tok, p:p, at:Date.now()}; }
+/* The short pass Google accepts for this session (10 minutes; renewed after 8). */
+function gPass(tok, fresh){ return !fresh && PASS && PASS.tok===tok && Date.now()-PASS.at<480000 ? Promise.resolve(PASS) : send(CONFIG.SB_URL, JSON.stringify({action:'pass', session:tok})).then(function(r){ if(r.ok) keepPass(tok, r.pass); return r.ok ? PASS : r; }); }
+function route(payload, body){
+  return sbOn().then(function(on){
+    if(!on) return send(CONFIG.API_URL, body);
+    if(!GOOGLE.test(payload.action)) return send(CONFIG.SB_URL, body).then(function(r){ if(r && r.ok) keepPass(r.session||payload.session, r.pass); return r; });
+    var go=function(fresh){ return gPass(payload.session, fresh).then(function(p){ if(!p.p) return p; return send(CONFIG.API_URL, JSON.stringify(Object.assign({}, payload, {session:p.p}))).then(function(r){ return r && r.auth && !fresh ? go(true) : r; }); }); };
+    return go(false).then(function(r){ if(r && r.ok && payload.action==='offerGenerate' && payload.candidateId) return send(CONFIG.SB_URL, JSON.stringify({action:'atsOfferSent', session:payload.session, candidateId:payload.candidateId, letter:payload.choice||'Offer letter'})).catch(function(){}).then(function(){ return r; }); return r; });
+  });
+}
+/* Offer letter, payslip and review tiles depend on Google files: asked for once the home page is up, at most every 10 minutes. */
+function googleFlags(){
+  var tok=session(); if(!tok || (FLAGS && FLAGS.tok===tok && Date.now()-FLAGS.at<600000)) return;
+  sbOn().then(function(on){ if(!on || session()!==tok || (FLAGS && FLAGS.tok===tok && Date.now()-FLAGS.at<600000)) return; var f=FLAGS={tok:tok, at:Date.now(), v:FLAGS && FLAGS.tok===tok ? FLAGS.v : null};
+    api({action:'googleFlags', session:tok}).then(function(r){ if(session()!==tok || !me) return; if(!r.ok){ if(FLAGS===f) FLAGS=null; return; } var first=!f.v; f.v=r; useFlags(); if(ui.view==='home') refreshView(); if(first){ slipToast(); if(me.PmsAccess) pmGet().catch(function(){}); } }).catch(function(){ if(FLAGS===f) FLAGS=null; }); });
+}
+function useFlags(){ var v=FLAGS && FLAGS.tok===session() && FLAGS.v; if(!v) return; ui.hasOffer=!!v.hasOffer; ui.slipNew=v.payslipNew||[]; if(me) me.PmsAccess=v.pms; }
 var MAX_FAILS = 5, LOCK_MIN = 30;
 
 function $(id){ return document.getElementById(id); }
@@ -527,8 +554,7 @@ function weakPin(pin, dob){
 var INFLIGHT = {};     // the same request already on its way is not sent twice (double clicks)
 function api(payload){
   var body=JSON.stringify(payload); if(INFLIGHT[body]) return INFLIGHT[body];
-  var fxR = 0, fxRel = function(){ if(!fxR){ fxR = 1; fxBusy(-1); } }; fxBusy(1); setTimeout(fxRel, 10000); var p = fetch(CONFIG.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body})
-    .then(function(r){ return fxFixExp(r.json ? r.json() : r); })
+  var fxR = 0, fxRel = function(){ if(!fxR){ fxR = 1; fxBusy(-1); } }; fxBusy(1); setTimeout(fxRel, 10000); var p = route(payload, body)
     .then(function(r){ if(r && r.auth && typeof me!=='undefined' && me && (!payload.session || payload.session===session())){   // a late reply for an earlier sign-in must not sign this person out
       toast('Your session has expired. Please sign in again.'); signOut(); } return r; });
   var pmW=/^pms/.test(payload.action) && !/^pms(Home|TeamGet|HrList|Report|Export|MailGet)$/.test(payload.action); if(pmW) PM.c=null;   // a review changed: read it again next time
@@ -627,7 +653,7 @@ function applyBoot(b){
   TICKETS=b.tickets||[]; PEOPLE=b.people||{}; HR_LIST=b.hrs||[]; SNAP={};
   TICKETS.forEach(function(t){ SNAP[t.id]=JSON.stringify(t); });
   IjpStore.set(b.ijpApps||[]); lastSync=Date.now(); ATS_ACCESS=b.ats||null;
-  ui.ref=b.ref||null; ui.rp=null; ui.who=b.who||{}; ui.hasOffer=!!b.hasOffer; ui.slipNew=b.payslipNew||[]; if(me && b.pms!=null) me.PmsAccess=b.pms;   // never carry one person's lists into the next sign-in
+  ui.ref=b.ref||null; ui.rp=null; ui.who=b.who||{}; ui.hasOffer=!!b.hasOffer; ui.slipNew=b.payslipNew||[]; if(me && b.pms!=null) me.PmsAccess=b.pms; useFlags();   // never carry one person's lists into the next sign-in
 }
 function boot(pre){
   var data = pre && pre.boot && pre.openings ? Promise.resolve([pre.boot, pre.openings]) : Promise.all([api({action:'bootstrap', session:session()}), api({action:'ijpOpenings', session:session()})]);
@@ -637,6 +663,7 @@ function boot(pre){
     if(!rs[0].ok) throw new Error('boot');
     applyBoot(rs[0]);
     if(rs[1].ok){ IJP_ROWS=rs[1].rows; IJP_AS_OF=rs[1].asOf||IJP_AS_OF; }
+    googleFlags();
   });
 }
 var LOADS_DATA={helpdesk:1, ticket:1, ijp:1, actions:1, reports:1, referral:1, offer:1};   // these views wait for the first load
@@ -1825,7 +1852,7 @@ function startApp(emp){
 function slipToast(){ if(!impState() && (ui.slipNew||[]).length){ var n0=ui.slipNew[0]; toast('Your payslip for '+n0.month+' '+n0.year+' is ready. Open Payslips.'); } }
 function signOut(){
   ATS_LAST=null; closeModal(); $('view').innerHTML=''; ui={view:'home', tab:null, ticketId:null, draftFiles:[]}; docCache={who:null, offers:null, slips:null}; if(LIVE){ TICKETS=[]; PEOPLE={}; HR_LIST=[]; SNAP={}; IjpStore.set([]); }
-  if(LIVE && session()) api({action:'logout', session:session()}).catch(function(){}); me=null; setImpState(null); try{ sessionStorage.removeItem('cf_emp'); sessionStorage.removeItem('cf_session'); sessionStorage.removeItem('cf_admin_session'); }catch(e){} s.empCode=''; clearPins();
+  if(LIVE && session()) api({action:'logout', session:session()}).catch(function(){}); me=null; setImpState(null); PASS=null; FLAGS=null; try{ sessionStorage.removeItem('cf_emp'); sessionStorage.removeItem('cf_session'); sessionStorage.removeItem('cf_admin_session'); }catch(e){} s.empCode=''; clearPins();
   $('app').hidden = true; $('loginWrap').hidden = false;
   $('empIdInput').value=''; show('stepId');
 }
@@ -2278,7 +2305,7 @@ function homeHTML(){
   function tile(go, ic, t, s2, grp, badge){ return '<button class="mcard hm-t" data-go="'+go+'">'+(badge?'<span class="badge">'+badge+'</span>':'')+'<div class="ic">'+ic+'</div><div><div class="hm-g">'+grp+'</div><div class="t">'+t+'</div><div class="s">'+s2+'</div></div></button>'; }
   var tiles = '' +
     tile('ijp', ICON_JOB, 'Internal Job Posting', 'Open roles for returning employees', 'Employee info') +
-    (me.PmsAccess ? tile('pms', ICON_ATS, 'Performance review', 'Self review and your team\u2019s reviews', 'Employee info') : '') +
+    (me.PmsAccess ? tile('pms', ICON_ATS, 'Performance Management System', 'Self review and your team\u2019s reviews', 'Employee info') : '') +
     (LIVE && !impState() ? tile('referral', ICON_REF, 'Refer a Candidate', 'Refer someone for a role at Curefoods', 'HR processes') : '') +
     (atsOK() ? tile('ats', ICON_ATS, 'Recruitment', 'Jobs, candidates, interviews', 'HR processes') : '') +
     ((hr || atsOK()) && !impState() ? tile('exitlookup', ICON_OFFER, 'Exit employee details', 'Verify past employees before rejoining', 'HR processes') : '') +
@@ -2378,7 +2405,7 @@ function atsAssign(id){
 
 /* ---------- PMS: performance review ---------- */
 var PM={d:null, tab:'me', who:null, dr:{}};
-function pmsHTML(){ return '<div class="crumb"><button class="iconbtn" data-go="home">'+ICON_BACK+'</button><h2>Performance review</h2></div><div id="pmBody"><div class="empty">Loading\u2026</div></div>'; }
+function pmsHTML(){ return '<div class="crumb"><button class="iconbtn" data-go="home">'+ICON_BACK+'</button><h2>Performance Management System</h2></div><div id="pmBody"><div class="empty">Loading\u2026</div></div>'; }
 /* The review home, fetched during sign-in and reused for 3 minutes. Any review save drops it (see api), so an old draft never returns. */
 function pmGet(){
   var c=PM.c; if(c && c.tok===session() && Date.now()-c.at<180000) return c.p;
@@ -2386,8 +2413,8 @@ function pmGet(){
   return c.p=api({action:'pmsHome', session:c.tok}).then(function(x){ if(!x.ok) drop(); return x; }, function(e){ drop(); throw e; });
 }
 function bindPms(){
-  if(!LIVE){ $('pmBody').innerHTML='<div class="panel"><div class="note">Performance review opens once the portal is connected to its backend.</div></div>'; return; }
-  pmGet().then(function(r){ if(!$('pmBody')) return; if(!r.ok){ $('pmBody').innerHTML='<div class="panel"><div class="note">'+esc(r.error||'Could not load.')+'</div></div>'; return; } PM.d=r; PM.who=null; if(PM.u!==me['Employee Code']){ PM.u=me['Employee Code']; PM.tab='me'; PM.seen=0; PM.dr={}; PH.f='All'; } pmPaint(); }).catch(function(){ if($('pmBody')) $('pmBody').innerHTML='<div class="panel"><div class="note">Could not reach the server.</div></div>'; });
+  if(!LIVE){ $('pmBody').innerHTML='<div class="panel"><div class="note">The Performance Management System opens once the portal is connected to its backend.</div></div>'; return; }
+  pmGet().then(function(r){ if(!$('pmBody')) return; if(!r.ok){ $('pmBody').innerHTML='<div class="panel"><div class="note">'+esc(r.error||'Could not load.')+'</div></div>'; return; } PM.d=r; PM.who=null; if(PM.u!==me['Employee Code']){ PM.u=me['Employee Code']; PM.tab='me'; PM.seen=0; PM.dr={}; PM.sm={}; PH.f='All'; } pmPaint(); }).catch(function(){ if($('pmBody')) $('pmBody').innerHTML='<div class="panel"><div class="note">Could not reach the server.</div></div>'; });
 }
 function pmCards(){ [].forEach.call(document.querySelectorAll('#pmMain table.st-c'),function(t){ var h=[].map.call(t.querySelectorAll('thead th'),function(x){ return x.textContent; }); [].forEach.call(t.querySelectorAll('tbody tr'),function(tr){ [].forEach.call(tr.children,function(td,i){ if(h[i]) td.setAttribute('data-l',h[i]); }); }); }); }
 /* Cycle strip: the cycle, then each deadline with where this person stands */
@@ -2399,11 +2426,43 @@ function pmDue(d){
   var cell=function(l,v,s_){ return '<div><span>'+l+'</span><p><b>'+v+'</b>'+(s_?'<em class="'+s_[1]+'">'+s_[0]+'</em>':'')+'</p></div>'; }, day=function(x){ return x?'Due '+fmtDay(x+'T00:00:00'):'No due date'; };
   return '<div class="pr-cy">'+cell('Review cycle',esc(d.cycle),d.open?['Open','ok']:['Closed',''])+cell('Self review',day(D.self),self)+cell(d.team.length&&n?'Manager review, '+n+' to go':'Manager review',day(D.mgr),mgr)+(d.sheet?'<a href="'+esc(d.sheet)+'" target="_blank" rel="noopener">Open review sheet</a>':'')+'</div>';
 }
+/* The manager and employee discussion */
+function pmWhen(d){ return new Date(d.when).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+(d.mins?' ('+d.mins+' min)':''); }
+function pmMeet(d){ return d.link&&/^https:\/\//.test(d.link)?'<a href="'+esc(d.link)+'" target="_blank" rel="noopener">Join Google Meet</a>':''; }
+function pmDiscPaint(r,edit,code){
+  var b=$('pmDisc'), d=r.disc||{}, n=esc(pmFirst(r.name)), h='', on=!!d.when, past=on&&Date.parse(d.when)<=Date.now(); if(!b) return; PM.disc=d;
+  if(edit) h=on?'<div><b>'+(past?'Discussion was booked for ':'Discussion booked for ')+esc(pmWhen(d))+'</b><p>'+(past?'If you have met, update your review and submit it. If not, choose a new time.':'You can draft your review now and submit it after you meet.')+'</p></div>'+(past?'':pmMeet(d))+'<button class="btn sec" id="pdB" type="button">Change time</button>':
+    '<div><b>Discuss this review with '+n+' before you submit it</b><p>Pick a time. You both get a Google Calendar invite.</p></div><button class="btn" id="pdB" type="button">Book discussion</button>';
+  else if(r.mgr&&(d.sum||d.ans)) h='<div>'+(d.sum?'<b>Discussion summary</b><p>'+esc(d.sum)+'</p>':'')+'<p>'+(d.ans==='Yes'?n+' confirmed the discussion.':d.ans==='No'?n+' says the discussion has not happened yet. Please meet them.':n+' has not confirmed the discussion yet.')+(d.note?' \u201c'+esc(d.note)+'\u201d':'')+'</p></div>';
+  b.innerHTML=h?'<div class="pr-dc'+(d.ans==='No'?' warn':'')+'">'+h+'</div>':''; if($('pdB')) $('pdB').onclick=function(){ pmBook(r,code); };
+}
+function pmBook(r,code){
+  var d=r.disc||{}, ist=d.when?new Date(Date.parse(d.when)+19800000).toISOString():'', today=new Date(Date.now()+19800000).toISOString().slice(0,10);
+  modal('<h4>'+(d.when?'Change the discussion with ':'Book a discussion with ')+esc(pmFirst(r.name))+'</h4><p class="hint" style="margin:0 0 12px">Both of you get a calendar invite. It does not mention ratings or feedback.</p>'+
+    '<div class="f"><label for="bkD">Date</label><input id="bkD" type="date" min="'+today+'" value="'+ist.slice(0,10)+'"></div><div class="f"><label for="bkT">Time</label><input id="bkT" type="time" step="900" value="'+(ist.slice(11,16)||'11:00')+'"></div>'+
+    '<div class="f"><label for="bkM">Length</label><select id="bkM">'+[15,30,45,60,90].map(function(x){ return '<option value="'+x+'"'+((+d.mins||30)===x?' selected':'')+'>'+x+' minutes</option>'; }).join('')+'</select></div><p class="lerror" id="bkE" role="alert"></p>'+
+    '<div class="row">'+(d.when?'<button class="btn sec" id="bkX" type="button">Cancel discussion</button>':'')+'<button class="btn sec" id="bkC" type="button">Close</button><button class="btn" id="bkG" type="button">'+(d.when?'Save new time':'Book')+'</button></div>',function(){
+    var send=function(p,btn,ok){ err('bkE'); btn.disabled=true; p.action='pmsMeetSave'; p.session=session(); p.code=code; api(p).then(function(x){ btn.disabled=false; if(!x.ok) return err('bkE',x.error||'Could not save.'); closeModal(); r.disc=x.disc; PM.d.team.forEach(function(t){ if(t.code===code) t.when=(x.disc||{}).when||''; }); pmDiscPaint(r,true,code); toast(x.warn||ok); }).catch(function(){ btn.disabled=false; err('bkE','Could not reach the server.'); }); };
+    $('bkC').onclick=closeModal; if($('bkX')) $('bkX').onclick=function(){ send({cancel:true},$('bkX'),'Discussion cancelled'); };
+    $('bkG').onclick=function(){ if(!$('bkD').value||!$('bkT').value) return err('bkE','Choose a date and time.'); send({when:$('bkD').value+'T'+$('bkT').value.slice(0,5), mins:+$('bkM').value},$('bkG'),'Discussion booked'); };
+  });
+}
+/* The employee's copy: the manager's review next to their own answers, and the Yes / No on the discussion */
+function pmCopy(){
+  var d=PM.d, c=d.copy, x=d.disc||{}, m=$('pmMain');
+  var ask=x.ans==='Yes'?'<div><b>You confirmed that you discussed this review</b>'+(x.note?'<p>'+esc(x.note)+'</p>':'')+'</div>':
+    '<div class="pr-ask"><b>'+(x.ans==='No'?'You said the discussion has not happened yet. Have you met now?':'Did your manager discuss this review with you?')+'</b><textarea id="cfN" rows="2" maxlength="1000" aria-label="Comment" placeholder="Add a comment (optional). Your manager can read it.">'+esc(x.note||'')+'</textarea><div class="pr-yn"><button class="btn" id="cfY" type="button">Yes, we discussed it</button><button class="btn sec" id="cfNo" type="button">No, not yet</button></div><p class="lerror" id="cfE" role="alert"></p></div>';
+  m.innerHTML='<div class="pr-dc pr-np">'+ask+'</div>'+(c.sum?'<div class="pr-dc"><div><b>Discussion summary</b><p>'+esc(c.sum)+'</p></div></div>':'')+
+    pmForm('mgr',c.a,true,d.self.a,'<div class="pr-hd"><b>Your review</b><span>'+esc(me['Employee Name'])+'<br>Reviewed by '+esc(c.by||'your manager')+' on '+esc(fmtDay(c.at))+'</span></div><p class="pr-nx">Your manager\u2019s feedback and ratings, next to your own answers.</p><button class="btn sec pr-pr" id="pmPrt" type="button">Print or save as PDF</button>','You');
+  pmJump(); $('pmPrt').onclick=function(){ window.print(); };
+  var send=function(yes,b){ b.disabled=true; err('cfE'); api({action:'pmsConfirm', session:session(), yes:yes, note:$('cfN').value}).then(function(r){ b.disabled=false; if(!r.ok) return err('cfE',r.error||'Could not save.'); toast(yes?'Thank you. Your answer is saved':'Saved. HR can see that the discussion is still pending'); bindPms(); }).catch(function(){ b.disabled=false; err('cfE','Could not reach the server.'); }); };
+  if($('cfY')){ $('cfY').onclick=function(){ send(true,$('cfY')); }; $('cfNo').onclick=function(){ send(false,$('cfNo')); }; }
+}
 function pmPaint(){
   var d=PM.d, b=$('pmBody'), adm=!!me['Is Admin'], isHr=isHR(me)||adm||me.Role==='hrhead';
   if(!d.cycle){ b.innerHTML='<div class="panel"><div class="note">No review cycle is open right now.</div></div>'; return; }
   var tabs=[['me','My review']]; if(d.team.length) tabs.push(['team','My team',d.team.filter(function(t){ return t.selfDone && !t.mgrDone; }).length]); if(d.team2.length) tabs.push(['team2','Teams under me']);
-  if(isHr) tabs.push(['status','Status'],['rep','Reports']);
+  if(isHr||d.viewer) tabs.push(['status','Status']); if(d.viewer) tabs.push(['rep','Reports']);
   if(PM.tab==='me'&&!d.inCycle&&tabs.length>1&&!PM.seen) PM.tab=tabs[1][0]; PM.seen=1;
   if(!tabs.some(function(t){ return t[0]===PM.tab; })) PM.tab='me';
   b.innerHTML=pmDue(d)+
@@ -2441,7 +2500,7 @@ function pmForm(kind,v,ro,own,head,who){
     if(k==='special') return row({q:L.special, rk:'specialScore', rl:L.specialScore, rv:r.specialScore, tk:'special', tl:me_?'Describe the projects and tools (optional)':'Add a comment (optional)', tv:t.special, rows:5, own:ow('specialScore','special')});
     return row({q:L[k], tk:k, tl:'Write your answer', tv:t[k], min:10, rows:5, own:ow('',k)});
   };
-  var secs=sp.secs[kind].map(function(g){ return [esc(g.s), g.k.some(function(k){ return B[k]; })?'1 = needs improvement, 5 = outstanding':'', g.k.map(one)]; });
+  var secs=sp.secs[kind].map(function(g){ return [esc(g.s), g.k.some(function(k){ return B[k]; })?'1 = needs improvement, 5 = outstanding':g.k.indexOf('okr')!==-1&&PM.d.okrPeriod?'Period: '+esc(PM.d.okrPeriod):'', g.k.map(one)]; });
   return '<div class="pr-ws'+(ro?' ro':'')+'"><aside class="pr-rail">'+head+'<nav aria-label="Sections">'+secs.map(function(x,i){ return '<button type="button" data-st="'+i+'"><i></i><span>'+x[0]+'</span><small></small></button>'; }).join('')+'</nav>'+(ro?'':'<p class="pr-dr" id="pmDraft" aria-live="polite">Answers save as you go</p>')+'</aside><div class="pr-body">'+
     secs.map(function(x,i){ return '<section data-sec="'+i+'"><header><h3>'+x[0]+'</h3>'+(x[1]?'<p>'+x[1]+'</p>':'')+(i===0&&S&&!ro?'<p class="pr-key"><i></i>'+esc(who)+'\u2019s own rating</p>':'')+'</header>'+x[2].join('')+'</section>'; }).join('')+
     (ro?'':'<div class="pr-ft"><button class="btn sec" id="pmPrev" type="button">Back</button><p class="lerror" id="pmErr" role="alert"></p><button class="btn" id="pmNext" type="button">Next</button></div>')+'</div></div>';
@@ -2462,9 +2521,11 @@ function pmWire(label,fn,kind,code){
   var show=function(i,top){ cur=i; secs.forEach(function(x,j){ x.hidden=j!==i; }); nav.forEach(function(x,j){ if(j===i) x.setAttribute('aria-current','step'); else x.removeAttribute('aria-current'); }); $('pmPrev').style.visibility=i?'visible':'hidden'; $('pmNext').textContent=i===last?label:'Next: '+nav[i+1].querySelector('span').textContent; err('pmErr'); if(top) window.scrollTo(0,Math.max(0,m.getBoundingClientRect().top+window.scrollY-80)); };
   var submit=function(){
     for(var i=0;i<=last;i++){ var bad=needs(secs[i]).filter(function(x){ return !done(x); })[0]; if(bad){ show(i); var w=bad.closest('.pr-row'); w.classList.add('miss'); w.scrollIntoView({block:'center'}); err('pmErr',bad.dataset.min?'Write at least '+bad.dataset.min+' characters for the marked question':'Choose a rating for the marked question'); return; } }
-    var a=pmCollect();
-    modal('<h4>'+esc(label)+'?</h4><p class="hint" style="margin:0 0 12px">You can\u2019t change it after submitting. HR can reopen it if something needs to be corrected.</p><div class="row"><button class="btn sec" id="cfC" type="button">Go back</button><button class="btn" id="cfG" type="button">Yes, submit</button></div>',function(){
-      $('cfC').onclick=closeModal; $('cfG').onclick=function(){ closeModal(); clearTimeout(t); var b=$('pmNext'); b.disabled=true; fn(a,function(msg){ b.disabled=false; if(msg) err('pmErr',msg); }); };
+    var a=pmCollect(), mg=kind==='mgr', D=PM.disc||{};
+    if(mg&&!D.when) return err('pmErr','Book the discussion first (at the top of this page)');
+    if(mg&&Date.parse(D.when)>Date.now()) return err('pmErr','You can submit after the discussion on '+pmWhen(D));
+    modal('<h4>'+esc(label)+'?</h4>'+(mg?'<label class="pr-ck"><input type="checkbox" id="cfH"> <span>We met and discussed this review</span></label><div class="f"><label for="cfS">What did you discuss and agree?</label><textarea id="cfS" rows="4" maxlength="2000">'+esc(PM.sm&&PM.sm[code]||D.sum||'')+'</textarea></div><p class="lerror" id="cfE2" role="alert"></p><p class="hint" style="margin:0 0 12px">The employee gets this summary with your feedback and ratings, and is asked to confirm the discussion.</p>':'')+'<p class="hint" style="margin:0 0 12px">You can\u2019t change it after submitting. HR can reopen it if something needs to be corrected.</p><div class="row"><button class="btn sec" id="cfC" type="button">Go back</button><button class="btn" id="cfG" type="button">Yes, submit</button></div>',function(){
+      $('cfC').onclick=closeModal; $('cfG').onclick=function(){ var x=null; if(mg){ x={held:$('cfH').checked, sum:$('cfS').value.trim()}; (PM.sm=PM.sm||{})[code]=x.sum; if(!x.held) return err('cfE2','Tick the box once you have met'); if(x.sum.length<20) return err('cfE2','Write at least 20 characters'); } closeModal(); clearTimeout(t); var b=$('pmNext'); b.disabled=true; fn(a,function(msg){ b.disabled=false; if(msg) err('pmErr',msg); },x); };
     });
   };
   /* the answers are read when they change, not when the timer fires: the form may be gone by then */
@@ -2479,16 +2540,16 @@ function pmWire(label,fn,kind,code){
 var PH={f:'All'};
 function pmStatus(){
   var m=$('pmMain'); m.innerHTML='<div class="empty">Loading\u2026</div>'; PH.rem=null;
-  api({action:'pmsHrList', session:session()}).then(function(r){ if(!r.ok){ m.innerHTML='<div class="note">'+esc(r.error||'Could not load.')+'</div>'; return; } PH.d=r; pmStatusPaint(''); pmRemind(); }).catch(function(){ m.innerHTML='<div class="note">Could not reach the server.</div>'; });
+  api({action:'pmsHrList', session:session()}).then(function(r){ if(!r.ok){ m.innerHTML='<div class="note">'+esc(r.error||'Could not load.')+'</div>'; return; } PH.d=r; if(r.mail) PH.rem={n:r.mail}; pmStatusPaint(''); if(!r.mail) pmRemind(); }).catch(function(){ m.innerHTML='<div class="note">Could not reach the server.</div>'; });
 }
 function pmStatusPaint(q){
-  var m=$('pmMain'), L=PH.d.list, sts=[['All','In the cycle'],['Self pending','Self review pending'],['Manager pending','Manager review pending'],['Done','Both submitted']];
-  var n=function(k){ return k==='All'?L.length:L.filter(function(x){ return x.status===k; }).length; }, dt=function(x){ return x?esc(fmtDay(x)):'<span class="pr-no">Pending</span>'; };
-  var rows=L.filter(function(x){ return (PH.f==='All'||x.status===PH.f)&&(!q||(x.name+' '+x.code+' '+(x.dept||'')+' '+(x.mgr||'')).toLowerCase().indexOf(q.toLowerCase())!==-1); });
-  m.innerHTML='<div class="pr-card"><div class="pr-nums" role="group" aria-label="Filter by status">'+sts.map(function(x){ return '<button type="button" aria-pressed="'+(PH.f===x[0])+'" data-hf="'+x[0]+'"><b>'+n(x[0])+'</b><span>'+x[1]+'</span></button>'; }).join('')+'</div>'+
+  var m=$('pmMain'), L=PH.d.list, sts=[['All','In the cycle'],['Self pending','Self review pending'],['Manager pending','Manager review pending'],['Done','Both submitted'],['disc','Discussion to check']], bad={'Not discussed':1,'No reply':1}, hit=function(x,k){ return k==='All'||(k==='disc'?!!bad[x.disc]:x.status===k); }, V=PH.d.viewer;
+  var n=function(k){ return L.filter(function(x){ return hit(x,k); }).length; }, dt=function(x){ return x?esc(fmtDay(x)):'<span class="pr-no">Pending</span>'; };
+  var rows=L.filter(function(x){ return hit(x,PH.f)&&(!q||(x.name+' '+x.code+' '+(x.dept||'')+' '+(x.mgr||'')).toLowerCase().indexOf(q.toLowerCase())!==-1); });
+  m.innerHTML='<div class="pr-card"><div class="pr-nums five" role="group" aria-label="Filter by status">'+sts.map(function(x){ return '<button type="button" aria-pressed="'+(PH.f===x[0])+'" data-hf="'+x[0]+'"><b>'+n(x[0])+'</b><span>'+x[1]+'</span></button>'; }).join('')+'</div>'+
     '<div class="pr-tool"><input id="psQ" type="search" aria-label="Search" placeholder="Search name, ID, department or manager" value="'+esc(q||'')+'"><div id="pmRem"></div></div>'+
-    (rows.length?'<div class="ph-w"><table class="st-t st-c"><thead><tr><th>Employee</th><th>Department</th><th>L1 manager</th><th>Self review</th><th>Manager review</th><th>Result</th><th>Reopen</th></tr></thead><tbody>'+rows.slice(0,150).map(function(x){
-      return '<tr><td><b>'+esc(x.name)+'</b><div class="hint" style="margin:0">'+esc(x.code)+'</div></td><td>'+esc(x.dept||'\u2013')+'</td><td>'+esc(x.mgr||'\u2013')+'</td><td>'+dt(x.selfAt)+'</td><td>'+dt(x.mgrAt)+'</td><td>'+(x.final!=null?'<span><b>'+esc(x.final)+'</b> '+esc(x.tier)+'</span>':'\u2013')+'</td><td>'+(x.selfAt?'<button class="pr-ln" data-ro="'+esc(x.code)+'|self" type="button">Self review</button>':'')+(x.mgrAt?'<button class="pr-ln" data-ro="'+esc(x.code)+'|mgr" type="button">Manager review</button>':'')+'</td></tr>'; }).join('')+'</tbody></table></div>'+(rows.length>150?'<p class="hint" style="margin:12px 24px">Showing 150 of '+rows.length+'. Search to narrow.</p>':''):'<div class="empty">Nobody here</div>')+'</div>';
+    (rows.length?'<div class="ph-w"><table class="st-t st-c"><thead><tr><th>Employee</th><th>Department</th><th>L1 manager</th><th>Self review</th><th>Manager review</th><th>Discussion</th>'+(V?'<th>Result</th>':'')+'<th>Reopen</th></tr></thead><tbody>'+rows.slice(0,150).map(function(x){
+      return '<tr><td><b>'+esc(x.name)+'</b><div class="hint" style="margin:0">'+esc(x.code)+'</div></td><td>'+esc(x.dept||'\u2013')+'</td><td>'+esc(x.mgr||'\u2013')+'</td><td>'+dt(x.selfAt)+'</td><td>'+dt(x.mgrAt)+'</td><td>'+(bad[x.disc]?'<b class="pr-bad">'+esc(x.disc)+'</b>':esc(x.disc||'\u2013'))+'</td>'+(V?'<td>'+(x.final!=null?'<span><b>'+esc(x.final)+'</b> '+esc(x.tier)+'</span>':'\u2013')+'</td>':'')+'<td>'+(x.selfAt?'<button class="pr-ln" data-ro="'+esc(x.code)+'|self" type="button">Self review</button>':'')+(x.mgrAt?'<button class="pr-ln" data-ro="'+esc(x.code)+'|mgr" type="button">Manager review</button>':'')+'</td></tr>'; }).join('')+'</tbody></table></div>'+(rows.length>150?'<p class="hint" style="margin:12px 24px">Showing 150 of '+rows.length+'. Search to narrow.</p>':''):'<div class="empty">Nobody here</div>')+'</div>';
   pmCards(); pmRemBtns();
   [].forEach.call(m.querySelectorAll('[data-hf]'),function(x){ x.onclick=function(){ PH.f=x.dataset.hf; pmStatusPaint($('psQ').value); }; });
   var qi=$('psQ'); qi.oninput=function(){ var v=qi.value, p=qi.selectionStart; pmStatusPaint(v); var i=$('psQ'); i.focus(); i.setSelectionRange(p,p); };
@@ -2504,10 +2565,14 @@ function pmReopen(code,which){
 /* Reminder buttons (the wording is the Emails tab of the review sheet) */
 function pmRemind(){ api({action:'pmsMailGet', session:session()}).then(function(r){ if(r.ok){ PH.rem=r; pmRemBtns(); } }).catch(function(){}); }
 function pmRemBtns(){
-    var r=PH.rem, b=$('pmRem'); if(!b||!r) return;
-    b.innerHTML='<button class="btn sec" id="pmRs" type="button"'+(r.selfN?'':' disabled')+'>Remind '+r.selfN+' employee'+(r.selfN===1?'':'s')+'</button><button class="btn sec" id="pmRm" type="button"'+(r.mgrN?'':' disabled')+'>Remind '+r.mgrN+' manager'+(r.mgrN===1?'':'s')+'</button>';
-    var send=function(kind,n){ modal('<h4>Send reminders</h4><p class="hint" style="margin:0 0 12px">This emails '+n+' '+(kind==='mgr'?'manager':'employee')+(n===1?'':'s')+' now. It can\u2019t be undone.</p><div class="row"><button class="btn sec" id="rmC" type="button">Cancel</button><button class="btn" id="rmG" type="button">Send</button></div>',function(){ $('rmC').onclick=closeModal; $('rmG').onclick=function(){ var g=$('rmG'); g.disabled=true; api({action:'pmsRemind', session:session(), kind:kind}).then(function(x){ closeModal(); toast(x.ok?x.sent+' of '+x.total+' emails sent':(x.error||'Could not send.')); }).catch(function(){ closeModal(); toast('Could not reach the server.'); }); }; }); };
-    if(r.selfN) $('pmRs').onclick=function(){ send('self',r.selfN); }; if(r.mgrN) $('pmRm').onclick=function(){ send('mgr',r.mgrN); };
+  var r=PH.rem, b=$('pmRem'); if(!b||!r) return;
+  var K=[['launch','Launch: self review is open','employee'],['self','Reminder: self review pending','employee'],['book','Reminder: book the discussion','manager'],['mgr','Reminder: manager review pending','manager'],['ready','Review is ready to read','employee']];
+  b.innerHTML='<select id="pmSk" aria-label="Email to send">'+K.map(function(k){ return '<option value="'+k[0]+'"'+(PH.k===k[0]?' selected':'')+'>'+k[1]+' ('+(r.n[k[0]]||0)+')</option>'; }).join('')+'</select><button class="btn sec" id="pmSg" type="button">Send email</button>';
+  $('pmSk').onchange=function(){ PH.k=$('pmSk').value; };
+  $('pmSg').onclick=function(){
+    var k=K.filter(function(x){ return x[0]===$('pmSk').value; })[0], n=r.n[k[0]]||0; if(!n) return toast('Nobody needs this email right now');
+    modal('<h4>Send this email?</h4><p class="hint" style="margin:0 0 12px"><b>'+k[1]+'</b><br>This emails '+n+' '+k[2]+(n===1?'':'s')+' now. It can\u2019t be undone.</p><div class="row"><button class="btn sec" id="rmC" type="button">Cancel</button><button class="btn" id="rmG" type="button">Send</button></div>',function(){ $('rmC').onclick=closeModal; $('rmG').onclick=function(){ var g=$('rmG'); g.disabled=true; api({action:'pmsRemind', session:session(), kind:k[0]}).then(function(x){ closeModal(); toast(x.ok?x.sent+' of '+x.total+' emails sent':(x.error||'Could not send.')); }).catch(function(){ closeModal(); toast('Could not reach the server.'); }); }; });
+  };
 }
 /* Reports */
 function pmRep(){
@@ -2526,7 +2591,8 @@ function pmRep(){
 }
 function pmMine(){
   var d=PM.d, m=$('pmMain'), hd=function(a,b){ return '<div class="pr-hd"><b>'+a+'</b><span>'+b+'</span></div>'; }; PM.ok=d.okrs||[];
-  if(d.self){ m.innerHTML=pmForm('self',d.self.a,true,null,hd('Self review','Submitted '+esc(fmtDay(d.self.at)))+'<p class="pr-nx">'+(d.mgrDone?'Your manager has completed their review':'Your manager\u2019s review is pending')+'</p>'); pmJump(); return; }
+  if(d.copy&&d.self) return pmCopy();
+  if(d.self){ m.innerHTML=(d.disc&&d.disc.when&&!d.mgrDone?'<div class="pr-dc"><div><b>Discussion with your manager: '+esc(pmWhen(d.disc))+'</b><p>Your manager completes the review after you meet.</p></div>'+(Date.parse(d.disc.when)+36e5>Date.now()?pmMeet(d.disc):'')+'</div>':'')+pmForm('self',d.self.a,true,null,hd('Self review','Submitted '+esc(fmtDay(d.self.at)))+'<p class="pr-nx">'+(d.mgrDone?'Your manager has completed their review'+(d.copyFrom&&d.copyFrom<'9999'?'. You can read it from '+esc(fmtDay(d.copyFrom+'T00:00:00')):''):'Your manager\u2019s review is pending')+'</p>'); pmJump(); return; }
   if(!d.inCycle){ m.innerHTML='<div class="note">You are not in this review cycle. Only people listed in the Employee Master tab of the review sheet take part; ask HR to add your ID.</div>'; return; }
   if(!d.open){ m.innerHTML='<div class="note">The review window is closed.</div>'; return; }
   m.innerHTML=pmForm('self',PM.dr['']||d.selfDraft,false,null,hd('Self review',esc(me['Employee Name'])));
@@ -2537,7 +2603,7 @@ function pmTeam(){
   if(PM.who){ return pmMgr(PM.who); }
   var rank=function(t){ return t.mgrDone?1:t.selfDone?0:2; }, L=(PM.tab==='team2'?d.team2:d.team).slice().sort(function(a,b){ return rank(a)-rank(b); }), n=L.filter(function(t){ return t.mgrDone; }).length, l1=PM.tab==='team';
   m.innerHTML='<div class="pr-card"><div class="pr-th"><h3>'+n+' of '+L.length+' reviewed</h3><div class="pr-pg"><i style="width:'+(L.length?Math.round(n/L.length*100):0)+'%"></i></div></div>'+L.map(function(t){
-    return '<button class="pr-tm r'+rank(t)+'" type="button" data-pw="'+esc(t.code)+'"'+(t.selfDone?'':' disabled')+'><span class="pr-av" aria-hidden="true">'+esc(String(t.name||'').split(/\s+/).slice(0,2).map(function(x){ return x.charAt(0); }).join(''))+'</span><span class="pr-nm"><b>'+esc(t.name)+'</b><small>'+esc(t.code)+(t.designation?' \u00b7 '+esc(t.designation):'')+(t.l1?' \u00b7 L1: '+esc(t.l1):'')+'</small></span><span class="pr-ss">'+(t.mgrDone?'Reviewed':t.selfDone?(l1?'Self review in, ready for you':'Waiting for L1 manager'):'Waiting for self review')+'</span><span class="pr-go">'+(t.selfDone?(t.mgrDone||!l1?'View':'Review'):'')+'</span></button>'; }).join('')+'</div>';
+    return '<button class="pr-tm r'+rank(t)+'" type="button" data-pw="'+esc(t.code)+'"'+(t.selfDone?'':' disabled')+'><span class="pr-av" aria-hidden="true">'+esc(String(t.name||'').split(/\s+/).slice(0,2).map(function(x){ return x.charAt(0); }).join(''))+'</span><span class="pr-nm"><b>'+esc(t.name)+'</b><small>'+esc(t.code)+(t.designation?' \u00b7 '+esc(t.designation):'')+(t.l1?' \u00b7 L1: '+esc(t.l1):'')+'</small></span><span class="pr-ss">'+(t.mgrDone?(t.ans==='Yes'?'Reviewed, discussion confirmed':t.ans==='No'?'Reviewed, employee says not discussed':'Reviewed'):t.selfDone?(l1?(t.when?(Date.parse(t.when)>Date.now()?'Discussion on '+esc(pmWhen(t)):'Discussion was '+esc(pmWhen(t))+', submit your review'):'Self review in, book the discussion'):'Waiting for L1 manager'):'Waiting for self review')+'</span><span class="pr-go">'+(t.selfDone?(t.mgrDone||!l1?'View':'Review'):'')+'</span></button>'; }).join('')+'</div>';
   [].forEach.call(m.querySelectorAll('[data-pw]'),function(x){ x.onclick=function(){ PM.who=x.dataset.pw; pmTeam(); window.scrollTo(0,0); }; });
 }
 function pmAvg(a){ var v=a&&a.r?PM.d.spec.behaviours.map(function(b){ return +a.r[b[0]]; }).filter(function(n){ return n>0; }):[]; return v.length?Math.round(v.reduce(function(x,y){ return x+y; },0)/v.length*10)/10:0; }
@@ -2548,10 +2614,10 @@ function pmMgr(code){
     PM.ok=r.okrs||[]; var edit=!r.mgr&&!r.viewOnly&&PM.d.open&&r.self, who=pmFirst(r.name), sa=pmAvg(r.self), ma=pmAvg(r.mgr);
     var head='<button class="pr-bk" id="pmBack" type="button">\u2039 All team members</button><div class="pr-hd"><b>'+esc(r.name)+'</b><span>'+esc([r.designation,r.department].filter(Boolean).join(' \u00b7 '))+'</span></div><dl class="pr-dl"><div><dt>Self average</dt><dd>'+(sa||'\u2013')+'</dd></div>'+(ma?'<div><dt>Manager average</dt><dd>'+ma+'</dd></div>':'')+'</dl>'+
       (edit?'':'<p class="pr-nx">'+(r.mgr?(r.viewOnly?'View only':'You have submitted this review'):r.viewOnly?'The L1 manager has not submitted a review yet':'The review window is closed')+'</p>');
-    m.innerHTML=edit||r.mgr?pmForm('mgr',r.mgr||PM.dr[code]||r.draft,!edit,r.self,head,who):pmForm('self',r.self,true,null,head,who);
+    m.innerHTML='<div id="pmDisc"></div>'+(edit||r.mgr?pmForm('mgr',r.mgr||PM.dr[code]||r.draft,!edit,r.self,head,who):pmForm('self',r.self,true,null,head,who)); pmDiscPaint(r,edit,code);
     $('pmBack').onclick=function(){ PM.who=null; pmTeam(); };
     if(!edit) return pmJump();
-    pmWire('Submit review',function(a,done_){ api({action:'pmsMgrSave', session:session(), code:code, a:a}).then(function(x){ if(!x.ok) return done_(x.error||'Could not submit.'); toast('Review submitted'); PM.d.team.forEach(function(t){ if(t.code===code) t.mgrDone=true; }); PM.who=null; pmPaint(); window.scrollTo(0,0); }).catch(function(){ done_('Could not reach the server.'); }); },'mgr',code);
+    pmWire('Submit review',function(a,done_,x){ api({action:'pmsMgrSave', session:session(), code:code, a:a, held:x.held, sum:x.sum}).then(function(x){ if(!x.ok) return done_(x.error||'Could not submit.'); toast('Review submitted'); PM.d.team.forEach(function(t){ if(t.code===code) t.mgrDone=true; }); PM.who=null; pmPaint(); window.scrollTo(0,0); }).catch(function(){ done_('Could not reach the server.'); }); },'mgr',code);
   }).catch(function(){ m.innerHTML='<div class="note">Could not reach the server.</div>'; });
 }
 
@@ -3360,5 +3426,9 @@ body[data-view=pms] .main{max-width:1360px!important}
 .pr-card .ph-w{padding:0 24px 16px}@media(min-width:701px){#pmMain .st-t{width:100%;border-collapse:collapse}#pmMain .st-t td,#pmMain .st-t th{padding:12px 16px 12px 0;border-bottom:1px solid var(--ln)}#pmMain .st-t tr:last-child td{border-bottom:0}}.pr-ln{border:0;background:none;padding:4px 0;margin-right:16px;font-size:14px;color:var(--ac);cursor:pointer}.pr-ln:hover{text-decoration:underline}
 .pr-two{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin-top:16px}.pr-two .panel{margin:0}
 .pm-bar{display:grid;grid-template-columns:200px 1fr 40px;gap:10px;align-items:center;margin:8px 0;font-size:14px}.pm-bar i{display:block;height:10px;border-radius:5px;background:#042b85}.pm-bar b{text-align:right}.pm-hist{display:grid;grid-template-columns:220px 1fr;gap:12px;align-items:end;margin:10px 0}.pm-hist>div{display:flex;gap:10px;height:56px;align-items:flex-end}.pm-hist em{flex:1;max-width:48px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-style:normal;position:relative}.pm-hist em i{display:block;width:100%;background:#042b85;border-radius:4px 4px 0 0;min-height:2px}.pm-hist em small{font-size:11px;color:#6b7280}.pm-hist em b{font-size:11px;font-weight:500}@media(max-width:700px){.pm-bar{grid-template-columns:120px 1fr 32px}.pm-hist{grid-template-columns:1fr}}@media(max-width:700px){.st-c thead{display:none}.st-c tr{display:block;border-bottom:1px solid rgba(5,34,100,.1);padding:10px 0}.st-c td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:3px 0;white-space:normal!important}.st-c td::before{content:attr(data-l);color:#6b7280;font-size:12px;flex:none}.st-c td:first-child::before,.st-c td:empty::before{content:none}.st-c td:first-child{display:block}.st-c td:last-child{justify-content:flex-start;flex-wrap:wrap}}.ph-w{overflow-x:auto}.ph-w td,.ph-w th{white-space:nowrap}
+.pr-dc{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px 24px;margin:0 0 16px}.pr-dc>div{flex:1;min-width:240px}.pr-dc b{font-size:15px;font-weight:600;color:var(--ink)}.pr-dc p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--mu);white-space:pre-wrap;overflow-wrap:anywhere}.pr-dc a{font-size:14px;color:var(--ac)}.pr-dc.warn{border-color:#b3261e}.pr-dc .btn{padding:10px 16px;border-radius:8px}
+.pr-ask textarea{display:block;width:100%;max-width:640px;box-sizing:border-box;margin:12px 0;border:1px solid rgba(5,34,100,.18);border-radius:8px;padding:8px 12px;font:inherit;font-size:14px}.pr-yn{display:flex;flex-wrap:wrap;gap:12px}.pr-pr{margin:0 12px 16px;padding:8px 12px;border-radius:8px;font-size:14px}.pr-ck{display:flex;gap:12px;align-items:center;margin:0 0 16px;font-size:15px}.pr-ck input{width:20px;height:20px;flex:none}.pr-bad{color:#b3261e;font-weight:600}#pmRem select{height:40px;max-width:100%;border:1px solid rgba(5,34,100,.18);border-radius:8px;padding:0 12px;font:inherit;font-size:14px;background:#fff}
+@media(min-width:901px){.pr-nums.five{grid-template-columns:repeat(5,1fr)}}
+@media print{body[data-view=pms] *{visibility:hidden}body[data-view=pms] #pmMain,body[data-view=pms] #pmMain *{visibility:visible}body[data-view=pms] #pmMain{position:absolute;left:0;top:0;width:100%}#pmMain .pr-np,#pmMain .pr-rail nav,#pmMain .pr-pr{display:none!important}#pmMain .pr-ws{display:block;border:0}#pmMain .pr-rail{position:static}#pmMain .pr-row{break-inside:avoid}}
 @media(max-width:900px){.pr-ws{grid-template-columns:minmax(0,1fr)}.pr-rail{position:static;padding:16px 8px 8px}.pr-body{border-left:0;border-top:1px solid var(--ln)}.pr-rail nav{grid-template-columns:1fr 1fr}.pr-rail nav small{display:none}.pr-body section{padding:16px 16px 0}.pr-row{grid-template-columns:minmax(0,1fr);padding:20px 0}.pr-ft{padding:12px 16px;border-radius:0 0 16px 16px;flex-wrap:wrap}.pr-ft .lerror{order:-1;flex-basis:100%;text-align:left}.pr-ft .lerror:empty{display:none}.pr-key{margin-left:0!important}.pr-two{grid-template-columns:minmax(0,1fr)}.pr-nums{grid-template-columns:1fr 1fr}.pr-nums>*{padding:16px;border-bottom:1px solid var(--ln)}.pr-nums.three{grid-template-columns:1fr 1fr}.pr-nums.three .btn{margin:16px}.pr-tool{flex-wrap:wrap;padding:16px}.pr-tool input{flex-basis:100%}.pr-card .ph-w{padding:0 16px 16px}.pr-cy{display:grid;grid-template-columns:1fr 1fr}.pr-cy>div{padding:12px 16px}.pr-cy>div:first-child{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;border-right:0;border-bottom:1px solid var(--ln)}.pr-cy>div:first-child p{flex:1;justify-content:space-between;margin:0}.pr-cy>div:nth-child(3){border-right:0}.pr-cy b{font-size:16px}.pr-cy a{grid-column:1/-1;padding:12px 16px;border-top:1px solid var(--ln)}.pr-tm{grid-template-columns:40px minmax(0,1fr) auto;padding:16px;gap:4px 12px}.pr-tm .pr-ss{grid-column:2;grid-row:2}.pr-go{grid-column:3;grid-row:1}}
 </style></body></html>
